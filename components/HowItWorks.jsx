@@ -105,7 +105,7 @@ const HowItWorks = () => {
               Start free trial
             </button>
           </Link>
-          <p className="font-sans text-sm text-gray-400">60 days free. No commitment required.</p>
+          <p className="font-sans text-sm text-gray-400">30 days free. No commitment required.</p>
         </div>
 
       </div>

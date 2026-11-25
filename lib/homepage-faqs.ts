@@ -31,9 +31,9 @@ export const HOMEPAGE_FAQS: readonly HomepageFaq[] = [
       "Yes. The ledger is currency-agnostic. Naira is supported today for local payments and statutory remittance; stablecoin (USDC) is supported for cross-border payouts, contractor payments, and diaspora hires. Additional African currencies will follow as we expand.",
   },
   {
-    question: "What does the 60-day free trial include?",
+    question: "What does the 30-day free trial include?",
     answer:
-      "Everything. You get full access to the ledger - payroll, compliance, vendor payments, expense management, and stablecoin payouts - for 60 days at no cost. No credit card required. You can run live payroll during the trial period.",
+      "Everything. You get full access to the ledger - payroll, compliance, vendor payments, expense management, and stablecoin payouts - for 30 days at no cost. No credit card required. You can run live payroll during the trial period.",
   },
   {
     question: "Who is Brigadely built for?",

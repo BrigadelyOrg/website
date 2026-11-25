@@ -59,7 +59,7 @@ const STARTERS: StarterPromo[] = [
     label: "Security",
     heading: "Role-based access and a full audit log",
     body: "All financial and employee data is encrypted in transit and at rest. Each team member sees only what their role permits, and every action on the ledger is logged.",
-    buttonLabel: "Start free - 60 days",
+    buttonLabel: "Start free - 30 days",
     buttonUrl: SIGNUP_URL,
     theme: "dark",
     image: {

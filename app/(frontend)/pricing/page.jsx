@@ -415,7 +415,7 @@ export default function PricingPage() {
             Not sure which plan is right for you?
           </h2>
           <p className="text-gray-400 font-sans text-sm leading-relaxed mb-8">
-            Start your 60 day free trial today, or talk to us and we will walk you through
+            Start your 30-day free trial today, or talk to us and we will walk you through
             the right fit for your team size, compliance needs, and budget.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -424,7 +424,7 @@ export default function PricingPage() {
                 className="px-8 py-3.5 rounded-full font-semibold font-sans text-white text-sm transition duration-200 hover:opacity-90"
                 style={{ backgroundColor: GREEN }}
               >
-                Start free - 60 days
+                Start free - 30 days
               </button>
             </Link>
             <CalendlyButton className="border border-white/20 text-white px-8 py-3.5 rounded-full font-semibold font-sans text-sm hover:border-white/50 transition duration-200 bg-transparent cursor-pointer" />

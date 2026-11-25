@@ -23,7 +23,7 @@ const organizationSchema = {
   sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
 };
 
-// No `offers`: a price of 0 would present the 60-day trial as permanently free.
+// No `offers`: a price of 0 would present the 30-day trial as permanently free.
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
