@@ -65,7 +65,7 @@ function MenuLink({ item, pathname, onNavigate }: { item: NavItem; pathname: str
 }
 
 /**
- * Desktop navigation: "The Platform" mega-menu, the home page section links
+ * Desktop navigation: "The Platform" mega-menu, the top-level links (home page sections and Pricing)
  * and the "Resources" dropdown. Each menu is a disclosure: a <button> with
  * `aria-expanded`/`aria-controls` that opens and closes with Enter or Space.
  * Escape closes it and returns focus to its button; a click outside, or
@@ -132,7 +132,7 @@ const Nav = () => {
 
   return (
     <nav ref={navRef} aria-label="Main">
-      <ul className="flex items-center gap-7">
+      <ul className="flex items-center gap-5 whitespace-nowrap xl:gap-7">
         {/* The Platform: positioned against the header bar (Header.jsx), not this item. */}
         <li onBlur={closeOnFocusOut("platform")}>
           {trigger("platform", PLATFORM_MENU.heading, FEATURE_NAV_ITEMS)}
@@ -175,16 +175,23 @@ const Nav = () => {
           </div>
         </li>
 
-        {SECTION_NAV.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className={`rounded-sm font-sans text-sm font-medium text-gray-500 transition-colors duration-200 hover:text-[#111111] ${FOCUS_RING}`}
-            >
-              {link.name}
-            </Link>
-          </li>
-        ))}
+        {SECTION_NAV.map((link) => {
+          // Current page: the same dark text as a menu button whose section you're in.
+          const current = isCurrentPath(pathname, link.href);
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={current ? "page" : undefined}
+                className={`rounded-sm font-sans text-sm font-medium transition-colors duration-200 hover:text-[#111111] ${
+                  current ? "text-[#111111]" : "text-gray-500"
+                } ${FOCUS_RING}`}
+              >
+                {link.name}
+              </Link>
+            </li>
+          );
+        })}
 
         <li className="relative" onBlur={closeOnFocusOut("resources")}>
           {trigger("resources", "Resources", RESOURCE_NAV)}

@@ -121,16 +121,23 @@ const MobileNav = () => {
               {PLATFORM_MENU.link.label} <span aria-hidden="true">→</span>
             </Link>,
           )}
-          {SECTION_NAV.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={closeMenu}
-              className={`border-b border-gray-100 py-4 font-sans text-lg font-medium text-gray-800 transition-colors hover:text-primary ${FOCUS_RING}`}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {SECTION_NAV.map((link) => {
+            // Current page: green, like the current page in the collapsible sections.
+            const current = isCurrentPath(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                aria-current={current ? "page" : undefined}
+                className={`border-b border-gray-100 py-4 font-sans text-lg font-medium transition-colors hover:text-primary ${
+                  current ? "text-primary" : "text-gray-800"
+                } ${FOCUS_RING}`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
           {section("resources", "Resources", RESOURCE_NAV)}
         </nav>
 

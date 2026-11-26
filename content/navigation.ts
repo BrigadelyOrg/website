@@ -100,11 +100,13 @@ export const RESOURCE_NAV: readonly NavItem[] = [
 ];
 
 /**
- * Home page sections linked from the header. The leading "/" makes them work
- * from any page, not only the home page.
+ * The header's top-level links: home page sections and the pricing page. The
+ * leading "/" makes the section links work from any page, not only the home
+ * page. A page link (no "#") shows as current while you're on that page.
  */
 export const SECTION_NAV = [
   { name: "Who it's for", href: "/#who" },
   { name: "How it works", href: "/#how-it-works" },
+  { name: "Pricing", href: "/pricing" },
   { name: "FAQ", href: "/#faqs" },
 ] as const;

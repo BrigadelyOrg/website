@@ -53,7 +53,7 @@ export async function GET(): Promise<Response> {
     DETAILS,
     "",
     ...section("Pages", [
-      // /pricing is hidden (noindex), so it isn't listed.
+      // /pricing is noindex (though linked from the main navigation), so it isn't listed.
       { title: "Home", url: SITE_URL, note: SUMMARY },
       {
         title: "Glossary",

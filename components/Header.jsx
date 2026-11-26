@@ -52,9 +52,10 @@ const Header = () => {
               <Nav />
             </div>
 
-            {/* Right side: Nigeria selector + CTA */}
+            {/* Right side: Nigeria selector + CTA. The Nigeria label shows from xl:
+                below that the bar is too narrow for it beside the full menu. */}
             <div className="hidden lg:flex items-center gap-5 flex-shrink-0">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 cursor-default select-none">
+              <div className="hidden xl:flex items-center gap-1.5 text-xs font-medium text-gray-500 cursor-default select-none">
                 <Globe size={13} className="text-gray-400" />
                 <span>Nigeria</span>
               </div>

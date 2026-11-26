@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     orEmpty("glossary terms", getGlossarySitemapEntries),
   ]);
 
-  // /pricing is deliberately left out (the page is noindex).
+  // /pricing is deliberately left out (the page is noindex, though linked from the main navigation).
   const pages: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1.0 },
     ...FEATURE_SLUGS.map((slug) => ({
