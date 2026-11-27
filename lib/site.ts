@@ -4,9 +4,34 @@ export const SITE_URL = "https://brigadely.com";
 /** Product sign-up, the primary conversion link across the marketing site. */
 export const SIGNUP_URL = "https://app.brigadely.com/signup";
 
-/** The site-wide meta description (root layout, home page and its structured data). */
-export const SITE_DESCRIPTION =
-  "Brigadely is the financial operating system for African businesses. Pay staff, vendors and tax authorities, and account for every payment on one ledger.";
+/**
+ * What Brigadely is, in one line: the structured data's `description` and the
+ * start of the meta description. Brigadely is live in Nigeria only, so the
+ * copy names Nigeria (searchers add "Nigeria" to payroll and PAYE queries).
+ * Positioning: a financial OS, never "payroll software".
+ */
+export const SITE_SUMMARY =
+  "Brigadely is the financial OS for Nigerian businesses. Run payroll, remit PAYE and pension, and pay vendors on one ledger.";
+
+/** The site-wide meta description (root layout and home page); about 150 characters, so Google shows it whole. */
+export const SITE_DESCRIPTION = `${SITE_SUMMARY} Start a 30-day free trial.`;
+
+/** The site-wide default title (root layout, and the home page's share title). */
+export const SITE_TITLE = "Brigadely: the financial OS for Nigerian businesses";
+
+/** Stable ids that let the JSON-LD blocks on a page refer to each other. */
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/** Where Brigadely is based (the footer's "Ibadan, Nigeria"). No street address is published. */
+export const BUSINESS_ADDRESS = {
+  "@type": "PostalAddress",
+  addressLocality: "Ibadan",
+  addressRegion: "Oyo",
+  addressCountry: "NG",
+} as const;
+
+export const CONTACT_EMAIL = "info@brigadely.com";
 
 /** The Brigadely wordmark (public/img/logo1.png, 1334 × 341), as used in the header. */
 export const LOGO_URL = `${SITE_URL}/img/logo1.png`;

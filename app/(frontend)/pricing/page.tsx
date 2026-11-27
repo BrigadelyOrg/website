@@ -30,17 +30,35 @@ import {
   type ByPeriod,
   type Plan,
 } from "@/content/pricing";
-import { SIGNUP_URL, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SIGNUP_URL, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const TITLE = "Pricing and Plans";
+const DESCRIPTION =
+  "Brigadely pricing in naira: Starter, Growth and Scale plans for Nigerian businesses. Flat transfer fees, pension remittance included and a 30-day free trial.";
+const URL = `${SITE_URL}/pricing`;
+
+// Indexed and in the sitemap since 2026-11-27. Setting `openGraph` replaces the
+// root layout's, so it lists the share image itself.
 export const metadata: Metadata = {
-  title: "Pricing",
-  alternates: { canonical: `${SITE_URL}/pricing` },
-  // Linked from the main navigation, but not indexed yet and left out of the
-  // sitemap and llms.txt (links still followed).
-  robots: { index: false, follow: true },
-  description:
-    "Brigadely pricing: Starter, Growth and Scale plans for a financial OS for business. Flat transfer fees, pension remittance included and a 30-day free trial.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
+  openGraph: {
+    type: "website",
+    url: URL,
+    siteName: "Brigadely",
+    locale: "en_NG",
+    title: `Brigadely ${TITLE}`,
+    description: DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Brigadely ${TITLE}`,
+    description: DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 /** Text that may differ between annual and monthly billing. */
@@ -259,7 +277,7 @@ export default function PricingPage() {
                 <li key={company.name}>
                   <Image
                     src={company.src}
-                    alt={company.name}
+                    alt={company.alt}
                     width={company.width}
                     height={company.height}
                     sizes="160px"
@@ -343,12 +361,31 @@ export default function PricingPage() {
               What every plan <span className="text-primary">includes.</span>
             </h2>
             <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {INCLUDED.map(({ text, icon: Icon }, i) => (
-                <li key={text} className="flex flex-col gap-8 rounded-[20px] bg-[#F4EFE4] p-6">
+              {INCLUDED.map(({ text, icon: Icon, href }, i) => (
+                <li
+                  key={text}
+                  className={cn(
+                    "relative flex flex-col gap-8 rounded-[20px] bg-[#F4EFE4] p-6",
+                    href && "transition hover:bg-[#EFE8DA]",
+                  )}
+                >
                   <span className={cn("grid h-11 w-11 place-items-center rounded-xl", TILE_STYLES[i % TILE_STYLES.length])}>
                     <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
                   </span>
-                  <span className="font-sans text-base font-bold leading-snug text-[#111111]">{text}</span>
+                  {href ? (
+                    // The ::after overlay stretches the link over the whole card.
+                    <Link
+                      href={href}
+                      className="group font-sans text-base font-bold leading-snug text-[#111111] after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
+                    >
+                      {text}{" "}
+                      <span aria-hidden="true" className="text-primary transition-transform group-hover:translate-x-0.5">
+                        →
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className="font-sans text-base font-bold leading-snug text-[#111111]">{text}</span>
+                  )}
                 </li>
               ))}
             </ul>

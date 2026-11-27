@@ -6,7 +6,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { CtaTracker } from "./CtaTracker";
 
 const GTM_ID = "GTM-NQPV8M79";
@@ -17,12 +17,16 @@ const GTM_ID = "GTM-NQPV8M79";
 // set this to that same ID, or every page view is counted twice.
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-// Site-wide. The Organization schema is on the home page (app/(frontend)/page.jsx).
+// Site-wide. The Organization schema is on the home page (app/(frontend)/page.jsx);
+// `publisher` points at it by id, which search engines resolve across pages.
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": WEBSITE_ID,
   name: "Brigadely",
   url: SITE_URL,
+  inLanguage: "en-NG",
+  publisher: { "@id": ORGANIZATION_ID },
 };
 
 // --- Google fonts (primary system, matches Bujeti design standard) ---
@@ -110,7 +114,7 @@ const greycliffRegular = localFont({
 export const metadata = {
   metadataBase: new URL("https://brigadely.com"),
   title: {
-    default: "Brigadely - The financial operating system for African businesses",
+    default: SITE_TITLE,
     template: "%s | Brigadely",
   },
   description: SITE_DESCRIPTION,
@@ -134,13 +138,13 @@ export const metadata = {
     type: "website",
     locale: "en_NG",
     siteName: "Brigadely",
-    title: "Brigadely - The financial operating system for African businesses",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brigadely — The financial operating system for African businesses",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
     creator: "@brigadely",

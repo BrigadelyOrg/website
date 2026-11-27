@@ -128,7 +128,7 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
               <li key={company.name}>
                 <Image
                   src={company.src}
-                  alt={company.name}
+                  alt={company.alt}
                   width={company.width}
                   height={company.height}
                   sizes="160px"

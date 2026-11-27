@@ -11,9 +11,9 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 // database. Publishing in /admin expires the cache straight away.
 export const dynamic = "force-dynamic";
 
-const TITLE = "African Payroll, Tax & Finance Glossary";
+const TITLE = "Nigerian Payroll, Tax & Finance Glossary";
 const DESCRIPTION =
-  "Plain-English definitions of the payroll, tax and compliance terms African businesses deal with, from PAYE and pension to NHF, NSITF, ITF and withholding tax.";
+  "Plain-English definitions of the payroll, tax and compliance terms Nigerian businesses deal with, from PAYE and pension to NHF, NSITF, ITF and withholding tax.";
 const GLOSSARY_URL = `${SITE_URL}/glossary`;
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default async function GlossaryPage({ searchParams }: PageProps) {
           <BookA className="h-7 w-7 md:h-9 md:w-9" strokeWidth={2.25} />
         </span>
         <h1 className="mx-auto mt-7 max-w-4xl text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] sm:text-5xl md:text-6xl">
-          African Payroll, Tax &amp; Finance <span className="text-primary">Glossary.</span>
+          Nigerian Payroll, Tax &amp; Finance <span className="text-primary">Glossary.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-3xl font-sans text-base leading-relaxed text-gray-600 md:text-lg">
           {DESCRIPTION}

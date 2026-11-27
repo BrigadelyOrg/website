@@ -1,17 +1,19 @@
+import { FEATURE_PAGES } from "@/content/featurePages";
+import { FEATURE_NAV, FEATURE_SLUGS } from "@/content/navigation";
 import { getPublishedPosts } from "@/lib/blog/queries";
 import { getGlossaryDefinitions } from "@/lib/glossary/queries";
-import { SITE_URL } from "@/lib/site";
+import { SITE_SUMMARY, SITE_URL } from "@/lib/site";
 
 // /llms.txt (https://llmstxt.org): a Markdown index of the site for AI
 // assistants. Built per request from cached CMS data, like sitemap.xml, so new
 // glossary terms and articles are listed without a rebuild.
 export const dynamic = "force-dynamic";
 
-// Descriptions match the pages' own metadata.
-const SUMMARY =
-  "Brigadely handles all your financial operations in one platform - payroll, statutory compliance, vendor payments, and more, built for African businesses.";
+// Descriptions match the pages' own metadata. Name only what is live: NHF and
+// NSITF remittance are "coming in 2027" (content/pricing.ts).
+const SUMMARY = SITE_SUMMARY;
 const DETAILS =
-  "Brigadely calculates, deducts and remits PAYE, pension, NHF, NSITF and ITF on every payroll run. The glossary below explains, in plain English, the Nigerian payroll, tax, compliance, cross-border payment and finance terms behind those obligations; each entry links to a full page with worked examples and FAQs.";
+  "Brigadely is live in Nigeria. On every payroll run it calculates deductions and remits PAYE and pension; NHF and NSITF remittance are coming in 2027. The glossary below explains, in plain English, the Nigerian payroll, tax, compliance, cross-border payment and finance terms behind those obligations; each entry links to a full page with worked examples and FAQs.";
 
 type Entry = { title: string; url: string; note?: string };
 
@@ -53,19 +55,31 @@ export async function GET(): Promise<Response> {
     DETAILS,
     "",
     ...section("Pages", [
-      // /pricing is noindex (though linked from the main navigation), so it isn't listed.
       { title: "Home", url: SITE_URL, note: SUMMARY },
+      {
+        title: "Pricing",
+        url: `${SITE_URL}/pricing`,
+        note: "Starter, Growth and Scale plans in naira, by team size, with every fee listed and a 30-day free trial.",
+      },
       {
         title: "Glossary",
         url: `${SITE_URL}/glossary`,
-        note: "Plain-English definitions of the payroll, tax and compliance terms African businesses deal with.",
+        note: "Plain-English definitions of the payroll, tax and compliance terms Nigerian businesses deal with.",
       },
       {
         title: "Blog",
         url: `${SITE_URL}/blog`,
-        note: "Guides, compliance updates, and financial operations insights for African businesses.",
+        note: "Guides, compliance updates, and financial operations insights for Nigerian businesses.",
       },
     ]),
+    ...section(
+      "Product",
+      FEATURE_SLUGS.map((slug) => ({
+        title: FEATURE_NAV[slug].name,
+        url: `${SITE_URL}/${slug}`,
+        note: FEATURE_PAGES[slug].metaDescription,
+      })),
+    ),
     ...section(
       "Glossary",
       terms.map((term) => ({

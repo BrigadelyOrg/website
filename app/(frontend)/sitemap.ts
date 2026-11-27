@@ -13,10 +13,13 @@ export const dynamic = "force-dynamic";
 
 // Fixed dates for hand-written pages: a lastmod that changes on every request
 // tells search engines nothing.
-const HOME_UPDATED = "2026-11-19T00:00:00.000Z"; // Update this date whenever homepage content changes
+// Update a date whenever that page's content changes (and only then).
+const HOME_UPDATED = "2026-11-27T00:00:00.000Z"; // Nigeria-focused title, description and alt text
 const LEGAL_UPDATED = "2026-11-16T00:00:00.000Z";
-// The six product feature pages (copy in content/featurePages.ts).
-const FEATURES_UPDATED = "2026-11-19T00:00:00.000Z";
+// The six product feature pages (copy in content/featurePages.ts): 30-day trial copy.
+const FEATURES_UPDATED = "2026-11-25T00:00:00.000Z";
+// /pricing (content/pricing.ts): new plans and layout.
+const PRICING_UPDATED = "2026-11-27T00:00:00.000Z";
 /** For /blog and /glossary when nothing is published (or the CMS is unreachable). */
 const LISTING_FALLBACK = "2026-11-16T00:00:00.000Z";
 
@@ -47,9 +50,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     orEmpty("glossary terms", getGlossarySitemapEntries),
   ]);
 
-  // /pricing is deliberately left out (the page is noindex, though linked from the main navigation).
+  // Google reads `lastModified` (when it stays accurate) and ignores
+  // `changeFrequency` and `priority`; other crawlers may use them.
   const pages: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE_URL}/pricing`, lastModified: PRICING_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     ...FEATURE_SLUGS.map((slug) => ({
       url: `${SITE_URL}/${slug}`,
       lastModified: FEATURES_UPDATED,

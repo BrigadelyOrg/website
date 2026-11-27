@@ -26,7 +26,7 @@ const personas = [
       "No compliance consultants or spreadsheets",
     ],
     src: "/img/payment.png",
-    alt: "Payroll run screen with five statutory deductions auto-calculated and ready",
+    alt: "Brigadely Payroll screen listing pending salary payments by employee, with ₦240,000 due across 256 employees and 23 contractors",
   },
   {
     pill:      "CFOs",
@@ -39,7 +39,7 @@ const personas = [
       "Audit trail for every statutory filing",
     ],
     src: "/img/account.png",
-    alt: "Finance overview screen showing disbursed total, statutory deductions, and recent activity",
+    alt: "Brigadely Accounts screen: the business account's naira balance, net spend on contractors, employees and expenses, and payroll history by month",
   },
   
   {
@@ -53,7 +53,7 @@ const personas = [
       "Audit-ready records for every filing",
     ],
     src: "/img/multi-image.png",
-    alt: "Statutory ledger showing PAYE, Pension, NHF, NSITF, ITF with filed status and books reconciled",
+    alt: "Brigadely payments screen on a laptop and tablet, with the employee payment list ready to export to CSV",
   },
   {
     pill:      "Accountants",
@@ -66,7 +66,7 @@ const personas = [
       "Deadline alerts so nothing slips",
     ],
     src: "/img/account.png",
-    alt: "Multi-client dashboard showing companies with per-client filing status and next deadlines",
+    alt: "Brigadely Accounts screen with a client's account balance and monthly payroll history",
   },
 ];
 
@@ -133,7 +133,7 @@ const WhoItsFor = () => {
               className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-5"
               style={{ color: GREEN_MID }}
             >
-              Who it's for
+              Who it&apos;s for
             </p>
             <h2
               className="text-4xl md:text-5xl lg:text-4xl max-w-xl"

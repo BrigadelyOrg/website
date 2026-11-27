@@ -10,12 +10,13 @@ const footerLinks = {
   // The six feature pages, named as in the header menu (content/navigation.ts).
   Platform: FEATURE_NAV_ITEMS.map((item) => ({ label: item.name, href: item.href })),
   Company: [
+    { label: "Pricing", href: "/pricing" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "mailto:info@brigadely.com" },
   ],
+  // One link per destination, named for what it opens.
   Resources: [
     { label: "Glossary", href: "/glossary" },
-    { label: "Help centre", href: "/#faqs" },
     { label: "FAQ", href: "/#faqs" },
   ],
   Legal: [

@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 const TITLE = "Blog: Resources and insights";
 const DESCRIPTION =
-  "Guides, compliance updates, and financial operations insights for African businesses.";
+  "Guides, compliance updates, and financial operations insights for Nigerian businesses.";
 
 export const metadata: Metadata = {
   title: TITLE,

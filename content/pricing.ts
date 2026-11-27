@@ -149,13 +149,14 @@ export const EVERY_PLAN_RULES: readonly { title: string; text: string }[] = [
 
 /**
  * What every plan includes, beyond the grid. PAYE remittance differs by plan,
- * so it is a row in the grid instead of here.
+ * so it is a row in the grid instead of here. `href`: the feature page that
+ * covers the item, linked from its card.
  */
-export const INCLUDED: readonly { text: string; icon: LucideIcon }[] = [
-  { text: "Payroll in one approval, with payslips", icon: BadgeCheck },
-  { text: "Pension remittance included on every plan", icon: PiggyBank },
-  { text: "Vendor and bill payments from your business wallet", icon: ReceiptText },
-  { text: "Expenses and staff claims", icon: Wallet },
+export const INCLUDED: readonly { text: string; icon: LucideIcon; href?: string }[] = [
+  { text: "Payroll in one approval, with payslips", icon: BadgeCheck, href: "/payroll" },
+  { text: "Pension remittance included on every plan", icon: PiggyBank, href: "/statutory-compliance" },
+  { text: "Vendor and bill payments from your business wallet", icon: ReceiptText, href: "/vendor-payments" },
+  { text: "Expenses and staff claims", icon: Wallet, href: "/expense-management" },
   { text: "A dedicated account number to fund your wallet", icon: Building2 },
   { text: "Local support from our team in Nigeria", icon: Headset },
   { text: "30-day free trial on every plan", icon: CalendarCheck },

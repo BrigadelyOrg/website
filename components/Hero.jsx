@@ -71,7 +71,7 @@ const Hero = () => {
             >
               <Image
                 src="/img/multi-image.png"
-                alt="Brigadely payroll dashboard"
+                alt="Brigadely on a laptop and tablet: the Payroll payments screen with ₦240,000 due across 256 employees, beside the sign-up screen for businesses, contractors and employees"
                 width={900}
                 height={600}
                 className="rounded-xl w-full h-auto"
@@ -89,11 +89,15 @@ const Hero = () => {
           Trusted by operators across Africa
         </p>
         <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6">
+          {/* next/image: optimized formats, and width/height reserve the space so the row doesn't shift. */}
           {TRUSTED_COMPANIES.map((company) => (
-            <img
+            <Image
               key={company.name}
               src={company.src}
-              alt={company.name}
+              alt={company.alt}
+              width={company.width}
+              height={company.height}
+              sizes="160px"
               className="h-8 w-auto object-contain opacity-50 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-200"
             />
           ))}
