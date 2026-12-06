@@ -132,13 +132,14 @@ const Nav = () => {
 
   return (
     <nav ref={navRef} aria-label="Main">
+      {/* nowrap keeps each top-level label on one line; the menus below reset it so their text wraps. */}
       <ul className="flex items-center gap-5 whitespace-nowrap xl:gap-7">
         {/* The Platform: positioned against the header bar (Header.jsx), not this item. */}
         <li onBlur={closeOnFocusOut("platform")}>
           {trigger("platform", PLATFORM_MENU.heading, FEATURE_NAV_ITEMS)}
           <div
             id={PANEL_IDS.platform}
-            className={`pointer-events-none absolute inset-x-0 top-full px-3 pt-2 ${PANEL_MOTION} ${panelState(open === "platform")}`}
+            className={`pointer-events-none absolute inset-x-0 top-full whitespace-normal px-3 pt-2 ${PANEL_MOTION} ${panelState(open === "platform")}`}
           >
             <div className="pointer-events-auto mx-auto grid max-w-6xl grid-cols-[17rem_1fr] gap-2 rounded-2xl border border-gray-100 bg-white p-2 shadow-[0_24px_64px_-24px_rgba(17,17,17,0.28)] xl:grid-cols-[19rem_1fr]">
               <div className="flex flex-col rounded-xl bg-[#F4EFE4] p-6">
@@ -197,7 +198,7 @@ const Nav = () => {
           {trigger("resources", "Resources", RESOURCE_NAV)}
           <div
             id={PANEL_IDS.resources}
-            className={`absolute left-1/2 top-full w-80 -translate-x-1/2 pt-7 ${PANEL_MOTION} ${panelState(open === "resources")}`}
+            className={`absolute left-1/2 top-full w-80 -translate-x-1/2 whitespace-normal pt-7 ${PANEL_MOTION} ${panelState(open === "resources")}`}
           >
             <ul className="space-y-1 rounded-2xl border border-gray-100 bg-white p-2 shadow-[0_24px_64px_-24px_rgba(17,17,17,0.28)]">
               {RESOURCE_NAV.map((item) => (
