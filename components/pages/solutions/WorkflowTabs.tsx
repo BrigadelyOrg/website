@@ -4,6 +4,9 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
+import { StateDot } from "@/components/pages/styles";
+import { ACCENT_STYLES, type Accent } from "@/content/categories";
+import type { LedgerRow } from "@/content/exampleLedger";
 import { cn } from "@/lib/utils";
 
 export type WorkflowTab = {
@@ -11,21 +14,33 @@ export type WorkflowTab = {
   title: string;
   body: string;
   link?: { href: string; label: string } | null;
-  /** The drawing shown beside the text (rendered on the server). */
+  /** The picture shown beside the text (rendered on the server). */
   preview: ReactNode;
+  accent?: Accent;
+  /** The ledger row this tab writes to. */
+  ledgerKey?: string | null;
 };
 
 const FOCUS_RING_DARK =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3A8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1311]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+
+/** The soft colour behind a drawing, in its category's accent. */
+const GLOWS: Record<Accent, string> = {
+  josh: "radial-gradient(60% 60% at 50% 45%, rgba(237,184,110,0.38), transparent 75%)",
+  kim: "radial-gradient(60% 60% at 50% 45%, rgba(169,153,198,0.42), transparent 75%)",
+  bud: "radial-gradient(60% 60% at 50% 45%, rgba(219,200,177,0.36), transparent 75%)",
+};
+
+const ROW_HEIGHT = 52;
 
 /**
- * The solution pages' "how Brigadely helps" switcher (WAI-ARIA tabs with
- * automatic activation): numbered tabs, and a panel with the drawing of that
- * product's screen, what it does and a link to its product page. Arrow keys,
- * Home and End move between tabs. Every panel is in the server-rendered HTML;
- * the inactive ones use `hidden`.
+ * A numbered workflow on Brand Black (WAI-ARIA tabs, automatic activation;
+ * arrow keys, Home and End move between tabs). Each tab shows
+ * that product's screen and what it does, and, with `ledger`, highlights the
+ * entry it writes in a running ledger underneath. Every panel is in the
+ * server-rendered HTML; the inactive ones use `hidden`.
  */
-export default function WorkflowTabs({ tabs }: { tabs: readonly WorkflowTab[] }) {
+export default function WorkflowTabs({ tabs, ledger = [] }: { tabs: readonly WorkflowTab[]; ledger?: readonly LedgerRow[] }) {
   const id = useId();
   const [active, setActive] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -51,15 +66,18 @@ export default function WorkflowTabs({ tabs }: { tabs: readonly WorkflowTab[] })
     move();
   };
 
+  const activeRow = ledger.findIndex((row) => row.key === tabs[active]?.ledgerKey);
+
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-10">
       <div
         role="tablist"
-        aria-label="How Brigadely helps"
-        className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0"
+        aria-label="How it works"
+        className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0"
       >
         {tabs.map((tab, index) => {
           const selected = index === active;
+          const accent = tab.accent ? ACCENT_STYLES[tab.accent] : null;
           return (
             <button
               key={tab.key}
@@ -75,74 +93,108 @@ export default function WorkflowTabs({ tabs }: { tabs: readonly WorkflowTab[] })
               onClick={() => setActive(index)}
               onKeyDown={onKeyDown}
               className={cn(
-                "group relative flex shrink-0 items-baseline gap-4 rounded-full border px-4 py-2.5 text-left font-sans transition-colors",
-                "lg:rounded-none lg:border-0 lg:border-t lg:border-white/10 lg:px-0 lg:py-5 lg:last:border-b",
+                "group relative flex shrink-0 items-center gap-3 rounded-lg border px-4 py-2.5 text-left font-sans transition-colors lg:border-transparent lg:px-4 lg:py-3.5",
                 selected
-                  ? "border-white bg-white text-[#111111] lg:bg-transparent lg:text-white"
-                  : "border-white/15 text-white/70 hover:text-white",
+                  ? "border-white bg-white text-ink lg:border-white/10 lg:bg-white/[0.07] lg:text-white"
+                  : "border-white/15 text-white/70 hover:text-white lg:hover:bg-white/[0.03]",
                 FOCUS_RING_DARK,
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "hidden text-xs font-bold tabular-nums lg:inline",
-                  selected ? "text-[#7DD3A8]" : "text-white/45",
-                )}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="whitespace-nowrap text-sm font-semibold lg:whitespace-normal lg:text-lg lg:font-bold lg:leading-snug">
-                {tab.title}
-              </span>
-              {/* The selected tab's progress line (desktop) */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute -top-px left-0 hidden h-0.5 bg-[#7DD3A8] transition-[width] duration-500 motion-reduce:transition-none lg:block",
-                  selected ? "w-full" : "w-0",
+                  "h-2.5 w-2.5 shrink-0 rounded-[3px] transition-opacity",
+                  accent ? accent.line : "bg-brand-500",
+                  selected ? "opacity-100" : "opacity-50 group-hover:opacity-80",
                 )}
               />
+              <span className="whitespace-nowrap text-sm font-medium lg:whitespace-normal lg:text-base">{tab.title}</span>
+              <span aria-hidden="true" className="ml-auto hidden text-xs font-medium tabular-nums text-white/55 lg:inline">
+                {String(index + 1).padStart(2, "0")}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {tabs.map((tab, index) => (
-        <div
-          key={tab.key}
-          id={`${id}-panel-${index}`}
-          role="tabpanel"
-          aria-labelledby={`${id}-tab-${index}`}
-          tabIndex={0}
-          hidden={index !== active}
-          className={cn("rounded-[28px] outline-none", FOCUS_RING_DARK)}
-        >
-          <div className="grid gap-8 rounded-[28px] border border-white/10 bg-white/[0.05] p-4 backdrop-blur-xl sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:items-center xl:gap-10 xl:p-8">
-            <div className="relative motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-500">
-              <div aria-hidden="true" className="absolute -inset-6 rounded-full bg-primary/30 blur-3xl" />
-              <div role="img" aria-label={`Illustration: ${tab.title}`} className="relative">
-                <div aria-hidden="true">{tab.preview}</div>
+      <div className="min-w-0">
+        {tabs.map((tab, index) => (
+          <div
+            key={tab.key}
+            id={`${id}-panel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-${index}`}
+            tabIndex={0}
+            hidden={index !== active}
+            className={cn("rounded-2xl outline-none", FOCUS_RING_DARK)}
+          >
+            <div className="grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-md md:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
+              <div className="relative flex min-h-[20rem] items-center justify-center p-5 sm:p-8">
+                <div aria-hidden="true" className="absolute inset-0" style={{ backgroundImage: GLOWS[tab.accent ?? "kim"] }} />
+                <div className="relative w-full max-w-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500">{tab.preview}</div>
+              </div>
+              <div className="flex flex-col justify-center border-t border-white/10 p-6 sm:p-8 md:border-l md:border-t-0">
+                <h3 className="font-sans text-xl font-semibold leading-snug text-white md:text-2xl">{tab.title}</h3>
+                <p className="mt-3 font-sans text-[15px] leading-[1.55] text-white/75">{tab.body}</p>
+                {tab.link && (
+                  <Link
+                    href={tab.link.href}
+                    className={cn("mt-6 inline-flex items-center gap-1.5 self-start rounded-sm font-sans text-[15px] font-semibold text-white hover:underline", FOCUS_RING_DARK)}
+                  >
+                    {tab.link.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                )}
               </div>
             </div>
-            <div className="px-2 pb-2 sm:px-0 sm:pb-0">
-              <h3 className="font-sans text-2xl font-black leading-tight tracking-[-0.02em] text-white">{tab.title}</h3>
-              <p className="mt-4 font-sans text-[15px] leading-relaxed text-white/75">{tab.body}</p>
-              {tab.link && (
-                <Link
-                  href={tab.link.href}
-                  className={cn(
-                    "mt-6 inline-flex items-center gap-1.5 rounded-sm font-sans text-sm font-semibold text-[#7DD3A8] hover:underline",
-                    FOCUS_RING_DARK,
-                  )}
-                >
-                  {tab.link.label} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
-              )}
+          </div>
+        ))}
+
+        {/* The running ledger: every tab writes one entry, and the open one is highlighted. Decoration beside the panels. */}
+        {ledger.length > 0 && (
+          <div aria-hidden="true" className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] max-sm:hidden">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-2.5 font-sans text-xs text-white/60">
+              <span className="font-medium text-white/80">Ledger, this month</span>
+              <span>Example figures</span>
+            </div>
+            <div className="relative">
+              <div
+                className={cn(
+                  "absolute inset-x-0 top-0 border-l-2 bg-white/[0.07] transition-[transform,border-color] duration-500 ease-out motion-reduce:transition-none",
+                  activeRow >= 0 ? ACCENT_STYLES[ledger[activeRow].accent].border : "opacity-0",
+                )}
+                style={{ height: ROW_HEIGHT, transform: `translateY(${Math.max(activeRow, 0) * ROW_HEIGHT}px)` }}
+              />
+              <ul className="relative divide-y divide-white/[0.06]">
+                {ledger.map((row, index) => {
+                  const on = index === activeRow;
+                  return (
+                    <li
+                      key={row.key}
+                      style={{ height: ROW_HEIGHT }}
+                      className={cn(
+                        "grid grid-cols-[minmax(0,1fr)_auto_7.5rem] items-center gap-6 px-5 font-sans text-[13px] transition-colors duration-300",
+                        on ? "text-white" : "text-white/55",
+                      )}
+                    >
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span className={cn("h-2 w-2 shrink-0 rounded-[2px]", ACCENT_STYLES[row.accent].line, !on && "opacity-50")} />
+                        <span className="truncate">
+                          <span className="font-medium">{row.label}</span> <span className="opacity-70">{row.detail}</span>
+                        </span>
+                      </span>
+                      <span className="font-medium tabular-nums">{row.amount}</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <StateDot state={row.state} className={on ? undefined : "opacity-60"} />
+                        {row.status}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
-        </div>
-      ))}
+        )}
+      </div>
     </div>
   );
 }

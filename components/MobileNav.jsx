@@ -9,7 +9,7 @@ import { useState } from "react";
 import { LuMenu } from "react-icons/lu";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { PLATFORM_GROUPS, PLATFORM_MENU, RESOURCE_GROUPS, SECTION_NAV } from "@/content/navigation";
+import { PLATFORM_GROUPS, PLATFORM_MENU, resourceGroups, SECTION_NAV } from "@/content/navigation";
 import { SIGNIN_URL, SIGNUP_URL } from "@/lib/site";
 
 const FOCUS_RING =
@@ -24,7 +24,7 @@ const isCurrentPath = (pathname, href) =>
  * sections. The desktop menu (Nav.tsx) is in every page's HTML for crawlers;
  * this sheet only renders while open.
  */
-const MobileNav = ({ solutionGroups = [] }) => {
+const MobileNav = ({ solutionGroups = [], comparisons = [] }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(null);
@@ -39,16 +39,16 @@ const MobileNav = ({ solutionGroups = [] }) => {
   const linkList = (items, labelledBy) => (
     <ul aria-labelledby={labelledBy} className="space-y-0.5">
       {items.map((item) => {
-        const current = isCurrentPath(pathname, item.href);
+        const current = pathname === item.href;
         return (
           <li key={item.href}>
             <Link
               href={item.href}
               onClick={closeMenu}
               aria-current={current ? "page" : undefined}
-              className={`block rounded-lg px-2 py-2.5 transition-colors hover:bg-[#F4EFE4]/70 ${FOCUS_RING}`}
+              className={`block rounded-lg px-2 py-2.5 transition-colors hover:bg-[#F5F5F5]/70 ${FOCUS_RING}`}
             >
-              <span className={`block font-sans text-[15px] font-semibold ${current ? "text-primary-dark" : "text-[#111111]"}`}>
+              <span className={`block font-sans text-[15px] font-semibold ${current ? "text-primary-dark" : "text-[#0A0A0A]"}`}>
                 {item.name}
               </span>
               {item.subtitle && <span className="block font-sans text-xs leading-snug text-gray-600">{item.subtitle}</span>}
@@ -65,7 +65,7 @@ const MobileNav = ({ solutionGroups = [] }) => {
       const headingId = `mobile-nav-${id}-${index}`;
       return (
         <div key={group.heading} className="mt-3 first:mt-0">
-          <p id={headingId} className="px-2 pb-1 pt-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-gray-600">
+          <p id={headingId} className="px-2 pb-1 pt-2 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-gray-600">
             {group.heading}
           </p>
           {linkList(group.items, headingId)}
@@ -114,7 +114,7 @@ const MobileNav = ({ solutionGroups = [] }) => {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetTrigger aria-label="Open menu" className={`flex items-center justify-center rounded-sm ${FOCUS_RING}`}>
-        <LuMenu aria-hidden="true" className="text-[28px] text-[#111111]" />
+        <LuMenu aria-hidden="true" className="text-[28px] text-[#0A0A0A]" />
       </SheetTrigger>
 
       <SheetContent className="flex flex-col overflow-y-auto bg-white" side="right">
@@ -156,7 +156,7 @@ const MobileNav = ({ solutionGroups = [] }) => {
               </Link>
             );
           })}
-          {section("resources", "Resources", groupedLinks("resources", RESOURCE_GROUPS))}
+          {section("resources", "Resources", groupedLinks("resources", resourceGroups(comparisons)))}
         </nav>
 
         <div className="mt-auto flex flex-col items-center gap-4 pt-8">
@@ -171,7 +171,7 @@ const MobileNav = ({ solutionGroups = [] }) => {
             href={SIGNUP_URL}
             target="_blank"
             onClick={closeMenu}
-            className="w-full rounded-full bg-primary px-6 py-3.5 text-center font-sans font-semibold text-white transition duration-200 hover:opacity-90"
+            className="w-full rounded-lg bg-primary px-5 py-3 text-center font-sans font-semibold text-white transition duration-200 hover:opacity-90"
           >
             Start free trial
           </Link>

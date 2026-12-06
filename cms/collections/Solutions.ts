@@ -8,7 +8,7 @@ import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
 import { revalidateBlogHooks } from "../hooks/revalidateBlog";
 import { revalidateSolutionsMenu } from "../../lib/pages/menu-cache";
 
-const PRODUCT_OPTIONS = FEATURE_SLUGS.map((slug) => ({ label: FEATURE_NAV[slug].name, value: slug }));
+export const PRODUCT_OPTIONS = FEATURE_SLUGS.map((slug) => ({ label: FEATURE_NAV[slug].name, value: slug }));
 
 /** The three page designs (app/(frontend)/solutions/[slug]/page.tsx). */
 export const SOLUTION_LAYOUTS = [

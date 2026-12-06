@@ -1,37 +1,23 @@
 import type { Emphasised } from "@/content/featurePages";
 
-/** Styles shared by the feature page sections. */
-export const EYEBROW = "font-sans text-[11px] font-bold uppercase tracking-[0.18em]";
-export const H2 = "text-balance font-sans text-4xl font-black leading-[0.98] tracking-[-0.03em] md:text-5xl";
+/** Styles shared across pages, from the Brand Identity 2026 type scale. */
+/** H6: tracked uppercase micro-label above a heading. */
+export const EYEBROW = "font-sans text-xs font-semibold uppercase leading-5 tracking-[0.08em]";
+/** H2: bold, the guide's 32pt, no letter-spacing. */
+export const H2 = "text-balance font-sans text-[2rem] font-bold leading-[1.2] md:text-[2.75rem] md:leading-[1.16]";
+/** H3: semibold, the guide's 22pt, for cards and sub-sections. */
+export const H3 = "text-balance font-sans text-xl font-semibold leading-[1.36] md:text-2xl";
+/** Body copy: #555555, 1.55 line-height, at most 75 characters a line. */
+export const BODY = "max-w-[75ch] font-sans text-base leading-[1.55] text-gray-600";
 export const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 /** Outer width of the full-bleed panels (hero, ledger band): the page edge less a 12-16px gutter. */
 export const PANEL_WIDTH = "mx-auto max-w-[88rem]";
-/** The ledger band image: half of a max-w-6xl grid. */
-export const SCREENSHOT_SIZES = "(min-width: 1408px) 36rem, (min-width: 960px) 42vw, 100vw";
 
-/** The two dark surfaces (near-black and deep green) and the light green used for emphasis on them. */
-export const DARK_BG = "bg-[#111111]";
-export const DEEP_GREEN_BG = "bg-[#0B3D26]";
-export const ON_DARK_ACCENT = "text-[#7DD3A8]";
-
-/**
- * Icon tiles take turns through the home page's chip styles: mint,
- * near-black, white and solid green. On white cards, bone replaces white so
- * the tile stays visible.
- */
-export const TILE_STYLES = [
-  "bg-brand-mint text-primary",
-  "bg-[#111111] text-white",
-  "bg-white text-primary",
-  "bg-primary text-white",
-];
-export const TILE_STYLES_ON_WHITE = [
-  "bg-brand-mint text-primary",
-  "bg-[#111111] text-white",
-  "bg-[#F4EFE4] text-primary",
-  "bg-primary text-white",
-];
+/** The two dark surfaces (Brand Black and Brand Green) and the light green used for emphasis on black. */
+export const DARK_BG = "bg-ink";
+export const DEEP_GREEN_BG = "bg-primary";
+export const ON_DARK_ACCENT = "text-brand-500";
 
 /** A headline with its `emphasis` in brand green (or `emphasisClassName`); the text itself is unchanged. */
 export function EmphasisedText({

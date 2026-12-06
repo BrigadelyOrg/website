@@ -38,10 +38,10 @@ export default function CostEstimator({ maxSaving }: { maxSaving: number }) {
   };
 
   return (
-    <div className="rounded-[24px] bg-white p-6 font-sans sm:p-8">
+    <div className="rounded-2xl bg-white p-6 font-sans sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <label htmlFor={`${id}-staff`} className="block text-sm font-semibold text-[#111111]">
+          <label htmlFor={`${id}-staff`} className="block text-sm font-semibold text-[#0A0A0A]">
             Employees you pay each month
           </label>
           <input
@@ -50,10 +50,10 @@ export default function CostEstimator({ maxSaving }: { maxSaving: number }) {
             value={input}
             onChange={(event) => onChange(event.target.value)}
             aria-describedby={`${id}-note`}
-            className="mt-2 w-32 rounded-xl border border-gray-300 px-4 py-3 text-lg font-bold text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="mt-2 w-32 rounded-xl border border-gray-300 px-4 py-3 text-lg font-bold text-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           />
         </div>
-        <BillingSwitch maxSaving={maxSaving} className="bg-[#F4EFE4]" />
+        <BillingSwitch maxSaving={maxSaving} className="bg-[#F5F5F5]" />
       </div>
 
       <div aria-live="polite" className="mt-6">
@@ -61,9 +61,9 @@ export default function CostEstimator({ maxSaving }: { maxSaving: number }) {
 
         {estimate?.kind === "talk-to-us" && (
           <div className="rounded-2xl bg-brand-mint px-5 py-5">
-            <p className="text-base font-semibold text-[#111111]">More than {MAX_STAFF} staff? Let&apos;s talk.</p>
+            <p className="text-base font-semibold text-[#0A0A0A]">More than {MAX_STAFF} staff? Let&apos;s talk.</p>
             <p className="mt-1 text-sm text-gray-700">We&apos;ll put together pricing for your team.</p>
-            <Link href="/book-a-demo" className="mt-4 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-dark">
+            <Link href="/book-a-demo" className="mt-4 inline-flex rounded-lg bg-primary px-6 py-3 text-[15px] font-semibold text-white hover:bg-primary-dark">
               Talk to us
             </Link>
           </div>
@@ -71,44 +71,44 @@ export default function CostEstimator({ maxSaving }: { maxSaving: number }) {
 
         {estimate?.kind === "plan" && (
           <>
-            <p className="text-base font-semibold leading-snug text-[#111111]">
+            <p className="text-base font-semibold leading-snug text-[#0A0A0A]">
               You&apos;d be on <span className="text-primary-dark">{estimate.plan.name}</span>
               {billing === "annual" ? ", billed annually:" : ", billed monthly:"}
             </p>
             <dl className="mt-4 text-sm">
               <div className="flex justify-between gap-4 py-2.5">
                 <dt className="text-gray-600">Platform fee{billing === "annual" ? " (monthly equivalent)" : ""}</dt>
-                <dd className="font-semibold text-[#111111]">{naira(estimate.platformFee)}</dd>
+                <dd className="font-semibold text-[#0A0A0A]">{naira(estimate.platformFee)}</dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
                 <dt className="text-gray-600">
                   {estimate.employees} employees × {naira(estimate.plan.perEmployee)}
                 </dt>
-                <dd className="font-semibold text-[#111111]">{naira(estimate.perEmployeeTotal)}</dd>
+                <dd className="font-semibold text-[#0A0A0A]">{naira(estimate.perEmployeeTotal)}</dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
                 <dt className="text-gray-600">
                   Paying {estimate.employees} salaries ({estimate.employees} × {naira(estimate.plan.transferOut)})
                 </dt>
-                <dd className="font-semibold text-[#111111]">{naira(estimate.salaryTransfers)}</dd>
+                <dd className="font-semibold text-[#0A0A0A]">{naira(estimate.salaryTransfers)}</dd>
               </div>
               <div className="flex justify-between gap-4 border-t border-gray-100 py-2.5">
                 <dt className="text-gray-600">VAT ({VAT_LABEL})</dt>
-                <dd className="font-semibold text-[#111111]">{naira(estimate.vat)}</dd>
+                <dd className="font-semibold text-[#0A0A0A]">{naira(estimate.vat)}</dd>
               </div>
               <div className="mt-2 flex items-end justify-between gap-4 rounded-2xl bg-brand-mint px-4 py-4">
-                <dt className="font-semibold text-[#111111]">
+                <dt className="font-semibold text-[#0A0A0A]">
                   Total a month
                   <span className="block text-xs font-normal text-gray-600">including VAT</span>
                 </dt>
-                <dd className="text-3xl font-black tracking-[-0.03em] text-primary-dark">{naira(estimate.total)}</dd>
+                <dd className="text-3xl font-bold tracking-[-0.01em] text-primary-dark">{naira(estimate.total)}</dd>
               </div>
             </dl>
             <Link
               href={SIGNUP_URL}
               target="_blank"
               rel="noopener"
-              className="mt-6 inline-flex rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white hover:bg-primary-dark"
+              className="mt-6 inline-flex rounded-lg bg-primary px-5 py-3 text-[15px] font-semibold text-white hover:bg-primary-dark"
             >
               {TRIAL_CTA}
             </Link>

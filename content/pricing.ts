@@ -1,15 +1,4 @@
-import {
-  BadgeCheck,
-  Building2,
-  CalendarCheck,
-  Headset,
-  Lock,
-  PiggyBank,
-  ReceiptText,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
-
+import type { Accent } from "./categories";
 import { TRIAL_LABEL } from "../lib/site";
 
 /**
@@ -18,7 +7,7 @@ import { TRIAL_LABEL } from "../lib/site";
  * - PLANS: the plan grid (each plan's price and fees, by team size).
  * - EVERY_PLAN_RULES: rules that apply to every plan (large transfers, what
  *   annual billing discounts, VAT), in a strip under the grid.
- * - INCLUDED: what every plan comes with, beyond the grid.
+ * - INCLUDED and PROMISES: what every plan comes with, beyond the grid, grouped by category.
  * - estimateMonthlyCost(): the estimator's monthly cost for a team size, computed from PLANS.
  *
  * Prices are in Nigerian Naira and exclude 7.5% VAT. Never show Brigadely's
@@ -168,16 +157,42 @@ export const EVERY_PLAN_RULES: readonly { title: string; text: string }[] = [
  * so it is a row in the grid instead of here. `href`: the feature page that
  * covers the item, linked from its card.
  */
-export const INCLUDED: readonly { text: string; icon: LucideIcon; href?: string }[] = [
-  { text: "Payroll in one approval, with payslips", icon: BadgeCheck, href: "/payroll" },
-  { text: "Pension remittance included on every plan", icon: PiggyBank, href: "/statutory-compliance" },
-  { text: "Vendor and bill payments from your business wallet", icon: ReceiptText, href: "/vendor-payments" },
-  { text: "Expenses and staff claims", icon: Wallet, href: "/expense-management" },
-  { text: "A dedicated account number to fund your wallet", icon: Building2 },
-  { text: "Local support from our team in Nigeria", icon: Headset },
-  { text: `${TRIAL_LABEL} on every plan`, icon: CalendarCheck },
-  { text: "Your price is locked: the price you sign up at is the price you keep", icon: Lock },
+export type IncludedGroup = {
+  heading: string;
+  /** The category colour (content/categories.ts). */
+  accent: Accent;
+  items: readonly { text: string; href?: string }[];
+};
+
+export const INCLUDED: readonly IncludedGroup[] = [
+  {
+    heading: "Pay people",
+    accent: "josh",
+    items: [
+      { text: "Payroll in one approval, with payslips", href: "/payroll" },
+      { text: "Expenses and staff claims", href: "/expense-management" },
+    ],
+  },
+  {
+    heading: "Stay compliant",
+    accent: "kim",
+    items: [{ text: "Pension remittance on every plan", href: "/statutory-compliance" }],
+  },
+  {
+    heading: "Pay the business's bills",
+    accent: "bud",
+    items: [
+      { text: "Vendor and bill payments from your business wallet", href: "/vendor-payments" },
+      { text: "A dedicated account number to fund your wallet" },
+    ],
+  },
 ];
+
+/** Promises that come with every plan, shown beside the list. */
+export const PROMISES = {
+  priceLock: { heading: "Your price is locked.", body: "The price you sign up at is the price you keep." },
+  others: [`${TRIAL_LABEL} on every plan`, "Local support from our team in Nigeria"],
+} as const;
 
 
 

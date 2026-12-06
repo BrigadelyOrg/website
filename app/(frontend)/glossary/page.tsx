@@ -46,8 +46,8 @@ export default async function GlossaryPage({ searchParams }: PageProps) {
       <JsonLd data={termSetSchema} />
 
       <GlossaryDirectory terms={terms} initialQuery={query}>
-        <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">Glossary</p>
-        <h1 className="mx-auto mt-6 max-w-4xl text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] sm:text-5xl md:text-6xl">
+        <p className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-primary-dark">Glossary</p>
+        <h1 className="mx-auto mt-6 max-w-4xl text-balance font-sans text-4xl font-bold leading-[1.12] tracking-[-0.01em] text-[#0A0A0A] sm:text-5xl md:text-6xl">
           Nigerian Payroll, Tax &amp; Finance <span className="text-primary">Glossary.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-3xl font-sans text-base leading-relaxed text-gray-600 md:text-lg">

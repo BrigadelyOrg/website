@@ -12,49 +12,13 @@
  * - Nigerian terminology follows the Nigeria Tax Act 2025 (in force from
  *   1 January 2026): the federal authority is the Nigeria Revenue Service
  *   (NRS), and the old consolidated relief has been replaced by rent relief.
- * - Images are fixed slots under /public/images/features/<slug>/ (hero.jpg,
- *   ledger.jpg), plus a share image per page at /public/images/og/<slug>.jpg
- *   (1200×630). To replace one, overwrite the file at the same path, keeping
- *   the shape given by SPLIT_HERO_SIZE, WIDE_SIZE or OG_SIZE below, and update
- *   its alt text here. If a file is missing, the page shows a placeholder with the
- *   expected path and size (components/features/FeatureImage.tsx).
- * - The current images (except the payroll hero) are stock photos from Pexels
- *   with illustrative cards added; the names and amounts on the cards are
- *   examples, not customer data.
+ * - Since December 2026 the pages draw each product's screen in code
+ *   (components/pages/solutions/ProductPreview.tsx) over a 4K photo
+ *   (components/features/FeatureHero.tsx, content/stockImages.ts). The old photo
+ *   composites in /public/images/features/<slug>/ (hero.jpg, ledger.jpg) and
+ *   their slots below are kept but not shown. Each page's share image is
+ *   /public/images/og/<slug>.jpg (1200×630).
  */
-import {
-  Archive,
-  ArrowLeftRight,
-  Banknote,
-  Boxes,
-  CalendarClock,
-  Calculator,
-  ClipboardCheck,
-  Coins,
-  FileCheck2,
-  FileSignature,
-  FileText,
-  HandCoins,
-  History,
-  House,
-  Landmark,
-  Laptop,
-  ListChecks,
-  MapPin,
-  Percent,
-  PiggyBank,
-  ScanLine,
-  ScrollText,
-  ShieldCheck,
-  Tags,
-  TrendingDown,
-  Truck,
-  UserCheck,
-  Users,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
-
 import type { FeatureSlug } from "./navigation";
 import { LIVE_REMITTANCES } from "./capabilities";
 
@@ -69,9 +33,9 @@ export type ImageSlot = {
 /** A headline with one word or phrase (`emphasis`, a substring of `text`) in brand green. */
 export type Emphasised = { text: string; emphasis: string };
 
-export type Capability = { icon: LucideIcon; title: string; body: string };
+export type Capability = { title: string; body: string };
 
-export type LedgerLink = { icon: LucideIcon; label: string; body: string };
+export type LedgerLink = { label: string; body: string };
 
 /** Plain text only: answers are also the FAQPage structured data. */
 export type FeatureFaq = { question: string; answer: string };
@@ -122,7 +86,7 @@ export type AuthorityRow = { deduction: string; payer: string; paidTo: string };
 
 /** Two payout options side by side; each row gives one value per column. */
 export type Comparison = {
-  columns: [{ label: string; icon: LucideIcon }, { label: string; icon: LucideIcon }];
+  columns: [{ label: string }, { label: string }];
   rows: { label: string; values: [string, string] }[];
 };
 
@@ -148,27 +112,15 @@ export type FeaturePageContent = {
   h1: Emphasised;
   heroLayout: HeroLayout;
   valueProp: string;
-  heroImage: ImageSlot;
   capabilities: CapabilitiesSection;
   /** "How it connects to the Brigadely ledger". */
-  ledger: { intro: string; links: LedgerLink[]; image: ImageSlot };
+  ledger: { intro: string; links: LedgerLink[] };
   glossary: GlossaryGuideSlug[];
   faqs: FeatureFaq[];
   /** Share image, used only once the file exists; otherwise the site default. */
   ogImage: ImageSlot;
 };
 
-/**
- * Recommended image sizes. Every image fills its frame edge to edge, so a
- * replacement of another shape still works (it is cropped evenly from the
- * sides or the top and bottom), but these shapes crop the least:
- * - SPLIT_HERO_SIZE (4:5) for a hero image beside the copy ("split",
- *   "split-reversed", "dark"). The panel's shape changes with the screen, so
- *   keep people and text within the middle 70% of the width and 80% of the height.
- * - WIDE_SIZE (16:10) for a centred hero and the ledger images, shown uncropped.
- */
-const SPLIT_HERO_SIZE = { width: 1200, height: 1500 };
-const WIDE_SIZE = { width: 1600, height: 1000 };
 const OG_SIZE = { width: 1200, height: 630 };
 
 export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
@@ -184,38 +136,27 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     // TODO: confirm live
     valueProp:
       "Brigadely works out gross-to-net pay for every employee, produces payslips and pays net salaries to staff bank accounts. Each approved run is recorded on the same ledger as your statutory remittances, contractor payouts and supplier payments.",
-    heroImage: {
-      src: "/images/features/payroll/hero.jpg",
-      alt: "A smiling professional at his desk, beside Brigadely cards for a completed ₦48,500,000 payroll, Naira payouts, vendor payments and employees",
-      // The supplied photo's own size (16:10, like WIDE_SIZE).
-      width: 1312,
-      height: 816,
-    },
     capabilities: {
       layout: "steps",
       heading: { text: "From pay structure to payout.", emphasis: "payout." },
       cards: [
         // TODO: confirm live
         {
-          icon: Calculator,
           title: "Gross-to-net from your pay structure",
           body: "Set each employee's pay as basic salary, housing and transport allowances plus any other earnings. Brigadely applies pension and PAYE deductions to that structure and shows how every net figure was reached before you approve the run.",
         },
         // TODO: confirm live
         {
-          icon: CalendarClock,
           title: "Off-cycle and 13th-month runs",
           body: "Pay a bonus, a correction or a final settlement between regular pay dates without reopening the month. Off-cycle and 13th-month runs use the same deduction rules and are recorded as runs of their own.",
         },
         // TODO: confirm live
         {
-          icon: FileText,
           title: "Payslips for every employee",
           body: "Every approved run generates a payslip per employee itemising earnings, statutory deductions and net pay for the period, so each person has a clear record and you keep a copy for every month.",
         },
         // TODO: confirm live
         {
-          icon: Landmark,
           title: "Payouts to Nigerian bank accounts",
           body: "Approved net pay is sent to each employee's bank account, and every transfer is linked to the payslip and run it belongs to, so a failed or returned payment is easy to trace.",
         },
@@ -227,26 +168,18 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         "A payroll run in Brigadely is not a file you export to another system. Once approved, it posts to the ledger that holds the rest of your outgoing payments.",
       links: [
         {
-          icon: ShieldCheck,
           label: "Statutory compliance",
           body: "The deductions calculated in each run become the PAYE and pension amounts you owe, tied to the employees and period that produced them.",
         },
         {
-          icon: ArrowLeftRight,
           label: "Payments",
           body: "Salary transfers are recorded against the run, so the cash that left your account reconciles to payroll without a spreadsheet in between.",
         },
         {
-          icon: History,
           label: "Audit trail",
           body: "Who prepared, edited and approved each run is logged with it, which helps when an auditor or tax officer asks how a figure was reached.",
         },
       ],
-      image: {
-        src: "/images/features/payroll/ledger.jpg",
-        alt: "A professional reviewing payroll on a laptop, beside a Brigadely ledger card for October's payroll run: net pay, PAYE, pension and NHF from ₦48,500,000 gross pay",
-        ...WIDE_SIZE,
-      },
     },
     glossary: [
       "13th-month-salary",
@@ -301,11 +234,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     // TODO: confirm live
     valueProp:
       `Brigadely works out ${LIVE_REMITTANCES} from the payroll you approve, remits and files them, records what is due to each authority, and keeps the history your annual returns and tax clearance applications depend on.`,
-    heroImage: {
-      src: "/images/features/statutory-compliance/hero.jpg",
-      alt: "An accountant working through payroll figures with a calculator, beside Brigadely cards for October's statutory deductions and the PAYE, pension and NHF amounts by authority",
-      ...SPLIT_HERO_SIZE,
-    },
     capabilities: {
       layout: "authorities",
       heading: { text: "Every deduction, matched to its authority.", emphasis: "authority." },
@@ -340,25 +268,21 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
       cards: [
         // TODO: confirm live
         {
-          icon: MapPin,
           title: "PAYE by State Internal Revenue Service",
           body: "PAYE is owed to the State Internal Revenue Service where each employee lives, such as LIRS in Lagos or FCT-IRS in Abuja. Brigadely records each employee's state of residence and groups PAYE by authority on every run.",
         },
         // TODO: confirm live
         {
-          icon: PiggyBank,
           title: "Pension contributions by PFA",
           body: "Employee and employer pension contributions are calculated on each run and grouped by Pension Fund Administrator using each employee's RSA PIN, giving you a schedule for every PFA your staff use.",
         },
         // TODO: confirm live
         {
-          icon: House,
           title: "NHF, NSITF and ITF",
           body: `NHF is deducted from employees' basic salary, while NSITF and ITF are contributions the employer pays on top of payroll. Brigadely will calculate and remit all three from 2027.`,
         },
         // TODO: confirm live
         {
-          icon: ClipboardCheck,
           title: "Remittance records for year end",
           body: "Each remittance is recorded against the run it came from. By year end, PAYE per employee is already in one place for your annual return (Form H1), and remittance records support tax clearance certificate applications.",
         },
@@ -370,26 +294,18 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         "Statutory deductions are not a separate spreadsheet rebuilt every month. They come from approved payroll runs and stay connected to them on the Brigadely ledger.",
       links: [
         {
-          icon: Banknote,
           label: "Payroll",
           body: "Each deduction traces back to the employee, pay period and run that produced it, so a correction to payroll is reflected in what you owe.",
         },
         {
-          icon: ArrowLeftRight,
           label: "Payments",
           body: "When you pay an authority, the payment is recorded against the obligations it settles, which keeps outstanding amounts visible until they are cleared.",
         },
         {
-          icon: History,
           label: "Audit trail",
           body: "Calculations, approvals and remittance records stay on file by period: the evidence a tax audit or a TCC application typically asks for.",
         },
       ],
-      image: {
-        src: "/images/features/statutory-compliance/ledger.jpg",
-        alt: "Hands on a calculator beside a Brigadely card listing October's PAYE, pension and NHF remittances, each marked settled or outstanding",
-        ...WIDE_SIZE,
-      },
     },
     glossary: [
       "paye",
@@ -449,19 +365,14 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     // TODO: confirm live
     valueProp:
       "Keep contractors, their statements of work and their invoices next to your payroll. Approve work against what was agreed, deduct withholding tax where it applies, then pay in Naira to a Nigerian bank account or in USDC to contractors outside Nigeria.",
-    heroImage: {
-      src: "/images/features/contractor-payments/hero.jpg",
-      alt: "A contractor working on a laptop at home, beside Brigadely cards for an approved ₦1,850,000 payout, Naira and USDC payout options and a statement of work",
-      ...SPLIT_HERO_SIZE,
-    },
     capabilities: {
       layout: "comparison",
       heading: { text: "From signed SOW to settled invoice.", emphasis: "invoice." },
       // TODO: confirm live (drawn from the value proposition and the USDC card below)
       comparison: {
         columns: [
-          { label: "Naira", icon: Landmark },
-          { label: "USDC", icon: Coins },
+          { label: "Naira" },
+          { label: "USDC" },
         ],
         rows: [
           { label: "Paid to", values: ["A Nigerian bank account", "A wallet the contractor controls"] },
@@ -475,25 +386,21 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
       cards: [
         // TODO: confirm live
         {
-          icon: UserCheck,
           title: "Contractor profiles, separate from staff",
           body: "Contractors have their own profiles instead of sitting on PAYE payroll, which keeps the employee and contractor distinction clear. Each profile holds the agreed rate, payout currency and the documents the engagement rests on.",
         },
         // TODO: confirm live
         {
-          icon: FileSignature,
           title: "Invoice approval against the SOW",
           body: "Contractors are paid on invoices tied to a statement of work or milestone. Each invoice is checked against the agreed amount and approved before payment, and both documents stay attached to the payout.",
         },
         // TODO: confirm live
         {
-          icon: Percent,
           title: "Withholding tax on contractor invoices",
           body: "Where withholding tax applies, it is calculated on the invoice and the contractor receives the net amount. The withheld sum is recorded so it can be remitted to the correct tax authority.",
         },
         // TODO: confirm live
         {
-          icon: Coins,
           title: "USDC payouts for remote contractors",
           body: "Contractors abroad, including diaspora professionals, can be paid in USDC, a stablecoin pegged to the US dollar, to a wallet they control. Each transfer reference is stored with the invoice it pays.",
         },
@@ -505,26 +412,18 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         "Contractor payouts run on the same ledger as payroll, which matters if the line between a contractor and an employee is ever questioned.",
       links: [
         {
-          icon: Banknote,
           label: "Payroll",
           body: "Contractors and employees are paid from one system under separate rules, so total people costs can be reported together without mixing PAYE and withholding tax.",
         },
         {
-          icon: ShieldCheck,
           label: "Statutory compliance",
           body: "Withholding tax taken from contractor invoices sits with your other remittances, each amount linked to the invoice it was deducted from.",
         },
         {
-          icon: History,
           label: "Audit trail",
           body: "Every payout connects to its invoice, approval and statement of work, and USDC transfers keep their on-chain reference, so a cross-border payment can be traced end to end.",
         },
       ],
-      image: {
-        src: "/images/features/contractor-payments/ledger.jpg",
-        alt: "A remote contractor at a laptop, beside a Brigadely ledger card listing Naira and USDC contractor payouts, withholding tax and payroll for October",
-        ...WIDE_SIZE,
-      },
     },
     glossary: [
       "independent-contractor-vs-employee",
@@ -578,36 +477,27 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     // TODO: confirm live
     valueProp:
       "Staff submit expenses with receipts, the right people approve them against your spend policy, and approved claims are reimbursed and coded on the ledger, so out-of-pocket spending is recorded like every other payment the business makes.",
-    heroImage: {
-      src: "/images/features/expense-management/hero.jpg",
-      alt: "A team member holding a company card, beside Brigadely cards for an approved ₦86,500 expense claim with its receipt attached and within policy",
-      ...SPLIT_HERO_SIZE,
-    },
     capabilities: {
       layout: "bento",
       heading: { text: "From receipt to reimbursement.", emphasis: "reimbursement." },
       cards: [
         // TODO: confirm live
         {
-          icon: ScanLine,
           title: "Expense capture with receipts",
           body: "Team members submit a claim with the amount, category and a photo or file of the receipt. Each claim carries its evidence from the start, so finance is not chasing paperwork at month end.",
         },
         // TODO: confirm live
         {
-          icon: Workflow,
           title: "Approval routing",
           body: "Claims go to the approver you choose, such as a line manager or department head, with a second approval above an amount you set. Each decision is stored with the approver's name and the date.",
         },
         // TODO: confirm live
         {
-          icon: ListChecks,
           title: "Spend policies",
           body: "Set limits by category or by team, for example a ceiling on travel or per-diem claims. A claim outside policy is highlighted for the approver, who can approve it with a note or send it back.",
         },
         // TODO: confirm live
         {
-          icon: HandCoins,
           title: "Reimbursement and ledger coding",
           body: "Approved claims are reimbursed to the employee's bank account and coded to an expense category and cost centre, so spend reports come from the ledger rather than a separate tracker.",
         },
@@ -619,26 +509,18 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         "Expenses are often tracked in one tool and reconciled in another weeks later. In Brigadely, a claim becomes a ledger entry when it is approved.",
       links: [
         {
-          icon: Banknote,
           label: "Payroll",
           body: "Reimbursements use the employee records payroll already holds, so bank details are kept and updated in one place.",
         },
         {
-          icon: ShieldCheck,
           label: "Statutory compliance",
           body: "Paying back a genuine business cost is different from paying an allowance. A receipt on every claim helps show that reimbursements are not taxable pay.",
         },
         {
-          icon: History,
           label: "Audit trail",
           body: "Each claim keeps its receipt, approvals and payment reference together, so a question about a single expense can be answered from one record.",
         },
       ],
-      image: {
-        src: "/images/features/expense-management/ledger.jpg",
-        alt: "A professional on a phone call with a coffee, beside a Brigadely card listing October's expense claims by cost centre and whether each has been reimbursed",
-        ...WIDE_SIZE,
-      },
     },
     glossary: ["expense-reimbursement", "audit-trail", "operating-ledger-vs-accounting-software"],
     faqs: [
@@ -686,36 +568,27 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     // TODO: confirm live
     valueProp:
       "Brigadely checks each supplier invoice against what was ordered and received before money moves, deducts withholding tax where it is due and tags every payment to a cost centre, so supplier spend is accurate and accounted for.",
-    heroImage: {
-      src: "/images/features/vendor-payments/hero.jpg",
-      alt: "A smiling supplier in a stockroom holding a clipboard, beside Brigadely cards for a ₦3,240,000 invoice matched to its purchase order, the WHT withheld and the net payment",
-      ...SPLIT_HERO_SIZE,
-    },
     capabilities: {
       layout: "checklist",
       heading: { text: "Every supplier invoice, checked before it is paid.", emphasis: "checked" },
       cards: [
         // TODO: confirm live
         {
-          icon: FileCheck2,
           title: "Invoice matching before payment",
           body: "Compare each invoice with its purchase order and delivery record before approval. Differences in quantity or price are shown to the approver, so overbilling and duplicate invoices are visible before payment rather than after.",
         },
         // TODO: confirm live
         {
-          icon: Percent,
           title: "Withholding tax on supplier payments",
           body: "Classify each supplier and transaction type, and the applicable withholding tax is deducted when the invoice is paid. The supplier receives the net amount and the withheld tax is recorded for remittance.",
         },
         // TODO: confirm live
         {
-          icon: Tags,
           title: "Cost-centre tagging",
           body: "Tag each invoice to a cost centre, project or department when it is approved. Spend by supplier, team or project then comes from the payments themselves instead of a month-end spreadsheet.",
         },
         // TODO: confirm live
         {
-          icon: History,
           title: "Payment audit logs",
           body: "Every supplier payment records who created, approved and released it, with timestamps and the invoice attached. Changes to supplier bank details are logged as well, which helps guard against payment fraud.",
         },
@@ -727,26 +600,18 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         "Supplier payments sit on the same ledger as payroll and statutory remittances, so cash leaving the business is recorded in one place.",
       links: [
         {
-          icon: Banknote,
           label: "Payroll",
           body: "Supplier and payroll costs are reported from one ledger, so operating spend by department includes both people and suppliers.",
         },
         {
-          icon: ShieldCheck,
           label: "Statutory compliance",
           body: "Withholding tax held back from suppliers is due to the Nigeria Revenue Service (NRS) for companies or the State Internal Revenue Service for individuals, and stays on your list until it is remitted.",
         },
         {
-          icon: History,
           label: "Audit trail",
           body: "From purchase order to payment reference, each step is linked, so a supplier dispute or an audit sample can be answered from a single record.",
         },
       ],
-      image: {
-        src: "/images/features/vendor-payments/ledger.jpg",
-        alt: "A business owner checking paperwork in a stockroom, beside a Brigadely card for a supplier payment: invoice, WHT withheld, cost centre and the amount paid",
-        ...WIDE_SIZE,
-      },
     },
     glossary: ["withholding-tax", "three-way-matching", "audit-trail"],
     faqs: [
@@ -794,36 +659,27 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     // TODO: confirm live
     valueProp:
       "Keep one register of the laptops, vehicles, furniture and equipment your business owns, see who holds each item, record depreciation by period and close out assets when they are sold or written off, linked to the payments that bought them.",
-    heroImage: {
-      src: "/images/features/asset-management/hero.jpg",
-      alt: "A smiling employee working on a company laptop, beside Brigadely cards for the laptop's asset tag and assignment, the asset register and its net book value",
-      ...SPLIT_HERO_SIZE,
-    },
     capabilities: {
       layout: "lifecycle",
       heading: { text: "One register for everything you own.", emphasis: "own." },
       cards: [
         // TODO: confirm live
         {
-          icon: Boxes,
           title: "A single asset register",
           body: "Record each asset with its purchase date, cost, supplier, serial number and location. One register replaces scattered spreadsheets and shows what the business owns at any point in time.",
         },
         // TODO: confirm live
         {
-          icon: Laptop,
           title: "Equipment assigned to staff",
           body: "Assign a laptop, phone or vehicle to an employee and it appears on their record. When someone leaves, you can see everything they hold and record each item's return.",
         },
         // TODO: confirm live
         {
-          icon: TrendingDown,
           title: "Depreciation by period",
           body: "Set a useful life for each asset class and record depreciation every period, with cost, accumulated depreciation and net book value shown for each item.",
         },
         // TODO: confirm live
         {
-          icon: Archive,
           title: "Disposal records",
           body: "When an asset is sold, scrapped or lost, record the date, reason and any proceeds. It leaves the active register, but its full history stays on file.",
         },
@@ -835,26 +691,18 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         "Most assets are bought with money that already moves through Brigadely, so a register entry can start from the payment instead of being typed in again.",
       links: [
         {
-          icon: Truck,
           label: "Vendor payments",
           body: "An asset bought from a supplier links to the vendor payment and invoice, so its cost on the register matches what was actually paid.",
         },
         {
-          icon: Users,
           label: "Payroll records",
           body: "Assignments sit on the same employee records payroll uses, so it is clear who holds what when someone joins, changes team or leaves.",
         },
         {
-          icon: ScrollText,
           label: "Audit trail and tax",
           body: "Purchase, assignment, depreciation and disposal entries form one history per asset, which supports your financial statements and the capital allowance schedule your accountant prepares.",
         },
       ],
-      image: {
-        src: "/images/features/asset-management/ledger.jpg",
-        alt: "An employee at a desk with office equipment, beside a Brigadely asset register card listing a laptop, a phone and a generator with their net book values",
-        ...WIDE_SIZE,
-      },
     },
     glossary: ["fixed-asset-depreciation", "audit-trail", "operating-ledger-vs-accounting-software"],
     faqs: [

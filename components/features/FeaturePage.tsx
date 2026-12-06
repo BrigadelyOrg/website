@@ -6,7 +6,9 @@ import Cta from "@/components/cta/Cta";
 import DemoLink from "@/components/cta/DemoLink";
 import { JsonLd } from "@/components/JsonLd";
 import PostCard from "@/components/blog/PostCard";
-import { BUTTON_SECONDARY, GridBackdrop, INK_BAND, TrustedLogos } from "@/components/pages/styles";
+import ProductScreen from "@/components/pages/ProductScreen";
+import { Backdrop, BUTTON_SECONDARY, GLASS_DARK, INK_BAND, TrustedLogos } from "@/components/pages/styles";
+import { PRODUCT_CLOSING } from "@/content/closing";
 import { FEATURE_PAGES, GLOSSARY_GUIDES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_NAV_ITEMS, type FeatureSlug } from "@/content/navigation";
 import { guidesForProduct } from "@/lib/blog/guides";
@@ -19,8 +21,7 @@ import { cn } from "@/lib/utils";
 import FeatureCapabilities from "./FeatureCapabilities";
 import FeatureFaqs from "./FeatureFaqs";
 import FeatureHero from "./FeatureHero";
-import FeatureImage from "./FeatureImage";
-import { EYEBROW, FOCUS_RING, H2, ON_DARK_ACCENT, PANEL_WIDTH, SCREENSHOT_SIZES } from "./shared";
+import { EYEBROW, FOCUS_RING, H2, ON_DARK_ACCENT, PANEL_WIDTH } from "./shared";
 
 /**
  * Metadata for a feature page: its briefed title (already ending in
@@ -73,11 +74,11 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
       <JsonLd data={breadcrumbSchema([{ name: navItem.name, path: `/${slug}` }])} />
 
       {/* 1. Hero */}
-      <FeatureHero page={page} navItem={navItem} />
+      <FeatureHero page={page} navItem={navItem} product={slug} />
 
       {/* 2. Module switcher (links between the six pages) and customer logos */}
       <div className="px-6 pt-14 md:pt-16">
-        <nav aria-label="Brigadely platform" className="mx-auto max-w-6xl">
+        <nav aria-label="Brigadely platform" className="mx-auto max-w-7xl">
           <p className="text-center font-sans text-sm font-semibold text-gray-600">Explore the platform</p>
           <ul className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:justify-center lg:overflow-visible lg:px-0">
             {FEATURE_NAV_ITEMS.map((item) => {
@@ -89,10 +90,10 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
                     href={item.href}
                     aria-current={current ? "page" : undefined}
                     className={cn(
-                      "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 font-sans text-sm font-semibold transition-colors",
+                      "inline-flex items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2.5 font-sans text-sm font-semibold transition-colors",
                       current
-                        ? "border-[#111111] bg-[#111111] text-white"
-                        : "border-gray-200 bg-white text-[#111111] hover:border-primary hover:text-primary",
+                        ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
+                        : "border-gray-200 bg-white text-[#0A0A0A] hover:border-primary hover:text-primary",
                       FOCUS_RING,
                     )}
                   >
@@ -104,7 +105,7 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
           </ul>
         </nav>
 
-        <TrustedLogos className="mx-auto mt-10 max-w-6xl border-y border-gray-100 px-0" />
+        <TrustedLogos className="mx-auto mt-10 max-w-7xl border-y border-gray-100 px-0" />
       </div>
 
       {/* 3. Capabilities */}
@@ -112,18 +113,13 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
 
       {/* 4. How it connects to the ledger: a dark band, the image beside the three connections */}
       <section aria-labelledby="ledger-heading" className="px-3 lg:px-4">
-        <div className={`${PANEL_WIDTH} relative overflow-hidden rounded-[28px] ${INK_BAND} px-6 py-20 sm:px-10 md:py-24 lg:px-14`}>
-          <GridBackdrop tone="dark" />
-          <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-primary/20 blur-[130px]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className={`${PANEL_WIDTH} relative overflow-hidden rounded-2xl ${INK_BAND} px-6 py-20 sm:px-10 md:py-24 lg:px-14`}>
+          <Backdrop tone="dark" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="order-2 lg:order-1">
-              <FeatureImage
-                {...page.ledger.image}
-                tone="dark"
-                sizes={SCREENSHOT_SIZES}
-                className="rounded-2xl"
-                imageClassName="shadow-[0_32px_64px_-24px_rgba(0,0,0,0.5)]"
-              />
+              <div className={cn(GLASS_DARK, "p-2")}>
+                <ProductScreen name="ledger-wide" phone="ledger" sizes="(min-width: 1280px) 38rem, (min-width: 960px) 46vw, 100vw" />
+              </div>
             </div>
             <div className="order-1 lg:order-2">
               <p className={`${EYEBROW} ${ON_DARK_ACCENT}`}>The ledger</p>
@@ -150,11 +146,11 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
       </section>
 
       {/* 5. Related glossary guides */}
-      <section aria-labelledby="glossary-heading" className="mt-24 bg-[#F4EFE4] px-6 py-24 md:mt-28">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <section aria-labelledby="glossary-heading" className="mt-24 bg-[#F5F5F5] px-6 py-24 md:mt-28">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <p className={`${EYEBROW} text-primary-dark`}>Learn the terms</p>
-            <h2 id="glossary-heading" className={`${H2} mt-5 text-[#111111]`}>
+            <h2 id="glossary-heading" className={`${H2} mt-5 text-[#0A0A0A]`}>
               Related glossary <span className="text-primary">guides.</span>
             </h2>
             <p className="mt-6 max-w-md font-sans text-base leading-relaxed text-gray-600">
@@ -167,14 +163,14 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
               Browse the full glossary <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className="grid content-start border-t-2 border-[#111111] sm:grid-cols-2 sm:gap-x-8">
+          <ul className="grid content-start border-t-2 border-[#0A0A0A] sm:grid-cols-2 sm:gap-x-8">
             {page.glossary.map((guide) => (
-              <li key={guide} className="border-b border-[#111111]/10">
+              <li key={guide} className="border-b border-[#0A0A0A]/10">
                 <Link
                   href={`/glossary/${guide}`}
                   className={`group flex h-full items-center gap-4 rounded-sm py-4 ${FOCUS_RING}`}
                 >
-                  <span className="flex-1 font-sans text-[15px] font-semibold leading-snug text-[#111111] transition-colors group-hover:text-primary-dark">
+                  <span className="flex-1 font-sans text-[15px] font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-primary-dark">
                     {GLOSSARY_GUIDES[guide]}
                   </span>
                   <ArrowRight
@@ -191,9 +187,9 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
       {/* 5b. Blog articles on this product (filled in after the build; nothing shows until there are some) */}
       {guides.length > 0 && (
         <section aria-labelledby="guides-heading" className="px-6 pt-24 md:pt-28">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-7xl">
             <p className={`${EYEBROW} text-primary-dark`}>From the blog</p>
-            <h2 id="guides-heading" className={`${H2} mt-5 text-[#111111]`}>
+            <h2 id="guides-heading" className={`${H2} mt-5 text-[#0A0A0A]`}>
               Related <span className="text-primary">guides.</span>
             </h2>
             <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
@@ -207,10 +203,10 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
 
       {/* 6. FAQs (also the FAQPage structured data above) */}
       <section aria-labelledby="faq-heading" className="px-6 py-24 md:py-28">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className={`${EYEBROW} text-primary`}>FAQ</p>
-            <h2 id="faq-heading" className={`${H2} mt-5 text-[#111111]`}>
+            <h2 id="faq-heading" className={`${H2} mt-5 text-[#0A0A0A]`}>
               Frequently asked <span className="text-primary">questions.</span>
             </h2>
             <p className="mt-6 max-w-sm font-sans text-base leading-relaxed text-gray-600">
@@ -224,7 +220,7 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
 
       {/* 7. Closing band: free trial and demo */}
       <div className="px-3 pb-6 lg:px-4">
-        <Cta stage="decision" tone="dark" placement={`product-${slug}-end`} className={PANEL_WIDTH} />
+        <Cta stage="decision" tone="dark" placement={`product-${slug}-end`} {...PRODUCT_CLOSING[slug]} className={PANEL_WIDTH} />
       </div>
     </main>
   );

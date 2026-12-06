@@ -2,7 +2,7 @@ import config from "@payload-config";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 
-import type { Comparison, Solution } from "@/payload-types";
+import type { Comparison, Media, Solution } from "@/payload-types";
 
 import { BLOG_CACHE_TAG, BLOG_CACHE_TTL_SECONDS } from "../blog/cache";
 
@@ -35,6 +35,33 @@ export function getComparison(slug: string, preview: boolean): Promise<Compariso
   return preview ? findBySlug<Comparison>("comparisons", slug, true) : publishedComparison(slug);
 }
 
+export type ComparisonCard = Pick<Comparison, "title" | "slug" | "competitor" | "checkedOn"> & { summary: string; logo: Media | null };
+
+/** Every published competitor page, newest facts first: the cards on /switch and the links in the Resources menu. */
+export const getComparisonCards = unstable_cache(
+  async (): Promise<ComparisonCard[]> => {
+    const payload = await getPayload({ config });
+    const { docs } = await payload.find({
+      collection: "comparisons",
+      where: { status: { equals: "published" } },
+      select: { title: true, slug: true, competitor: true, checkedOn: true, intro: true, summary: true, logo: true },
+      sort: ["-checkedOn", "title"],
+      depth: 1,
+      pagination: false,
+    });
+    return docs.map(({ title, slug, competitor, checkedOn, intro, summary, logo }) => ({
+      title,
+      slug,
+      competitor,
+      checkedOn,
+      summary: summary?.trim() || intro,
+      logo: typeof logo === "object" ? (logo ?? null) : null,
+    }));
+  },
+  ["pages", "comparison-cards"],
+  CACHE_OPTIONS,
+);
+
 /** Published solution and comparison pages for the sitemap. */
 export const getPageSitemapEntries = unstable_cache(
   async (): Promise<{ path: string; updatedAt: string }[]> => {
@@ -47,7 +74,7 @@ export const getPageSitemapEntries = unstable_cache(
     ]);
     return [
       ...solutions.docs.map((d) => ({ path: `/solutions/${d.slug}`, updatedAt: d.updatedAt })),
-      ...comparisons.docs.map((d) => ({ path: `/compare/${d.slug}`, updatedAt: d.updatedAt })),
+      ...comparisons.docs.map((d) => ({ path: `/switch/${d.slug}`, updatedAt: d.updatedAt })),
     ];
   },
   ["pages", "sitemap-entries"],

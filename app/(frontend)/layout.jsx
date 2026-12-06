@@ -1,4 +1,4 @@
-import { Inter, Libre_Baskerville } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ROBOTS_INDEX } from "@/lib/metadata";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
-import { getSolutionsMenu } from "@/lib/pages/menu";
+import { getComparisonsMenu, getSolutionsMenu } from "@/lib/pages/menu";
 import AnalyticsLoader from "@/components/consent/AnalyticsLoader";
 import ConsentBanner from "@/components/consent/ConsentBanner";
 import { CtaTracker } from "./CtaTracker";
@@ -14,18 +14,11 @@ import { CtaTracker } from "./CtaTracker";
 // GTM and the optional GA4 tag load in components/consent/AnalyticsLoader.tsx, only after consent.
 
 
-// --- Google fonts (primary system, matches Bujeti design standard) ---
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-libre-baskerville",
+// The brand typeface (Brand Identity 2026). latin-ext carries the naira sign (₦).
+const plex = IBM_Plex_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex",
   display: "swap",
 });
 
@@ -78,7 +71,7 @@ export const metadata = {
 export const revalidate = 600;
 
 export default async function RootLayout({ children }) {
-  const solutionGroups = await getSolutionsMenu();
+  const [solutionGroups, comparisons] = await Promise.all([getSolutionsMenu(), getComparisonsMenu()]);
   return (
     <html lang="en-NG">
       <head>
@@ -86,7 +79,7 @@ export default async function RootLayout({ children }) {
             GTM loads only after cookie consent (components/consent/AnalyticsLoader.tsx). */}
       </head>
       <body
-        className={`${inter.variable} ${libreBaskerville.variable} antialiased`}
+        className={`${plex.variable} antialiased`}
       >
         {/* On every page: the WebSite and the Organization behind it (lib/structured-data.ts). */}
         <JsonLd data={websiteSchema} />
@@ -94,9 +87,9 @@ export default async function RootLayout({ children }) {
         {/* Analytics only after cookie consent; CTA, sign-up and booking events. */}
         <AnalyticsLoader />
         <CtaTracker />
-        <Header solutionGroups={solutionGroups} />
+        <Header solutionGroups={solutionGroups} comparisons={comparisons} />
         {children}
-        <Footer />
+        <Footer solutionGroups={solutionGroups} />
         <ConsentBanner />
       </body>
     </html>

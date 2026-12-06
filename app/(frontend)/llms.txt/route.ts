@@ -3,6 +3,7 @@ import { FEATURE_PAGES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_SLUGS } from "@/content/navigation";
 import { getPublishedPosts } from "@/lib/blog/queries";
 import { getGlossaryDefinitions } from "@/lib/glossary/queries";
+import { getComparisonCards } from "@/lib/pages/queries";
 import { SITE_SUMMARY, SITE_URL, TRIAL_LABEL } from "@/lib/site";
 
 // /llms.txt (https://llmstxt.org): a Markdown index of the site for AI
@@ -43,9 +44,10 @@ async function orEmpty<T>(label: string, load: () => Promise<T[]>): Promise<T[]>
 }
 
 export async function GET(): Promise<Response> {
-  const [terms, posts] = await Promise.all([
+  const [terms, posts, comparisons] = await Promise.all([
     orEmpty("glossary terms", getGlossaryDefinitions),
     orEmpty("blog posts", getPublishedPosts),
+    orEmpty("competitor pages", getComparisonCards),
   ]);
 
   const lines = [
@@ -81,6 +83,10 @@ export async function GET(): Promise<Response> {
         note: FEATURE_PAGES[slug].metaDescription,
       })),
     ),
+    ...section("Switch to Brigadely", [
+      { title: "Switch to Brigadely", url: `${SITE_URL}/switch`, note: "How Brigadely compares with doing it yourself and with other providers." },
+      ...comparisons.map((page) => ({ title: page.title, url: `${SITE_URL}/switch/${page.slug}`, note: page.summary })),
+    ]),
     ...section(
       "Glossary",
       terms.map((term) => ({

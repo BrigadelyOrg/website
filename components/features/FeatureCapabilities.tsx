@@ -4,11 +4,11 @@ import StatutoryCoverage from "@/components/StatutoryCoverage";
 
 import { DARK_BG, EYEBROW, EmphasisedText, H2 } from "./shared";
 
-const CARD_TINT = "bg-[#F4EFE4]/60";
+const CARD_TINT = "bg-[#F5F5F5]/60";
 const STEP_LABEL = "font-sans text-sm font-semibold tabular-nums text-gray-600";
 /** A step number in an ink square: the site's marker instead of icon tiles. */
 const NUMBER_BADGE =
-  "grid h-11 min-w-11 shrink-0 place-items-center rounded-xl bg-[#111111] px-2 font-sans text-sm font-bold tabular-nums text-white";
+  "grid h-11 min-w-11 shrink-0 place-items-center rounded-xl bg-[#0A0A0A] px-2 font-sans text-sm font-bold tabular-nums text-white";
 
 const stepNumber = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -16,7 +16,7 @@ function Heading({ section, align }: { section: CapabilitiesSection; align: "cen
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : undefined}>
       <p className={`${EYEBROW} text-primary`}>Capabilities</p>
-      <h2 id="capabilities-heading" className={`${H2} mt-5 text-[#111111]`}>
+      <h2 id="capabilities-heading" className={`${H2} mt-5 text-[#0A0A0A]`}>
         <EmphasisedText value={section.heading} />
       </h2>
     </div>
@@ -30,7 +30,7 @@ function CompactCard({ card, index }: { card: Capability; index: number }) {
       <span aria-hidden="true" className={STEP_LABEL}>
         {stepNumber(index)}
       </span>
-      <h3 className="mt-4 font-sans text-base font-bold leading-snug text-[#111111]">{card.title}</h3>
+      <h3 className="mt-4 font-sans text-base font-bold leading-snug text-[#0A0A0A]">{card.title}</h3>
       <p className="mt-2 font-sans text-sm leading-relaxed text-gray-600">{card.body}</p>
     </li>
   );
@@ -50,8 +50,8 @@ function Steps({ section }: { section: CapabilitiesSection }) {
               {/* Joins this step to the next one on wide screens. */}
               {index < cards.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-gray-200 xl:-mr-6 xl:block" />}
             </div>
-            <div className={cn("mt-6 flex flex-1 flex-col rounded-3xl p-7", CARD_TINT)}>
-              <h3 className="font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
+            <div className={cn("mt-6 flex flex-1 flex-col rounded-2xl p-7", CARD_TINT)}>
+              <h3 className="font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#0A0A0A]">{card.title}</h3>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
             </div>
           </li>
@@ -69,14 +69,14 @@ function Authorities({ section, rows }: { section: CapabilitiesSection; rows: Au
         <Heading section={section} align="left" />
       </div>
       <div>
-        <div className="overflow-hidden rounded-3xl border border-gray-200">
+        <div className="overflow-hidden rounded-2xl border border-gray-200">
           {/* Below md each row becomes a stacked block with its own labels; the header stays for screen readers. */}
           <table className="w-full text-left font-sans">
             <caption className="sr-only">Statutory deductions: who pays each one and where it is paid</caption>
             <thead className={cn(DARK_BG, "text-white max-md:sr-only")}>
               <tr>
                 {["Deduction", "Who pays", "Paid to"].map((label) => (
-                  <th key={label} scope="col" className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.14em]">
+                  <th key={label} scope="col" className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.08em]">
                     {label}
                   </th>
                 ))}
@@ -91,13 +91,13 @@ function Authorities({ section, rows }: { section: CapabilitiesSection; rows: Au
                     </span>
                   </th>
                   <td className="px-6 py-5 text-sm leading-relaxed text-gray-700 max-md:mt-4 max-md:block max-md:p-0">
-                    <span aria-hidden="true" className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500 md:hidden">
+                    <span aria-hidden="true" className="mb-1 block text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500 md:hidden">
                       Who pays
                     </span>
                     {row.payer}
                   </td>
-                  <td className="px-6 py-5 text-sm font-medium leading-relaxed text-[#111111] max-md:mt-3 max-md:block max-md:p-0">
-                    <span aria-hidden="true" className="mb-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500 md:hidden">
+                  <td className="px-6 py-5 text-sm font-medium leading-relaxed text-[#0A0A0A] max-md:mt-3 max-md:block max-md:p-0">
+                    <span aria-hidden="true" className="mb-1 block text-[11px] font-bold uppercase tracking-[0.08em] text-gray-500 md:hidden">
                       Paid to
                     </span>
                     {row.paidTo}
@@ -128,19 +128,19 @@ function ComparisonPanels({ section, comparison }: { section: CapabilitiesSectio
         {comparison.columns.map((column, columnIndex) => {
           const dark = columnIndex === 1;
           return (
-            <div key={column.label} className={cn("rounded-3xl p-8 md:p-10", dark ? `${DARK_BG} text-white` : CARD_TINT)}>
+            <div key={column.label} className={cn("rounded-2xl p-8 md:p-10", dark ? `${DARK_BG} text-white` : CARD_TINT)}>
               <div className="flex items-center gap-4">
-                <h3 className={cn("font-sans text-3xl font-black tracking-[-0.03em]", dark ? "text-white" : "text-[#111111]")}>
+                <h3 className={cn("font-sans text-3xl font-bold tracking-[-0.01em]", dark ? "text-white" : "text-[#0A0A0A]")}>
                   {column.label}
                 </h3>
               </div>
               <dl className={cn("mt-8 divide-y border-t", dark ? "divide-white/10 border-white/10" : "divide-gray-200 border-gray-200")}>
                 {comparison.rows.map((row) => (
                   <div key={row.label} className="grid gap-1 py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
-                    <dt className={cn("font-sans text-[11px] font-bold uppercase tracking-[0.14em] sm:pt-1", dark ? "text-white/50" : "text-gray-500")}>
+                    <dt className={cn("font-sans text-[11px] font-bold uppercase tracking-[0.08em] sm:pt-1", dark ? "text-white/50" : "text-gray-500")}>
                       {row.label}
                     </dt>
-                    <dd className={cn("font-sans text-[15px] leading-relaxed", dark ? "text-white/85" : "text-[#111111]")}>
+                    <dd className={cn("font-sans text-[15px] leading-relaxed", dark ? "text-white/85" : "text-[#0A0A0A]")}>
                       {row.values[columnIndex]}
                     </dd>
                   </div>
@@ -170,12 +170,12 @@ function Bento({ section }: { section: CapabilitiesSection }) {
         {cards.map((card, index) => {
           if (index === 0) {
             return (
-              <li key={card.title} className="flex flex-col justify-between rounded-3xl bg-brand-mint p-8 md:col-span-2 md:row-span-2 md:p-12">
-                <span aria-hidden="true" className="font-sans text-6xl font-black leading-none tracking-[-0.05em] tabular-nums text-primary-dark">
+              <li key={card.title} className="flex flex-col justify-between rounded-2xl bg-brand-mint p-8 md:col-span-2 md:row-span-2 md:p-12">
+                <span aria-hidden="true" className="font-sans text-6xl font-bold leading-none tracking-[-0.01em] tabular-nums text-primary-dark">
                   {stepNumber(index)}
                 </span>
                 <div className="mt-14">
-                  <h3 className="font-sans text-2xl font-black leading-tight tracking-[-0.03em] text-[#111111] md:text-4xl">
+                  <h3 className="font-sans text-2xl font-bold leading-tight tracking-[-0.01em] text-[#0A0A0A] md:text-4xl">
                     {card.title}
                   </h3>
                   <p className="mt-4 max-w-lg font-sans text-base leading-relaxed text-gray-700 md:text-lg">{card.body}</p>
@@ -187,7 +187,7 @@ function Bento({ section }: { section: CapabilitiesSection }) {
             return (
               <li
                 key={card.title}
-                className={cn(DARK_BG, "rounded-3xl p-8 text-white md:col-span-3 md:flex md:items-center md:gap-10 md:p-10")}
+                className={cn(DARK_BG, "rounded-2xl p-8 text-white md:col-span-3 md:flex md:items-center md:gap-10 md:p-10")}
               >
                 <span aria-hidden="true" className="font-sans text-sm font-bold tabular-nums text-[#7DD3A8]">
                   {stepNumber(index)}
@@ -200,11 +200,11 @@ function Bento({ section }: { section: CapabilitiesSection }) {
             );
           }
           return (
-            <li key={card.title} className={cn("flex flex-col rounded-3xl p-8", CARD_TINT)}>
+            <li key={card.title} className={cn("flex flex-col rounded-2xl p-8", CARD_TINT)}>
               <span aria-hidden="true" className={STEP_LABEL}>
                 {stepNumber(index)}
               </span>
-              <h3 className="mt-6 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
+              <h3 className="mt-6 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#0A0A0A]">{card.title}</h3>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
             </li>
           );
@@ -230,7 +230,7 @@ function Checklist({ section }: { section: CapabilitiesSection }) {
               {index < cards.length - 1 && <span aria-hidden="true" className="mt-3 w-px flex-1 bg-gray-200" />}
             </div>
             <div className={index < cards.length - 1 ? "pb-12" : undefined}>
-              <h3 className="pt-2 font-sans text-xl font-bold leading-snug tracking-[-0.02em] text-[#111111] md:text-2xl">
+              <h3 className="pt-2 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#0A0A0A] md:text-2xl">
                 {card.title}
               </h3>
               <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
@@ -262,9 +262,9 @@ function Lifecycle({ section }: { section: CapabilitiesSection }) {
               aria-hidden="true"
               className="absolute left-[1.125rem] top-9 h-3.5 w-3.5 rounded-full bg-primary ring-[6px] ring-white md:left-1/2 md:-translate-x-1/2"
             />
-            <div className={cn("rounded-3xl p-8", CARD_TINT, index % 2 === 1 ? "md:col-start-2" : "md:col-start-1")}>
+            <div className={cn("rounded-2xl p-8", CARD_TINT, index % 2 === 1 ? "md:col-start-2" : "md:col-start-1")}>
               <p className={STEP_LABEL}>Stage {stepNumber(index)}</p>
-              <h3 className="mt-2 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
+              <h3 className="mt-2 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#0A0A0A]">{card.title}</h3>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
             </div>
           </li>
@@ -300,7 +300,7 @@ export default function FeatureCapabilities({ section }: { section: Capabilities
 
   return (
     <section aria-labelledby="capabilities-heading" className="px-6 py-24 md:py-28">
-      <div className="mx-auto max-w-6xl">{body}</div>
+      <div className="mx-auto max-w-7xl">{body}</div>
     </section>
   );
 }

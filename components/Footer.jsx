@@ -1,118 +1,104 @@
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
-import Socials from "./Socials";
+
 import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import WhatsAppButton from "@/components/cta/WhatsAppButton";
 import EmailCapture from "@/components/leads/EmailCapture";
+import { FEATURE_NAV_ITEMS, SWITCH_NAV } from "@/content/navigation";
 import { LEADS_ENABLED } from "@/lib/leads/enabled";
-import { FEATURE_NAV_ITEMS } from "@/content/navigation";
 import { TAX_TOOLS_ENABLED } from "@/lib/tools";
+
+import Socials from "./Socials";
+
+const FOCUS = "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
+const LINK = `font-sans text-[15px] leading-6 text-brand-100 transition-colors hover:text-white ${FOCUS}`;
 
 // Section anchors are prefixed with "/" so they resolve to the home page from
 // any route (e.g. /blog), not to a missing anchor on the current page.
-const footerLinks = {
-  // The six feature pages, named as in the header menu (content/navigation.ts).
-  Platform: FEATURE_NAV_ITEMS.map((item) => ({ label: item.name, href: item.href })),
-  Company: [
-    { label: "Pricing", href: "/pricing" },
-    { label: "Book a demo", href: "/book-a-demo" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "mailto:info@brigadely.com" },
-  ],
-  // One link per destination, named for what it opens.
-  Resources: [
-    { label: "Glossary", href: "/glossary" },
-    { label: "Cost estimator", href: "/pricing#estimator" },
-    // The calculators 404 until NEXT_PUBLIC_ENABLE_TAX_TOOLS is on (lib/tools.ts).
-    ...(TAX_TOOLS_ENABLED ? [{ label: "Free tools", href: "/tools" }] : []),
-    { label: "FAQ", href: "/#faqs" },
-  ],
-  Legal: [
-    { label: "Privacy policy", href: "/privacy" },
-    { label: "Terms of service", href: "/terms" },
-  ],
-};
+const PLATFORM = FEATURE_NAV_ITEMS.map((item) => ({ label: item.name, href: item.href }));
+const RESOURCES = [
+  { label: "Blog", href: "/blog" },
+  { label: "Glossary", href: "/glossary" },
+  // The calculators can be switched off (lib/tools.ts); the estimator is always on /pricing.
+  TAX_TOOLS_ENABLED ? { label: "Free tools", href: "/tools" } : { label: "Cost estimator", href: "/pricing#estimator" },
+  { label: "FAQ", href: "/#faqs" },
+  { label: SWITCH_NAV.name, href: SWITCH_NAV.href },
+];
+const COMPANY = [
+  { label: "Pricing", href: "/pricing" },
+  { label: "Book a demo", href: "/book-a-demo" },
+  { label: "Contact", href: "mailto:info@brigadely.com" },
+];
 
-const Footer = () => {
+const Column = ({ heading, links, children }) => (
+  <div>
+    <h2 className="font-sans text-[15px] font-semibold leading-6 text-white">{heading}</h2>
+    <ul className="mt-4 space-y-3">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link href={link.href} className={LINK}>
+            {link.label}
+          </Link>
+        </li>
+      ))}
+      {children}
+    </ul>
+  </div>
+);
+
+/**
+ * The footer: the logo, the monthly email, the site's links and the small
+ * print, on deep green under a band of the category colours.
+ * `solutionGroups` is the CMS "Who it's for" menu (lib/pages/menu.ts); its
+ * column is left out until a solution page is published.
+ */
+const Footer = ({ solutionGroups = [] }) => {
+  const solutions = solutionGroups.flatMap((group) => group.items.map((item) => ({ label: item.name, href: item.href })));
   return (
-    <footer className="bg-[#111111] text-gray-400 py-16 px-6 md:px-20">
-      <div className="max-w-7xl mx-auto">
-
-        {/* Top: brand + links */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-10 mb-16 pb-16 border-b border-white/10">
-
-          {/* Brand column */}
-          <div className="md:col-span-2 space-y-5">
-            <Link href="/">
-              <Image
-                src="/img/logo1.png"
-                alt="Brigadely"
-                width={110}
-                height={36}
-                className="brightness-0 invert opacity-90"
-              />
+    <footer className="relative bg-brand-900 px-6">
+      {/* The bar from the top of the ledger: where the month's money went, in the category colours. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 flex h-2">
+        <span className="flex-[62] bg-josh" />
+        <span className="flex-[17] bg-kim" />
+        <span className="flex-[12] bg-bud" />
+        <span className="flex-[9] bg-brand-500" />
+      </div>
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-14 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20 lg:py-20">
+          <div>
+            <Link href="/" className={`inline-block ${FOCUS}`}>
+              <Image src="/img/logo1.png" alt="Brigadely" width={1334} height={341} sizes="132px" className="h-8 w-auto brightness-0 invert" />
             </Link>
-            <p className="text-sm leading-relaxed text-gray-400 max-w-xs">
-              The financial operating system for African businesses. Payroll,
-              statutory compliance, vendor payments, and more on one ledger,
-              built for business.
-            </p>
-            <div className="space-y-1.5">
-              <p className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Contact</p>
-              <a
-                href="mailto:info@brigadely.com"
-                className="text-sm text-gray-400 hover:text-white transition-colors duration-200 block"
-              >
-                info@brigadely.com
-              </a>
-              <p className="text-sm text-gray-400">Ibadan, Nigeria</p>
-            </div>
-            <WhatsAppButton
-              placement="footer"
-              className="border-white/20 bg-transparent px-5 py-2.5 text-white hover:border-white/50"
-            />
-            <Socials iconStyles="text-gray-400 text-base hover:text-white" />
+            <p className="mt-5 max-w-[26ch] font-sans text-[15px] leading-6 text-brand-100">The financial operating system for African businesses.</p>
+            {LEADS_ENABLED && <EmailCapture variant="newsletter" placement="footer" tone="dark" className="mt-10 max-w-md" />}
           </div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h2 className="font-sans text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-5">
-                {category}
-              </h2>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-gray-400 hover:text-white transition-colors duration-200"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav aria-label="Footer" className={`grid grid-cols-2 gap-x-8 gap-y-10 ${solutions.length > 0 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+            <Column heading="Platform" links={PLATFORM} />
+            {solutions.length > 0 && <Column heading="Who it's for" links={solutions} />}
+            <Column heading="Resources" links={RESOURCES} />
+            <Column heading="Company" links={COMPANY}>
+              <li className="empty:hidden">
+                <WhatsAppButton placement="footer" label="WhatsApp group" variant="link" className={LINK} />
+              </li>
+            </Column>
+          </nav>
         </div>
 
-        {/* Newsletter: the low-effort way to stay in touch, on every page. */}
-        {LEADS_ENABLED && (
-          <div className="mb-12 max-w-xl">
-            <EmailCapture variant="newsletter" placement="footer" tone="dark" />
-          </div>
-        )}
-
-        {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-gray-400">
-          <p>
-            &copy; 2026 Brigadely. All rights reserved. ·{" "}
-            <CookieSettingsButton className="underline-offset-4 hover:text-white hover:underline" />
-          </p>
-          <p>The financial operating system for African businesses.</p>
+        <div className="flex flex-col-reverse gap-6 border-t border-white/15 py-8 md:flex-row md:items-center md:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm leading-6 text-brand-100">
+            <li>&copy; {new Date().getFullYear()} Brigadely, Ibadan, Nigeria</li>
+            <li>
+              <Link href="/privacy" className={`hover:text-white ${FOCUS}`}>Privacy</Link>
+            </li>
+            <li>
+              <Link href="/terms" className={`hover:text-white ${FOCUS}`}>Terms</Link>
+            </li>
+            <li>
+              <CookieSettingsButton className={`hover:text-white ${FOCUS}`} />
+            </li>
+          </ul>
+          <Socials iconStyles="text-brand-100 text-lg hover:text-white" />
         </div>
-
       </div>
     </footer>
   );

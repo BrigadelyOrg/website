@@ -1,11 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 import { EYEBROW, FOCUS_RING, H2 } from "@/components/features/shared";
-import { GLASS_PILL } from "@/components/pages/styles";
+import Photo from "@/components/pages/Photo";
+import { GLASS_PILL, StateDot } from "@/components/pages/styles";
 import { LIVE_REMITTANCES } from "@/content/capabilities";
-import { STOCK_IMAGES } from "@/content/stockImages";
 
 /**
  * Who Brigadely is for: four people, each with a photo, what changes for them
@@ -18,7 +17,7 @@ const personas = [
     headline: "Payroll, without a finance team.",
     copy: `Run payroll, remit ${LIVE_REMITTANCES}, and pay contractors without a dedicated finance function, so you can focus on growth.`,
     benefits: ["Payroll in one approval, with payslips", `${LIVE_REMITTANCES} remitted and filed on every run`, "No compliance consultants or spreadsheets"],
-    image: STOCK_IMAGES.founders,
+    photo: "founders",
     pill: "Payroll approved • 24 payslips",
     solution: "/solutions/founders",
     linkLabel: "Brigadely for founders",
@@ -28,7 +27,7 @@ const personas = [
     headline: "Every payment, accounted for.",
     copy: "Own the full picture: every payment leaving the business, to staff, vendors and statutory bodies, recorded and auditable on one ledger.",
     benefits: ["All outgoing payments on one ledger", "Payment status for every pay period", "Audit trail for every statutory filing"],
-    image: STOCK_IMAGES["finance-teams"],
+    photo: "cfo",
     pill: "Supplier invoice INV-0142 • Paid",
     solution: "/solutions/finance-teams",
     linkLabel: "Brigadely for finance leads",
@@ -38,7 +37,7 @@ const personas = [
     headline: "Close your books faster.",
     copy: "A full statutory deduction ledger and clean audit trails across every pay period, so month-end close is never a scramble.",
     benefits: ["Deduction ledger exportable by pay period", `Remittance status for ${LIVE_REMITTANCES}`, "Audit-ready records for every filing"],
-    image: STOCK_IMAGES["hr-teams"],
+    photo: "finance-manager",
     pill: "PAYE and pension • Filed",
     solution: "/solutions/finance-teams",
     linkLabel: "Brigadely for finance teams",
@@ -50,7 +49,7 @@ const personas = [
     headline: "Every client, one dashboard.",
     copy: "Manage payroll and statutory remittance for multiple clients from one login. Every deduction, remittance and filing is recorded against each client.",
     benefits: ["All your clients from one login", `${LIVE_REMITTANCES} remitted and filed for each client`, "Remittance records ready to export per client"],
-    image: STOCK_IMAGES["accounting-firms"],
+    photo: "accounting-firms",
     pill: "4 clients • One login",
     solution: "/solutions/accounting-firms",
     linkLabel: "Brigadely for accounting firms",
@@ -59,72 +58,70 @@ const personas = [
 
 /** A drawn tick (no icon library, no circle). */
 const Tick = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-primary" fill="none">
-    <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-[5px] h-3 w-3 shrink-0 text-primary" fill="none">
+    <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
+);
+
+/** One person Brigadely is for. `wide` cards put the photo beside the words, so the grid has large and small cells. */
+const PersonaCard = ({ persona, href, wide, reverse }) => (
+  <li className={`flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-2" : ""}`}>
+    <div className={`relative overflow-hidden bg-gray-100 ${wide ? `aspect-[4/3] lg:aspect-auto ${reverse ? "" : "lg:order-2"}` : "aspect-[4/3] lg:aspect-[16/10]"}`}>
+      <Photo name={persona.photo} sizes="(min-width: 1280px) 27rem, (min-width: 960px) 33vw, 100vw" aspect={wide ? 0.75 : 1.33} />
+      <p aria-hidden="true" className={`${GLASS_PILL} absolute bottom-4 left-4`}>
+        <StateDot />
+        {persona.pill}
+      </p>
+    </div>
+    <div className="flex flex-1 flex-col p-6 sm:p-8">
+      <p className={`${EYEBROW} text-gray-600`}>{persona.label}</p>
+      <h3 className={`mt-3 font-sans font-semibold text-ink ${wide ? "text-balance text-[1.75rem] leading-[1.2] lg:text-[2.25rem] lg:leading-[1.14]" : "text-xl leading-[1.36]"}`}>
+        {persona.headline}
+      </h3>
+      {/* On wide cards the headline stays at the top and the rest sits at the bottom, level with the photo's edge. */}
+      <p className={`font-sans text-[15px] leading-[1.55] text-gray-600 ${wide ? "mt-3 lg:mt-auto lg:pt-10" : "mt-3"}`}>{persona.copy}</p>
+      <ul className="mt-5 space-y-2">
+        {persona.benefits.map((benefit) => (
+          <li key={benefit} className="flex items-start gap-2.5 font-sans text-[15px] leading-6 text-ink">
+            <Tick />
+            {benefit}
+          </li>
+        ))}
+      </ul>
+      {href && (
+        <Link
+          href={href}
+          className={`inline-flex items-center gap-1.5 self-start rounded-sm pt-6 ${wide ? "" : "mt-auto"} font-sans text-[15px] font-semibold text-primary-dark hover:underline ${FOCUS_RING}`}
+        >
+          {persona.linkLabel} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
+      )}
+    </div>
+  </li>
 );
 
 const WhoItsFor = ({ solutionHrefs = [] }) => {
   const published = new Set(solutionHrefs);
+  const link = (persona) => (published.has(persona.solution) ? persona.solution : null);
+  const [founders, cfos, financeTeams, accountants] = personas;
   return (
-    <section id="who" aria-labelledby="who-heading" className="scroll-mt-24 px-6 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
-          <div>
-            <p className={`${EYEBROW} text-primary-dark`}>Who it&apos;s for</p>
-            <h2 id="who-heading" className={`${H2} mt-5 text-[#111111]`}>
-              Built for every operator <span className="text-primary">running a business.</span>
-            </h2>
-          </div>
-          <p className="max-w-md font-sans text-base leading-relaxed text-gray-600">
+    <section id="who" aria-labelledby="who-heading" className="scroll-mt-20 bg-gray-100 px-6 py-24 md:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-3xl">
+          <p className={`${EYEBROW} text-primary-dark`}>Who it&apos;s for</p>
+          <h2 id="who-heading" className={`${H2} mt-4 text-ink`}>
+            Built for every operator <span className="text-primary">running a business.</span>
+          </h2>
+          <p className="mt-5 max-w-[60ch] font-sans text-lg leading-[1.55] text-gray-600">
             Whoever signs off the payments, Brigadely gives them the same ledger and the same record.
           </p>
         </div>
 
-        <ul className="mt-16 grid gap-6 md:grid-cols-2">
-          {personas.map((persona) => {
-            const href = published.has(persona.solution) ? persona.solution : null;
-            return (
-              <li key={persona.label} className="group flex flex-col overflow-hidden rounded-[28px] border border-gray-200 bg-white">
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E2D3]">
-                  <Image
-                    src={persona.image.src}
-                    alt={persona.image.alt}
-                    fill
-                    sizes="(min-width: 1152px) 35rem, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
-                  />
-                  <p aria-hidden="true" className={`${GLASS_PILL} absolute bottom-4 left-4 tabular-nums`}>
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                    {persona.pill}
-                  </p>
-                </div>
-                <div className="flex flex-1 flex-col p-7 md:p-9">
-                  <p className={`${EYEBROW} text-primary-dark`}>{persona.label}</p>
-                  <h3 className="mt-4 font-sans text-2xl font-black leading-tight tracking-[-0.02em] text-[#111111] md:text-[1.75rem]">
-                    {persona.headline}
-                  </h3>
-                  <p className="mt-4 font-sans text-[15px] leading-relaxed text-gray-600">{persona.copy}</p>
-                  <ul className="mt-6 space-y-2.5 border-t border-gray-100 pt-6">
-                    {persona.benefits.map((benefit) => (
-                      <li key={benefit} className="flex items-start gap-3 font-sans text-sm leading-relaxed text-[#111111]">
-                        <Tick />
-                        {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                  {href && (
-                    <Link
-                      href={href}
-                      className={`mt-7 inline-flex items-center gap-1.5 self-start rounded-sm font-sans text-sm font-semibold text-primary-dark hover:underline ${FOCUS_RING}`}
-                    >
-                      {persona.linkLabel} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                    </Link>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+        <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+          <PersonaCard persona={founders} href={link(founders)} wide />
+          <PersonaCard persona={cfos} href={link(cfos)} />
+          <PersonaCard persona={financeTeams} href={link(financeTeams)} />
+          <PersonaCard persona={accountants} href={link(accountants)} wide reverse />
         </ul>
       </div>
     </section>

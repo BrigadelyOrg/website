@@ -6,16 +6,6 @@
  *
  * Feature page copy (headlines, cards, FAQs) lives in content/featurePages.ts.
  */
-import {
-  Banknote,
-  Globe,
-  Package,
-  Receipt,
-  ShieldCheck,
-  Truck,
-  type LucideIcon,
-} from "lucide-react";
-
 import { TAX_TOOLS_ENABLED } from "@/lib/tools";
 
 export const FEATURE_SLUGS = [
@@ -34,46 +24,38 @@ export type NavItem = {
   href: string;
   /** One line under the name in the menus. */
   subtitle?: string | null;
-  /** Used by the product page switcher; the menus show text only. */
-  icon?: LucideIcon;
 };
 
-export const FEATURE_NAV: Record<FeatureSlug, NavItem & { subtitle: string; icon: LucideIcon }> = {
+export const FEATURE_NAV: Record<FeatureSlug, NavItem & { subtitle: string }> = {
   payroll: {
     name: "Payroll",
     href: "/payroll",
     subtitle: "Gross-to-net runs, payslips & payouts",
-    icon: Banknote,
   },
   "statutory-compliance": {
     name: "Statutory Compliance",
     href: "/statutory-compliance",
     subtitle: "PAYE & pension remittance",
-    icon: ShieldCheck,
   },
   "contractor-payments": {
     name: "Contractor Payments",
     href: "/contractor-payments",
     subtitle: "Naira & cross-border USDC payouts",
-    icon: Globe,
   },
   "expense-management": {
     name: "Expense Management",
     href: "/expense-management",
     subtitle: "Approvals, spend policies & reimbursements",
-    icon: Receipt,
   },
   "vendor-payments": {
     name: "Vendor Payments",
     href: "/vendor-payments",
     subtitle: "Invoice checks & WHT compliance",
-    icon: Truck,
   },
   "asset-management": {
     name: "Asset Management",
     href: "/asset-management",
     subtitle: "Asset register, depreciation & disposals",
-    icon: Package,
   },
 };
 
@@ -108,12 +90,16 @@ export type NavGroup = {
   link?: { label: string; href: string };
 };
 
+/** The hub for the competitor pages (app/(frontend)/switch). */
+export const SWITCH_NAV = { name: "Switch to Brigadely", href: "/switch", subtitle: "How we compare, and how to move" } as const;
+
 /**
- * The Resources menu, in two groups. The calculators (and the /tools index)
+ * The Resources menu, in three groups. "The Brigadely advantage" lists the
+ * competitor pages published in the CMS (`comparisons`). The calculators (and the /tools index)
  * only appear once NEXT_PUBLIC_ENABLE_TAX_TOOLS is on (lib/tools.ts), since
  * their pages 404 until then; the cost estimator on /pricing is always live.
  */
-export const RESOURCE_GROUPS: readonly NavGroup[] = [
+export const resourceGroups = (comparisons: readonly NavItem[] = []): readonly NavGroup[] => [
   {
     heading: "Learn",
     items: [
@@ -121,6 +107,7 @@ export const RESOURCE_GROUPS: readonly NavGroup[] = [
       { name: "Glossary", href: "/glossary", subtitle: "Payroll, tax & finance definitions" },
     ],
   },
+  { heading: "The Brigadely advantage", items: [SWITCH_NAV, ...comparisons] },
   {
     heading: "Tools",
     items: [
@@ -147,9 +134,6 @@ export const RESOURCE_GROUPS: readonly NavGroup[] = [
     link: TAX_TOOLS_ENABLED ? { label: "All free tools", href: "/tools" } : undefined,
   },
 ];
-
-/** Every Resources link, ungrouped (the menu button uses it to show the current section). */
-export const RESOURCE_NAV: readonly NavItem[] = RESOURCE_GROUPS.flatMap((group) => group.items);
 
 /**
  * The header's top-level links: home page sections and the pricing page. The

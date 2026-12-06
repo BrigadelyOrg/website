@@ -27,7 +27,7 @@ export const generateDescription: GenerateDescription<SeoFormData> = ({ doc, col
 };
 
 /** The public section of each collection with pages. */
-const SECTIONS: Record<string, string> = { posts: "blog", glossary: "glossary", solutions: "solutions", comparisons: "compare" };
+const SECTIONS: Record<string, string> = { posts: "blog", glossary: "glossary", solutions: "solutions", comparisons: "switch" };
 
 export const generateURL: GenerateURL<SeoFormData> = ({ doc, collectionConfig }) => {
   const section = SECTIONS[collectionConfig?.slug ?? ""] ?? "blog";

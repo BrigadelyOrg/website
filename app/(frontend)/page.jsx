@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import ProductTour from "@/components/ProductTour";
 import WhoItsFor from "@/components/WhoItsFor";
-import ComplianceTable from "@/components/ComplianceTable";
 import HowItWorks from "@/components/HowItWorks";
 import FAQ from "@/components/Faq";
 import ClosingCTA from "@/components/ClosingCTA";
@@ -31,7 +30,6 @@ export default async function Home() {
       <WhoItsFor solutionHrefs={solutionHrefs} />
       {/* "What our customers say about us": hidden until a customer-approved quote is published in /admin → Testimonials. */}
       <Testimonials />
-      {/* <ComplianceTable /> */}
       <HowItWorks />
       <FAQ />
       <ClosingCTA />

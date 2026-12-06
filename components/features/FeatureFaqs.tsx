@@ -39,13 +39,13 @@ export default function FeatureFaqs({ faqs }: { faqs: readonly FeatureFaq[] }) {
                 onClick={() => toggle(index)}
                 className="group flex w-full items-center justify-between gap-6 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
-                <span className="text-lg font-semibold leading-snug tracking-[-0.01em] text-[#111111] transition-colors group-hover:text-primary">
+                <span className="text-lg font-semibold leading-snug tracking-[-0.01em] text-[#0A0A0A] transition-colors group-hover:text-primary">
                   {faq.question}
                 </span>
                 <span
                   aria-hidden="true"
                   className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-white transition duration-200 motion-reduce:transition-none ${
-                    expanded ? "rotate-45 bg-primary" : "bg-[#111111] group-hover:bg-primary"
+                    expanded ? "rotate-45 bg-primary" : "bg-[#0A0A0A] group-hover:bg-primary"
                   }`}
                 >
                   <Plus className="h-4 w-4" strokeWidth={2.5} />

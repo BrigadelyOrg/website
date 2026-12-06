@@ -3,21 +3,22 @@
 @tailwind utilities;
 
 @layer base {
-  /* Body: Inter sans-serif (Bujeti standard) */
+  /* IBM Plex Sans throughout (Brand Identity 2026); body copy is #555555 (gray-600). */
   body {
-    @apply bg-white text-[#171717];
-    font-family: var(--font-inter), sans-serif;
+    @apply bg-white text-ink;
+    font-family: var(--font-plex), system-ui, sans-serif;
     font-size: 16px;
     font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Headings: Libre Baskerville serif, weight 400 (Bujeti standard) */
+  /* Headings: bold or semibold, never lighter, with no extra letter-spacing. */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-libre-baskerville), serif;
-    font-weight: 400;
+    font-family: inherit;
+    font-weight: 700;
   }
 
-  /* Italic <em> inside headings renders Libre Baskerville Italic */
   em {
     font-style: italic;
   }
@@ -32,3 +33,40 @@ html {
   100% { transform: translateX(-50%); }
 }
 
+
+/*
+ * The closing band's columns of portraits (components/cta/PeopleColumns.tsx)
+ * move with the scroll position, not on a timer: no JavaScript, nothing that
+ * moves by itself, and browsers without scroll timelines show them still.
+ * .people-scene must not be inside an overflow: hidden box, which would take
+ * over as the scroll container; the band uses overflow: clip.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .people-scene {
+      view-timeline: --people-scene block;
+    }
+    .people-drift-up,
+    .people-drift-down {
+      animation: people-drift linear both;
+      animation-timeline: --people-scene;
+    }
+    .people-drift-up {
+      --people-from: 3.5rem;
+      --people-to: -3.5rem;
+    }
+    .people-drift-down {
+      --people-from: -2.5rem;
+      --people-to: 3rem;
+    }
+  }
+}
+
+@keyframes people-drift {
+  from {
+    transform: translateY(var(--people-from));
+  }
+  to {
+    transform: translateY(var(--people-to));
+  }
+}

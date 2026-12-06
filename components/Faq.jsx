@@ -8,11 +8,11 @@ import { HOMEPAGE_FAQS } from "@/lib/homepage-faqs";
 
 const FAQ = () => {
   return (
-    <section id="faqs" aria-labelledby="faq-heading" className="scroll-mt-24 bg-[#F4EFE4] px-6 py-24 md:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <section id="faqs" aria-labelledby="faq-heading" className="scroll-mt-24 bg-[#F5F5F5] px-6 py-24 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className={`${EYEBROW} text-primary-dark`}>FAQ</p>
-          <h2 id="faq-heading" className={`${H2} mt-5 text-[#111111]`}>
+          <h2 id="faq-heading" className={`${H2} mt-5 text-[#0A0A0A]`}>
             Common <span className="text-primary">questions.</span>
           </h2>
           <p className="mt-6 max-w-sm font-sans text-base leading-relaxed text-gray-600">

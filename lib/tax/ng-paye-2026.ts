@@ -3,72 +3,63 @@
  * rules, as pure functions over a rules object. Runs in the visitor's browser
  * only: no network, storage or logging (see lib/tax/no-storage.test.ts).
  *
- * REQUIRES TAX REVIEW: every value in PAYE_RULES_2026. Selim's notes (from PwC
- * and DLA Piper summaries, not the Act's text) say: 0% on the first ₦800,000,
- * then 15%, 18%, 21%, 23% and 25%, with rent relief of 20% of annual rent
- * capped at ₦500,000. The thresholds between the bands are TODO(selim): they
- * are left empty rather than guessed, and the calculator refuses to produce a
- * figure until a tax reviewer has filled them in and set `reviewedAt`.
+ * The values come from PwC's Worldwide Tax Summaries (pages last reviewed
+ * 29 May 2026) and KPMG's flash alert on the Act, which give the same bands,
+ * rates, rent relief and start date (`checkedOn`). They are summaries of the
+ * Act, not its text: a Nigerian tax adviser should still confirm them and set
+ * `reviewedAt`.
  */
 
 export type TaxBand = {
-  /** Upper limit of the band in annual taxable income, or null where not yet confirmed. The last band has no limit (Infinity). */
-  upTo: number | null;
+  /** Upper limit of the band in annual taxable income. The last band has no limit (Infinity). */
+  upTo: number;
   rate: number;
 };
 
 export type PayeRules = {
   name: string;
-  /** REQUIRES TAX REVIEW. */
   effectiveDate: string;
-  /** Set (ISO date) once a tax reviewer has checked every value; null until then. */
+  /** When the values were last checked against `sources` (ISO date). */
+  checkedOn: string;
+  /** Set (ISO date) once a Nigerian tax adviser has reviewed every value; null until then. */
   reviewedAt: string | null;
-  /** REQUIRES TAX REVIEW: links to the Act and official guidance. */
   sources: { label: string; url: string | null }[];
   bands: TaxBand[];
-  /** REQUIRES TAX REVIEW: rent relief as a share of annual rent paid, with a cap. */
+  /** Rent relief: this share of the annual rent paid, up to a cap. */
   rentRelief: { rate: number; cap: number };
-  /** REQUIRES TAX REVIEW: the employee's pension contribution is deducted before tax. */
-  pensionDeductible: boolean;
+  /** Employees paid no more than this a month (the national minimum wage) pay no PAYE. */
+  minimumWageMonthly: number;
 };
 
 export const PAYE_RULES_2026: PayeRules = {
   name: "Nigeria Tax Act 2025: personal income tax on employment income",
-  effectiveDate: "2026-01-01", // REQUIRES TAX REVIEW
+  effectiveDate: "2026-01-01",
+  checkedOn: "2026-12-06",
   reviewedAt: null,
   sources: [
-    { label: "Nigeria Tax Act 2025 (official text)", url: null }, // TODO(selim): link to the Act
-    { label: "PwC summary used for Selim's notes", url: null }, // TODO(selim): exact URL
-    { label: "DLA Piper summary used for Selim's notes", url: null }, // TODO(selim): exact URL
+    { label: "PwC Worldwide Tax Summaries: Nigeria, taxes on personal income", url: "https://taxsummaries.pwc.com/nigeria/individual/taxes-on-personal-income" },
+    { label: "PwC Worldwide Tax Summaries: Nigeria, deductions", url: "https://taxsummaries.pwc.com/nigeria/individual/deductions" },
+    { label: "KPMG Flash Alert 2025-168: Nigeria Tax Act", url: "https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/09/fa25-168.pdf.coredownload.inline.pdf" },
   ],
   bands: [
-    { upTo: 800_000, rate: 0 }, // REQUIRES TAX REVIEW (Selim's notes)
-    { upTo: null, rate: 0.15 }, // TODO(selim): upper threshold of the 15% band
-    { upTo: null, rate: 0.18 }, // TODO(selim)
-    { upTo: null, rate: 0.21 }, // TODO(selim)
-    { upTo: null, rate: 0.23 }, // TODO(selim)
-    { upTo: Infinity, rate: 0.25 }, // REQUIRES TAX REVIEW
+    { upTo: 800_000, rate: 0 },
+    { upTo: 3_000_000, rate: 0.15 },
+    { upTo: 12_000_000, rate: 0.18 },
+    { upTo: 25_000_000, rate: 0.21 },
+    { upTo: 50_000_000, rate: 0.23 },
+    { upTo: Infinity, rate: 0.25 },
   ],
-  rentRelief: { rate: 0.2, cap: 500_000 }, // REQUIRES TAX REVIEW (Selim's notes)
-  pensionDeductible: true, // REQUIRES TAX REVIEW
+  rentRelief: { rate: 0.2, cap: 500_000 },
+  minimumWageMonthly: 70_000,
 };
-
-/** True when every band has a confirmed upper limit (the calculator can run). */
-export function rulesComplete(rules: PayeRules = PAYE_RULES_2026): boolean {
-  return rules.bands.every((band) => band.upTo !== null) && rules.bands.at(-1)?.upTo === Infinity;
-}
-
-export class RulesIncompleteError extends Error {
-  constructor() {
-    super("The PAYE band thresholds have not been confirmed by a tax reviewer yet.");
-  }
-}
 
 export type PayeInput = {
   /** Annual gross employment income, in naira. */
   annualGross: number;
   /** The employee's own pension contribution for the year, in naira. */
   annualPension?: number;
+  /** Other deductible contributions for the year: NHF, NHIS and life assurance premiums, in naira. */
+  annualOtherDeductions?: number;
   /** Annual rent paid on the employee's home, in naira. */
   annualRent?: number;
 };
@@ -76,7 +67,10 @@ export type PayeInput = {
 export type PayeResult = {
   annualGross: number;
   pensionDeduction: number;
+  otherDeductions: number;
   rentRelief: number;
+  /** Paid no more than the minimum wage, so exempt from PAYE. */
+  exempt: boolean;
   taxableIncome: number;
   bands: { from: number; to: number; rate: number; taxed: number; tax: number }[];
   annualTax: number;
@@ -87,18 +81,19 @@ export type PayeResult = {
 
 const naira = (value: number) => Math.round(value * 100) / 100;
 
-/** Annual and monthly PAYE for one employee. Throws RulesIncompleteError until the bands are confirmed. */
+/** Annual and monthly PAYE for one employee. */
 export function calculatePaye(input: PayeInput, rules: PayeRules = PAYE_RULES_2026): PayeResult {
-  if (!rulesComplete(rules)) throw new RulesIncompleteError();
   const gross = Math.max(0, input.annualGross);
-  const pensionDeduction = rules.pensionDeductible ? Math.min(Math.max(0, input.annualPension ?? 0), gross) : 0;
+  const pensionDeduction = Math.min(Math.max(0, input.annualPension ?? 0), gross);
+  const otherDeductions = Math.min(Math.max(0, input.annualOtherDeductions ?? 0), gross - pensionDeduction);
   const rentRelief = Math.min(Math.max(0, input.annualRent ?? 0) * rules.rentRelief.rate, rules.rentRelief.cap);
-  const taxableIncome = Math.max(0, gross - pensionDeduction - rentRelief);
+  const taxableIncome = Math.max(0, gross - pensionDeduction - otherDeductions - rentRelief);
+  const exempt = gross <= rules.minimumWageMonthly * 12;
 
   const bands: PayeResult["bands"] = [];
   let from = 0;
-  for (const band of rules.bands) {
-    const to = band.upTo as number;
+  for (const band of exempt ? [] : rules.bands) {
+    const to = band.upTo;
     const taxed = Math.max(0, Math.min(taxableIncome, to) - from);
     bands.push({ from, to, rate: band.rate, taxed, tax: naira(taxed * band.rate) });
     if (taxableIncome <= to) break;
@@ -108,7 +103,9 @@ export function calculatePaye(input: PayeInput, rules: PayeRules = PAYE_RULES_20
   return {
     annualGross: gross,
     pensionDeduction,
+    otherDeductions,
     rentRelief,
+    exempt,
     taxableIncome,
     bands,
     annualTax,

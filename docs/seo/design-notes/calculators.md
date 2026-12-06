@@ -1,5 +1,7 @@
 # Design note: /tools/paye-calculator, /tools/employee-cost-calculator, /tools
 
+> **Update, 6 December 2026:** rebuilt for Brand Identity 2026. Each calculator opens with a worked example and shows its answer as one large figure on Brand Black, with a bar and a legend of every amount. The working, sources and check date sit below. See section K of `changes.md`.
+
 **Deel pages reviewed (structure only), 6 December 2026:**
 - https://www.deel.com/employee-cost-calculator/
 - https://www.deel.com/en-gb/take-home-pay-calculator/

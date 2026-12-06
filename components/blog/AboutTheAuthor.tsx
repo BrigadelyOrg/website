@@ -18,18 +18,18 @@ export default function AboutTheAuthor({ author }: { author: BlogAuthor }) {
         <div className="min-w-0">
           <h2
             id="about-the-author-heading"
-            className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-gray-500"
+            className="font-sans text-xs font-bold uppercase tracking-[0.08em] text-gray-500"
           >
             About the author
           </h2>
           {opensWithName ? (
             <p className="mt-3 font-sans text-base leading-relaxed text-gray-700 md:text-[17px]">
-              <strong className="font-semibold text-[#111111]">{bio.slice(0, name.length)}</strong>
+              <strong className="font-semibold text-[#0A0A0A]">{bio.slice(0, name.length)}</strong>
               {bio.slice(name.length)}
             </p>
           ) : (
             <>
-              <p className="mt-3 font-sans text-base font-semibold text-[#111111] md:text-[17px]">{name}</p>
+              <p className="mt-3 font-sans text-base font-semibold text-[#0A0A0A] md:text-[17px]">{name}</p>
               {roleTitle && <p className="mt-0.5 font-sans text-sm text-gray-500">{roleTitle}</p>}
               {bio && (
                 <p className="mt-3 font-sans text-base leading-relaxed text-gray-700 md:text-[17px]">{bio}</p>

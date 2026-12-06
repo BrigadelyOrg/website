@@ -12,7 +12,7 @@ import {
   type GlossaryLetter,
 } from "@/lib/glossary/letters";
 import type { GlossaryTermLink } from "@/lib/glossary/types";
-import { GridBackdrop } from "@/components/pages/styles";
+import { Backdrop } from "@/components/pages/styles";
 import { cn } from "@/lib/utils";
 
 /** Terms shown per letter before "Show all". */
@@ -90,8 +90,8 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-16 pt-32 md:pb-20 lg:pt-40">
-        <GridBackdrop />
+      <section className="relative overflow-hidden bg-[#F5F5F5] px-6 pb-16 pt-32 md:pb-20 lg:pt-40">
+        <Backdrop />
         <div className="relative mx-auto max-w-5xl text-center">
           {children}
 
@@ -117,7 +117,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
               enterKeyHint="search"
               // On phones the placeholder is wider than the box: end it with "…" rather than mid-word.
               className={cn(
-                "h-14 w-full text-ellipsis rounded-full border border-black/5 bg-white pl-6 text-left font-sans text-base text-[#111111] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.22)] outline-none transition placeholder:text-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/15 md:h-[4.5rem] md:pl-8 md:text-lg [&::-webkit-search-cancel-button]:appearance-none",
+                "h-14 w-full text-ellipsis rounded-xl border border-black/5 bg-white pl-6 text-left font-sans text-base text-[#0A0A0A] shadow-[0_12px_32px_-14px_rgba(17,17,17,0.22)] outline-none transition placeholder:text-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/15 md:h-[4.5rem] md:pl-8 md:text-lg [&::-webkit-search-cancel-button]:appearance-none",
                 // Room for the search button, plus the clear button while there is a query.
                 query ? "pr-28 md:pr-32" : "pr-16 md:pr-20",
               )}
@@ -128,7 +128,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                 onClick={clearSearch}
                 aria-label="Clear search"
                 className={cn(
-                  "absolute right-[3.75rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-[#111111] md:right-[4.5rem]",
+                  "absolute right-[3.75rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-[#0A0A0A] md:right-[4.5rem]",
                   FOCUS_RING,
                 )}
               >
@@ -139,7 +139,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
               type="submit"
               aria-label="Show results"
               className={cn(
-                "absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#111111] text-white transition-colors hover:bg-primary md:right-3 md:h-12 md:w-12",
+                "absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#0A0A0A] text-white transition-colors hover:bg-primary md:right-3 md:h-12 md:w-12",
                 FOCUS_RING,
               )}
             >
@@ -156,7 +156,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                     <a
                       href={`#${letterAnchor(letter)}`}
                       className={cn(
-                        "grid h-9 min-w-8 place-items-center rounded-md px-1 font-sans text-base font-bold text-[#111111] transition-colors hover:text-primary md:h-10 md:text-xl",
+                        "grid h-9 min-w-8 place-items-center rounded-md px-1 font-sans text-base font-bold text-[#0A0A0A] transition-colors hover:text-primary md:h-10 md:text-xl",
                         FOCUS_RING,
                       )}
                     >
@@ -166,7 +166,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                     // No terms under this letter (or none matching the search): shown, not linked.
                     <span
                       aria-hidden="true"
-                      className="grid h-9 min-w-8 cursor-default select-none place-items-center px-1 font-sans text-base font-bold text-[#111111]/25 md:h-10 md:text-xl"
+                      className="grid h-9 min-w-8 cursor-default select-none place-items-center px-1 font-sans text-base font-bold text-[#0A0A0A]/25 md:h-10 md:text-xl"
                     >
                       {letter}
                     </span>
@@ -192,15 +192,15 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
           </p>
 
           {terms.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-gray-200 px-6 py-20 text-center">
-              <p className="font-sans text-lg font-semibold text-[#111111]">The glossary is on its way.</p>
+            <div className="rounded-2xl border border-dashed border-gray-200 px-6 py-20 text-center">
+              <p className="font-sans text-lg font-semibold text-[#0A0A0A]">The glossary is on its way.</p>
               <p className="mt-2 font-sans text-sm text-gray-500">
                 Definitions of payroll, tax and compliance terms are being written.
               </p>
             </div>
           ) : groups.length === 0 ? (
             <div className="py-6 text-center">
-              <p className="font-sans text-lg font-semibold text-[#111111]">No terms match “{search}”.</p>
+              <p className="font-sans text-lg font-semibold text-[#0A0A0A]">No terms match “{search}”.</p>
               <p className="mt-2 font-sans text-sm text-gray-500">
                 Try an abbreviation such as PAYE or NHF, or browse every term.
               </p>
@@ -208,7 +208,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                 type="button"
                 onClick={clearSearch}
                 className={cn(
-                  "mt-6 rounded-full border border-[#111111]/20 px-6 py-3 font-sans text-sm font-semibold text-[#111111] transition hover:border-[#111111]/50",
+                  "mt-6 rounded-lg border border-[#0A0A0A]/20 px-6 py-3 font-sans text-[15px] font-semibold text-[#0A0A0A] transition hover:border-[#0A0A0A]/50",
                   FOCUS_RING,
                 )}
               >
@@ -228,7 +228,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                       <div className="relative inline-block">
                         <h2
                           id={`${anchor}-heading`}
-                          className="font-sans text-4xl font-black leading-none tracking-[-0.03em] text-[#111111] md:text-5xl"
+                          className="font-sans text-4xl font-bold leading-none tracking-[-0.01em] text-[#0A0A0A] md:text-5xl"
                         >
                           {letter}
                         </h2>
@@ -250,7 +250,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                           >
                             <Link
                               href={`/glossary/${entry.slug}`}
-                              className="group inline-flex max-w-full items-center gap-2 rounded-lg px-3 py-2.5 font-sans text-[15px] leading-snug text-gray-800 transition-colors hover:bg-[#F4EFE4] hover:text-[#111111] focus-visible:bg-[#F4EFE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:text-base"
+                              className="group inline-flex max-w-full items-center gap-2 rounded-lg px-3 py-2.5 font-sans text-[15px] leading-snug text-gray-800 transition-colors hover:bg-[#F5F5F5] hover:text-[#0A0A0A] focus-visible:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:text-base"
                             >
                               <span>{entry.term}</span>
                               <ArrowRight
@@ -270,7 +270,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                         aria-expanded={isExpanded}
                         aria-controls={`${anchor}-list`}
                         className={cn(
-                          "ml-3 mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#111111]/15 bg-white px-4 py-2 font-sans text-sm font-semibold text-[#111111] transition-colors hover:border-[#111111]/40 hover:bg-[#F4EFE4]",
+                          "ml-3 mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#0A0A0A]/15 bg-white px-4 py-2 font-sans text-sm font-semibold text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]/40 hover:bg-[#F5F5F5]",
                           FOCUS_RING,
                         )}
                       >

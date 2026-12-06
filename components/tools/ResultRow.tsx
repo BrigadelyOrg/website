@@ -1,9 +1,9 @@
-/** One line of a calculator's results. */
+/** One line of a calculator's working. */
 export default function ResultRow({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className={strong ? "flex justify-between gap-4 border-t border-gray-200 py-3" : "flex justify-between gap-4 py-2.5"}>
-      <dt className={strong ? "font-semibold text-[#111111]" : "text-gray-600"}>{label}</dt>
-      <dd className={strong ? "font-bold text-[#111111]" : "font-semibold text-[#111111]"}>{value}</dd>
+    <div className={`flex items-baseline justify-between gap-6 py-2.5 ${strong ? "font-semibold text-ink" : "text-gray-600"}`}>
+      <dt>{label}</dt>
+      <dd className={`tabular-nums ${strong ? "" : "font-medium text-ink"}`}>{value}</dd>
     </div>
   );
 }

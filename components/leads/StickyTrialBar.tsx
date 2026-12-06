@@ -41,11 +41,11 @@ export default function StickyTrialBar() {
             href={SIGNUP_URL}
             target="_blank"
             rel="noopener"
-            className="flex-1 rounded-full bg-primary px-4 py-3 text-center font-sans text-sm font-semibold text-white"
+            className="flex-1 rounded-lg bg-primary px-4 py-3 text-center font-sans text-[15px] font-semibold text-white"
           >
             {TRIAL_CTA}
           </Link>
-          <DemoLink className="rounded-full border border-[#111111]/20 bg-white px-4 py-3 font-sans text-sm font-semibold text-[#111111]">
+          <DemoLink className="rounded-lg border border-[#0A0A0A]/20 bg-white px-4 py-3 font-sans text-[15px] font-semibold text-[#0A0A0A]">
             Book a demo
           </DemoLink>
         </div>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { calculateEmployeeCost } from "./employee-cost";
-import { calculatePaye, PAYE_RULES_2026, RulesIncompleteError, rulesComplete, type PayeRules } from "./ng-paye-2026";
+import { calculatePaye, PAYE_RULES_2026, type PayeRules } from "./ng-paye-2026";
 
 /** Made-up bands that only exercise the arithmetic. NOT the 2026 rules. */
 const TEST_RULES: PayeRules = {
@@ -14,16 +14,23 @@ const TEST_RULES: PayeRules = {
 };
 
 describe("PAYE 2026 rules", () => {
-  it("are not usable until a tax reviewer confirms the band thresholds", () => {
-    expect(rulesComplete()).toBe(false);
-    expect(PAYE_RULES_2026.reviewedAt).toBeNull();
-    expect(() => calculatePaye({ annualGross: 3_000_000 })).toThrow(RulesIncompleteError);
+  it("match PwC's and KPMG's tables: the bands, rates and rent relief", () => {
+    // PwC states the widths (first 800,000, next 2,200,000, ...); KPMG the upper limits. They are the same.
+    expect(PAYE_RULES_2026.bands).toEqual([
+      { upTo: 800_000, rate: 0 },
+      { upTo: 3_000_000, rate: 0.15 },
+      { upTo: 12_000_000, rate: 0.18 },
+      { upTo: 25_000_000, rate: 0.21 },
+      { upTo: 50_000_000, rate: 0.23 },
+      { upTo: Infinity, rate: 0.25 },
+    ]);
+    expect(PAYE_RULES_2026.rentRelief).toEqual({ rate: 0.2, cap: 500_000 });
+    expect(PAYE_RULES_2026.effectiveDate).toBe("2026-01-01");
   });
 
-  it("keep Selim's notes: 0% on the first ₦800,000, top rate 25%, rent relief 20% capped at ₦500,000", () => {
-    expect(PAYE_RULES_2026.bands[0]).toEqual({ upTo: 800_000, rate: 0 });
-    expect(PAYE_RULES_2026.bands.map((b) => b.rate)).toEqual([0, 0.15, 0.18, 0.21, 0.23, 0.25]);
-    expect(PAYE_RULES_2026.rentRelief).toEqual({ rate: 0.2, cap: 500_000 });
+  it("state their sources and the date they were checked", () => {
+    expect(PAYE_RULES_2026.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const source of PAYE_RULES_2026.sources) expect(source.url).toMatch(/^https:\/\//);
   });
 });
 
@@ -47,11 +54,45 @@ describe("calculatePaye (arithmetic, with made-up test bands)", () => {
   });
 });
 
-// Worked examples Selim will supply, checked against the reviewed 2026 rules.
-describe("PAYE 2026 worked examples (awaiting the tax reviewer's figures)", () => {
-  it.skip("₦250,000 a month, no rent", () => {});
-  it.skip("₦1,000,000 a month, ₦3,000,000 annual rent", () => {});
-  it.skip("₦500,000 a month with 8% employee pension", () => {});
+// Worked by hand from the published bands.
+describe("PAYE 2026 worked examples", () => {
+  it("₦250,000 a month, no deductions: 15% on ₦2,200,000", () => {
+    const result = calculatePaye({ annualGross: 3_000_000 });
+    expect(result.annualTax).toBe(330_000);
+    expect(result.monthlyTax).toBe(27_500);
+  });
+
+  it("₦1,000,000 a month, ₦3,000,000 annual rent (relief capped at ₦500,000)", () => {
+    const result = calculatePaye({ annualGross: 12_000_000, annualRent: 3_000_000 });
+    expect(result.rentRelief).toBe(500_000);
+    expect(result.taxableIncome).toBe(11_500_000);
+    expect(result.annualTax).toBe(330_000 + 1_530_000);
+    expect(result.monthlyTax).toBe(155_000);
+  });
+
+  it("₦500,000 a month with 8% employee pension", () => {
+    const result = calculatePaye({ annualGross: 6_000_000, annualPension: 480_000 });
+    expect(result.taxableIncome).toBe(5_520_000);
+    expect(result.annualTax).toBe(783_600);
+    expect(result.monthlyTax).toBe(65_300);
+  });
+
+  it("₦5,000,000 a month reaches the 25% band", () => {
+    expect(calculatePaye({ annualGross: 60_000_000 }).annualTax).toBe(330_000 + 1_620_000 + 2_730_000 + 5_750_000 + 2_500_000);
+  });
+
+  it("deducts NHF, NHIS and life assurance alongside pension", () => {
+    const result = calculatePaye({ annualGross: 6_000_000, annualPension: 480_000, annualOtherDeductions: 120_000 });
+    expect(result.otherDeductions).toBe(120_000);
+    expect(result.taxableIncome).toBe(5_400_000);
+  });
+
+  it("exempts pay up to the national minimum wage of ₦70,000 a month", () => {
+    const result = calculatePaye({ annualGross: 840_000 });
+    expect(result.exempt).toBe(true);
+    expect(result.annualTax).toBe(0);
+    expect(calculatePaye({ annualGross: 840_012 }).annualTax).toBeGreaterThan(0);
+  });
 });
 
 describe("calculateEmployeeCost", () => {

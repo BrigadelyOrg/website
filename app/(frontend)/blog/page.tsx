@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BlogCTA from "@/components/blog/BlogCTA";
-import { GridBackdrop } from "@/components/pages/styles";
+import { Backdrop } from "@/components/pages/styles";
 import BlogIndex from "@/components/blog/BlogIndex";
 import { categoriesWithPosts, getPublishedPosts } from "@/lib/blog/queries";
 import { buildMetadata } from "@/lib/metadata";
@@ -23,11 +23,11 @@ export default async function BlogPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-16 pt-32 md:pb-20 lg:pt-40">
-        <GridBackdrop />
-        <div className="relative mx-auto max-w-6xl">
-          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">Our blog</p>
-          <h1 className="mt-6 max-w-3xl font-sans text-5xl font-black leading-[0.93] tracking-[-0.03em] text-[#111111] md:text-6xl lg:text-7xl">
+      <section className="relative overflow-hidden bg-[#F5F5F5] px-6 pb-16 pt-32 md:pb-20 lg:pt-40">
+        <Backdrop />
+        <div className="relative mx-auto max-w-7xl">
+          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-primary-dark">Our blog</p>
+          <h1 className="mt-6 max-w-3xl font-sans text-5xl font-bold leading-[1.1] tracking-[-0.01em] text-[#0A0A0A] md:text-6xl lg:text-7xl">
             Resources and <span className="text-[#0a8754]">insights.</span>
           </h1>
           <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-gray-600">
@@ -46,12 +46,12 @@ export default async function BlogPage() {
       </section>
 
       <section aria-label="Articles" className="bg-white px-6 pb-4 pt-14 md:pt-20">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           {posts.length > 0 ? (
             <BlogIndex posts={posts} categories={categories} />
           ) : (
-            <div className="rounded-3xl border border-dashed border-gray-200 px-6 py-20 text-center">
-              <p className="font-sans text-lg font-semibold text-[#111111]">No articles yet.</p>
+            <div className="rounded-2xl border border-dashed border-gray-200 px-6 py-20 text-center">
+              <p className="font-sans text-lg font-semibold text-[#0A0A0A]">No articles yet.</p>
               <p className="mt-2 font-sans text-sm text-gray-600">
                 Guides on payroll, compliance, and financial operations are on the way.
               </p>

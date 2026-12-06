@@ -53,7 +53,7 @@ const FOCUS_RING =
 const CALLOUTS = [
   "prose-blockquote:not-italic prose-blockquote:rounded-r-2xl prose-blockquote:border-l-4 prose-blockquote:border-primary",
   "prose-blockquote:bg-brand-mint/60 prose-blockquote:px-6 prose-blockquote:py-4",
-  "prose-blockquote:text-base prose-blockquote:font-medium prose-blockquote:leading-relaxed prose-blockquote:text-[#111111]",
+  "prose-blockquote:text-base prose-blockquote:font-medium prose-blockquote:leading-relaxed prose-blockquote:text-[#0A0A0A]",
 ].join(" ");
 
 /** The SEO image's 1200 × 630 crop when it has one, else the image as uploaded. */
@@ -152,7 +152,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
       {faqSchema && <JsonLd data={faqSchema} />}
 
       <div className="bg-white px-6 pb-24 pt-28 lg:pt-32">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 border-b border-gray-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm">
@@ -178,7 +178,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 <li aria-hidden="true" className="text-gray-300">
                   /
                 </li>
-                <li aria-current="page" className="font-medium text-[#111111]">
+                <li aria-current="page" className="font-medium text-[#0A0A0A]">
                   {term.term}
                 </li>
               </ol>
@@ -206,16 +206,16 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                     Updated <time dateTime={term.updatedAt}>{formatPostDate(term.updatedAt)}</time>
                   </span>
                 </div>
-                <h1 className="mt-5 text-balance font-sans text-4xl font-black leading-[1.04] tracking-[-0.03em] text-[#111111] md:text-5xl">
+                <h1 className="mt-5 text-balance font-sans text-4xl font-bold leading-[1.12] tracking-[-0.01em] text-[#0A0A0A] md:text-5xl">
                   What is {term.term}?
                 </h1>
-                <p className="mt-6 font-sans text-lg font-semibold leading-relaxed text-[#111111] md:text-xl md:leading-relaxed">
+                <p className="mt-6 font-sans text-lg font-semibold leading-relaxed text-[#0A0A0A] md:text-xl md:leading-relaxed">
                   {term.shortDefinition}
                 </p>
                 {term.whyItMatters && (
-                  <div className="mt-6 rounded-2xl bg-[#F4EFE4] px-6 py-5">
-                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-primary-dark">Why it matters in Nigeria</p>
-                    <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-[#111111]">{term.whyItMatters}</p>
+                  <div className="mt-6 rounded-2xl bg-[#F5F5F5] px-6 py-5">
+                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-primary-dark">Why it matters in Nigeria</p>
+                    <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-[#0A0A0A]">{term.whyItMatters}</p>
                   </div>
                 )}
               </header>
@@ -226,23 +226,23 @@ export default async function GlossaryTermPage({ params }: PageProps) {
 
               {term.example && (
                 <section aria-labelledby="example-heading" className="mt-10 rounded-2xl border border-gray-200 p-6">
-                  <h2 id="example-heading" className="font-sans text-lg font-bold text-[#111111]">Example</h2>
+                  <h2 id="example-heading" className="font-sans text-lg font-bold text-[#0A0A0A]">Example</h2>
                   <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-gray-700">{term.example}</p>
                 </section>
               )}
               {term.commonMistake && (
                 <section aria-labelledby="mistake-heading" className="mt-6 rounded-2xl border-l-4 border-amber-400 bg-amber-50 px-6 py-5">
-                  <h2 id="mistake-heading" className="font-sans text-lg font-bold text-[#111111]">Common mistake</h2>
+                  <h2 id="mistake-heading" className="font-sans text-lg font-bold text-[#0A0A0A]">Common mistake</h2>
                   <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-gray-800">{term.commonMistake}</p>
                 </section>
               )}
               {tool && (
-                <aside aria-label="Calculator" className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#111111] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+                <aside aria-label="Calculator" className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#0A0A0A] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-sans text-base font-bold">{tool.name}</p>
                     <p className="mt-1 font-sans text-sm text-gray-300">{tool.description}</p>
                   </div>
-                  <Link href={`/tools/${tool.slug}`} className={`shrink-0 rounded-full bg-white px-5 py-2.5 font-sans text-sm font-semibold text-[#111111] hover:bg-gray-100 ${FOCUS_RING}`}>
+                  <Link href={`/tools/${tool.slug}`} className={`shrink-0 rounded-lg bg-white px-5 py-2.5 font-sans text-[15px] font-semibold text-[#0A0A0A] hover:bg-gray-100 ${FOCUS_RING}`}>
                     Try it free
                   </Link>
                 </aside>
@@ -259,14 +259,14 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 >
                   <h2
                     id="faqs-heading"
-                    className="font-sans text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-[#111111]"
+                    className="font-sans text-[1.75rem] font-extrabold leading-tight tracking-[-0.01em] text-[#0A0A0A]"
                   >
                     FAQs
                   </h2>
                   <div className="mt-6 divide-y divide-gray-200">
                     {term.faqs.map((faq) => (
                       <div key={faq.question} className="py-6">
-                        <h3 className="font-sans text-lg font-bold leading-snug text-[#111111]">{faq.question}</h3>
+                        <h3 className="font-sans text-lg font-bold leading-snug text-[#0A0A0A]">{faq.question}</h3>
                         <p className="mt-3 whitespace-pre-line font-sans text-[17px] leading-[1.8] text-gray-700">
                           {faq.answer}
                         </p>
@@ -282,7 +282,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                     <section aria-labelledby="related-terms-heading">
                       <h2
                         id="related-terms-heading"
-                        className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-gray-500"
+                        className="font-sans text-xs font-bold uppercase tracking-[0.08em] text-gray-500"
                       >
                         Related terms
                       </h2>
@@ -291,7 +291,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                           <li key={related.slug}>
                             <Link
                               href={`/glossary/${related.slug}`}
-                              className={`inline-flex rounded-full border border-gray-200 bg-white px-4 py-2 font-sans text-sm font-medium text-[#111111] transition-colors hover:border-primary hover:text-primary ${FOCUS_RING}`}
+                              className={`inline-flex rounded-full border border-gray-200 bg-white px-4 py-2 font-sans text-sm font-medium text-[#0A0A0A] transition-colors hover:border-primary hover:text-primary ${FOCUS_RING}`}
                             >
                               {related.term}
                             </Link>
@@ -305,7 +305,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                     <section aria-labelledby="related-posts-heading">
                       <h2
                         id="related-posts-heading"
-                        className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-gray-500"
+                        className="font-sans text-xs font-bold uppercase tracking-[0.08em] text-gray-500"
                       >
                         Related guides
                       </h2>
@@ -317,11 +317,11 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                               className={`group flex h-full flex-col rounded-2xl border border-gray-200 p-5 transition hover:border-primary/40 hover:shadow-[0_8px_24px_-16px_rgba(17,17,17,0.25)] ${FOCUS_RING}`}
                             >
                               {post.categoryTitle && (
-                                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-primary">
                                   {post.categoryTitle}
                                 </span>
                               )}
-                              <span className="mt-2 font-sans text-base font-bold leading-snug text-[#111111] transition-colors group-hover:text-primary">
+                              <span className="mt-2 font-sans text-base font-bold leading-snug text-[#0A0A0A] transition-colors group-hover:text-primary">
                                 {post.title}
                               </span>
                               <span className="mt-auto flex items-center justify-between pt-4 font-sans text-xs text-gray-500">
@@ -348,7 +348,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 {/* "#top" scrolls to the top of the page (HTML spec), smoothly via globals.css. */}
                 <a
                   href="#top"
-                  className={`rounded-full px-4 py-2 font-sans text-sm font-medium text-gray-500 transition-colors hover:text-[#111111] ${FOCUS_RING}`}
+                  className={`rounded-full px-4 py-2 font-sans text-sm font-medium text-gray-500 transition-colors hover:text-[#0A0A0A] ${FOCUS_RING}`}
                 >
                   <span aria-hidden="true">↑</span> Back to top
                 </a>

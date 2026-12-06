@@ -3,14 +3,18 @@
  * over a rules object. Runs in the visitor's browser only: no network,
  * storage or logging (see lib/tax/no-storage.test.ts).
  *
- * REQUIRES TAX REVIEW: every rate in EMPLOYER_COST_RULES_2026. They are the
- * rates the site already states on /statutory-compliance (Pension Reform Act
- * 2014 minimum employer pension; NSITF; ITF).
+ * The rates are the ones the site states on /statutory-compliance: the
+ * minimum employer pension under the Pension Reform Act 2014, NSITF and ITF,
+ * checked against PwC's 2023 Nigerian tax data card and the ITF's own site
+ * (`checkedOn`). The ITF applies from five staff or ₦50 million turnover
+ * since the 2011 amendment; PwC's card still says 25 staff. A Nigerian tax
+ * adviser should still confirm everything and set `reviewedAt`.
  */
 export type EmployerCostRules = {
-  /** REQUIRES TAX REVIEW. */
-  effectiveDate: string;
+  /** When the rates were last checked against `sources` (ISO date). */
+  checkedOn: string;
   reviewedAt: string | null;
+  sources: { label: string; url: string | null }[];
   /** Employer pension: at least this share of basic, housing and transport. */
   employerPensionRate: number;
   /** NSITF: this share of total pay. */
@@ -20,11 +24,15 @@ export type EmployerCostRules = {
 };
 
 export const EMPLOYER_COST_RULES_2026: EmployerCostRules = {
-  effectiveDate: "2026-01-01", // REQUIRES TAX REVIEW
+  checkedOn: "2026-12-06",
   reviewedAt: null,
-  employerPensionRate: 0.1, // REQUIRES TAX REVIEW
-  nsitfRate: 0.01, // REQUIRES TAX REVIEW
-  itfRate: 0.01, // REQUIRES TAX REVIEW
+  sources: [
+    { label: "PwC Nigeria tax data card 2023: pension and Employee Compensation Scheme (NSITF)", url: "https://www.pwc.com/ng/en/assets/pdf/2023-nigeria-tax-data-card.pdf" },
+    { label: "Industrial Training Fund: who contributes, and the rate", url: "https://www.itf.gov.ng/" },
+  ],
+  employerPensionRate: 0.1,
+  nsitfRate: 0.01,
+  itfRate: 0.01,
 };
 
 export type EmployeeCostInput = {

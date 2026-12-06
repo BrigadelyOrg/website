@@ -31,7 +31,7 @@ import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_URL } from "@/lib/site";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
 import { findRedirect } from "@/lib/redirects";
 import { cn } from "@/lib/utils";
-import { GridBackdrop } from "@/components/pages/styles";
+import { Backdrop } from "@/components/pages/styles";
 
 // Rendered per request from cached queries, so `next build` never needs the
 // database. Publishing in /admin expires the cache straight away.
@@ -194,8 +194,8 @@ export default async function BlogPostPage({ params }: PageProps) {
       {faqSchema && <JsonLd data={faqSchema} />}
 
       <article>
-        <header className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-14 pt-28 md:pb-20 lg:pt-32">
-          <GridBackdrop />
+        <header className="relative overflow-hidden bg-[#F5F5F5] px-6 pb-14 pt-28 md:pb-20 lg:pt-32">
+          <Backdrop />
           <div className="relative mx-auto max-w-7xl">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm">
@@ -215,7 +215,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <li aria-hidden="true" className="text-gray-400">
                   ›
                 </li>
-                <li aria-current="page" className="min-w-0 max-w-full truncate text-[#111111] sm:max-w-md">
+                <li aria-current="page" className="min-w-0 max-w-full truncate text-[#0A0A0A] sm:max-w-md">
                   {post.title}
                 </li>
               </ol>
@@ -228,20 +228,20 @@ export default async function BlogPostPage({ params }: PageProps) {
               )}
             >
               <div>
-                <p className="flex items-center gap-2.5 font-sans text-sm text-[#111111]">
+                <p className="flex items-center gap-2.5 font-sans text-sm text-[#0A0A0A]">
                   <FileText aria-hidden="true" className="h-4 w-4" />
                   <span className="font-semibold">Article</span>
-                  <span aria-hidden="true" className="h-4 w-px bg-[#111111]/20" />
+                  <span aria-hidden="true" className="h-4 w-px bg-[#0A0A0A]/20" />
                   <span className="text-gray-600">{post.readTime} min read</span>
                 </p>
 
-                <h1 className="mt-5 text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] md:text-5xl xl:text-[3.5rem]">
+                <h1 className="mt-5 text-balance font-sans text-4xl font-bold leading-[1.12] tracking-[-0.01em] text-[#0A0A0A] md:text-5xl xl:text-[3.5rem]">
                   {post.title}
                 </h1>
 
                 {post.category && (
                   <p className="mt-6">
-                    <span className="inline-flex rounded-md border border-[#111111]/10 bg-white px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#111111]">
+                    <span className="inline-flex rounded-md border border-[#0A0A0A]/10 bg-white px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0A0A0A]">
                       {post.category.title}
                     </span>
                   </p>
@@ -249,19 +249,19 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                 <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-gray-600">{post.excerpt}</p>
 
-                <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-[#111111]/10 pt-6">
+                <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-[#0A0A0A]/10 pt-6">
                   {post.author && (
                     <div className="flex items-center gap-3">
                       <AuthorAvatar author={post.author} size={52} />
                       <div className="font-sans">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-600">Author</p>
-                        <p className="mt-1 text-base font-medium text-[#111111]">{post.author.name}</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Author</p>
+                        <p className="mt-1 text-base font-medium text-[#0A0A0A]">{post.author.name}</p>
                       </div>
                     </div>
                   )}
                   <div className="font-sans sm:text-right">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-600">Last updated</p>
-                    <time dateTime={lastModified(post)} className="mt-1 block text-base font-medium text-[#111111]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-600">Last updated</p>
+                    <time dateTime={lastModified(post)} className="mt-1 block text-base font-medium text-[#0A0A0A]">
                       {formatPostDate(lastModified(post))}
                     </time>
                   </div>
@@ -323,7 +323,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {post.faqs.length > 0 && <ArticleFaqs faqs={post.faqs} />}
 
                 {LEADS_ENABLED && (
-                  <EmailCapture variant="newsletter" placement="article-end" className="mt-14 rounded-3xl bg-[#F4EFE4] p-7 md:p-8" />
+                  <EmailCapture variant="newsletter" placement="article-end" className="mt-14 rounded-2xl bg-[#F5F5F5] p-7 md:p-8" />
                 )}
 
                 {post.author && <AboutTheAuthor author={post.author} />}
@@ -351,10 +351,10 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="bg-white px-6 pb-24">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-7xl">
             <h2
               id="related-heading"
-              className="mb-10 font-sans text-3xl font-black leading-[0.95] tracking-[-0.03em] text-[#111111] md:text-4xl"
+              className="mb-10 font-sans text-3xl font-bold leading-[1.1] tracking-[-0.01em] text-[#0A0A0A] md:text-4xl"
             >
               Related <span className="text-[#0a8754]">articles.</span>
             </h2>

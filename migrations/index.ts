@@ -9,6 +9,7 @@ import * as migration_20261206_035902_money_pages from './20261206_035902_money_
 import * as migration_20261206_041833_linking_fields from './20261206_041833_linking_fields';
 import * as migration_20261206_055756_comparison_marks from './20261206_055756_comparison_marks';
 import * as migration_20261206_063317_solution_designs from './20261206_063317_solution_designs';
+import * as migration_20261206_225045_switch_pages from './20261206_225045_switch_pages';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261206_063317_solution_designs.up,
     down: migration_20261206_063317_solution_designs.down,
-    name: '20261206_063317_solution_designs'
+    name: '20261206_063317_solution_designs',
+  },
+  {
+    up: migration_20261206_225045_switch_pages.up,
+    down: migration_20261206_225045_switch_pages.down,
+    name: '20261206_225045_switch_pages'
   },
 ];

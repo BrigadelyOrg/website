@@ -1,153 +1,133 @@
 import Link from "next/link";
 
 import DemoLink from "@/components/cta/DemoLink";
+import Photo from "@/components/pages/Photo";
+import ProductScreen from "@/components/pages/ProductScreen";
+import { Backdrop, BUTTON_ON_DARK, BUTTON_PRIMARY, BUTTON_SECONDARY, GLASS } from "@/components/pages/styles";
 import type { FeaturePageContent } from "@/content/featurePages";
-import type { NavItem } from "@/content/navigation";
+import type { FeatureSlug, NavItem } from "@/content/navigation";
+import { STOCK_IMAGES, type StockKey } from "@/content/stockImages";
 import { SIGNUP_URL, TRIAL_CTA, TRIAL_DAYS } from "@/lib/site";
-import { GridBackdrop } from "@/components/pages/styles";
+import { calculatePaye } from "@/lib/tax/ng-paye-2026";
 import { cn } from "@/lib/utils";
 
-import FeatureImage from "./FeatureImage";
-import {
-  DARK_BG,
-  DEEP_GREEN_BG,
-  EYEBROW,
-  EmphasisedText,
-  FOCUS_RING,
-  ON_DARK_ACCENT,
-  PANEL_WIDTH,
-} from "./shared";
+import PaydayDemo, { type PaydayPerson } from "./PaydayDemo";
+import { EYEBROW, EmphasisedText, ON_DARK_ACCENT } from "./shared";
 
-/** Wording from the home page (its CTA and "How it works" footnote). */
-const REASSURANCE = [`${TRIAL_DAYS} days free`, "No commitment required"];
+/** The person each product page is about. Payroll has its own hero. */
+const HERO_PHOTOS: Record<Exclude<FeatureSlug, "payroll">, StockKey> = {
+  "statutory-compliance": "compliance-officer",
+  "contractor-payments": "freelancer",
+  "expense-management": "field-staff",
+  "vendor-payments": "supplier",
+  "asset-management": "staff-laptop",
+};
 
-/** The split hero's image column: about 46% of the panel from lg, which stops growing at 88rem. */
-const SPLIT_HERO_SIZES = "(min-width: 1408px) 41rem, (min-width: 960px) 46vw, 100vw";
+type FeatureHeroProps = { page: FeaturePageContent; navItem: NavItem; product: FeatureSlug };
 
-type FeatureHeroProps = { page: FeaturePageContent; navItem: NavItem };
-
-/**
- * The feature page hero, in the arrangement the page's `heroLayout` asks for.
- * The copy always comes first in the HTML; "split-reversed" only moves the
- * image panel visually.
- */
-export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
-  const layout = page.heroLayout;
-  const dark = layout === "dark";
-  const centered = layout === "centered";
-  const copy = (
+function HeroCopy({ page, navItem, dark = false, bodyClassName }: Omit<FeatureHeroProps, "product"> & { dark?: boolean; bodyClassName?: string }) {
+  return (
     <>
-      <p className={cn(EYEBROW, dark ? ON_DARK_ACCENT : "text-primary-dark", centered ? "self-center" : "self-start")}>
+      <p className={cn(EYEBROW, dark ? ON_DARK_ACCENT : "text-primary-dark")}>
         <span className="sr-only">{navItem.name}: </span>
         {page.eyebrow}
       </p>
-      <h1
-        className={cn(
-          "mt-7 text-balance font-sans text-[2.5rem] font-black leading-[0.97] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[2.875rem] xl:text-[3.5rem]",
-          dark ? "text-white" : "text-[#111111]",
-        )}
-      >
+      <h1 className={cn("mt-5 text-balance font-sans text-[2.5rem] font-bold leading-[1.1] sm:text-[3.25rem] lg:text-[3rem] xl:text-[3.5rem]", dark ? "text-white" : "text-ink")}>
         <EmphasisedText value={page.h1} emphasisClassName={dark ? ON_DARK_ACCENT : "text-primary"} />
       </h1>
-      <p
-        className={cn(
-          "mt-6 max-w-xl font-sans text-lg leading-relaxed",
-          dark ? "text-white/70" : "text-gray-600",
-          centered && "mx-auto",
-        )}
-      >
-        {page.valueProp}
-      </p>
-      <div className={cn("mt-9 flex flex-wrap items-center gap-3", centered && "justify-center")}>
-        <Link
-          href={SIGNUP_URL}
-          target="_blank"
-          rel="noopener"
-          className={cn(
-            "rounded-full bg-primary px-8 py-4 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-primary-dark",
-            FOCUS_RING,
-          )}
-        >
+      <p className={cn("mt-6 max-w-[34rem] font-sans text-lg leading-[1.55]", dark ? "text-white/80" : "text-gray-700", bodyClassName)}>{page.valueProp}</p>
+      <div className="mt-9 flex flex-wrap items-center gap-3">
+        <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={BUTTON_PRIMARY}>
           {TRIAL_CTA}
         </Link>
-        <DemoLink
-          className={cn(
-            "rounded-full border px-8 py-4 font-sans text-sm font-semibold transition duration-200",
-            dark
-              ? "border-white/30 bg-transparent text-white hover:border-white/60"
-              : "border-[#111111]/20 bg-white/60 text-[#111111] hover:border-[#111111]/50 hover:bg-white",
-            FOCUS_RING,
-          )}
-        />
+        <DemoLink className={dark ? BUTTON_ON_DARK : BUTTON_SECONDARY} />
       </div>
-      <ul
-        className={cn(
-          "mt-6 flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm",
-          dark ? "text-white/70" : "text-gray-600",
-          centered && "justify-center",
-        )}
-      >
-        {REASSURANCE.map((point) => (
-          <li key={point} className="flex items-center gap-1.5">
-            <svg viewBox="0 0 16 16" aria-hidden="true" className={cn("h-3.5 w-3.5", dark ? ON_DARK_ACCENT : "text-primary")} fill="none">
-              <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            {point}
-          </li>
-        ))}
-      </ul>
+      {/* Wording from the home page (its call to action and "How it works"). */}
+      <p className={cn("mt-5 font-sans text-sm", dark ? "text-white/75" : "text-gray-700")}>{TRIAL_DAYS} days free. No commitment required.</p>
     </>
   );
+}
 
-  if (centered) {
-    // Copy centred on bone, the image below it at the slot's own shape (16:10).
-    return (
-      <section className="px-3 pt-[5.75rem] lg:px-4 lg:pt-24">
-        <div className={cn(PANEL_WIDTH, "relative overflow-hidden rounded-[28px] bg-[#F4EFE4] px-3 pb-3 pt-14 sm:px-10 sm:pb-10 sm:pt-20")}>
-          <GridBackdrop />
-          <div className="relative mx-auto flex max-w-3xl flex-col items-center px-3 text-center sm:px-0">{copy}</div>
-          <FeatureImage
-            {...page.heroImage}
-            priority
-            sizes="(min-width: 1104px) 64rem, 100vw"
-            className="mx-auto mt-14 max-w-5xl rounded-[24px] bg-brand-mint"
-            imageClassName="shadow-[0_32px_64px_-32px_rgba(0,61,30,0.45)]"
-          />
-        </div>
-      </section>
-    );
-  }
+/** Four of the example payroll's 24 staff: gross pay a month, and 8% of it as pension. */
+const STAFF: { role: string; gross: number; photo: StockKey }[] = [
+  { role: "Restaurant manager", gross: 420_000, photo: "restaurant-owner" },
+  { role: "Designer", gross: 380_000, photo: "creative-director" },
+  { role: "Stock supervisor", gross: 260_000, photo: "supplier" },
+  { role: "Accounts assistant", gross: 240_000, photo: "founder-portrait" },
+];
 
-  const reversed = layout === "split-reversed";
+/** Net pay worked out with the PAYE calculator's own rules, so the example is right. */
+const PAYDAY: PaydayPerson[] = STAFF.map(({ role, gross, photo }) => {
+  const pension = gross * 0.08;
+  const { monthlyTax } = calculatePaye({ annualGross: gross * 12, annualPension: pension * 12 });
+  const { src, focus } = STOCK_IMAGES[photo];
+  return { role, net: `₦${Math.round(gross - pension - monthlyTax).toLocaleString("en-NG")}`, photo: { src, focus } };
+});
+
+/**
+ * The payroll page's hero. The photo has no frame: its lavender wall carries
+ * on as the page's background, so the payroll manager sits between the words
+ * and a small payroll the visitor can approve. From xl the photo is a fixed
+ * size, placed from the middle of the window, which keeps the face clear of
+ * both at every width; its edges fade into the wall. Below xl the words come
+ * first, then the photo with the payroll under the face.
+ */
+function PayrollHero({ page, navItem }: Omit<FeatureHeroProps, "product">) {
   return (
-    <section className="px-3 pt-[5.75rem] lg:px-4 lg:pt-24">
-      <div className={cn(PANEL_WIDTH, "grid gap-3", reversed ? "lg:grid-cols-[1fr_1.15fr]" : "lg:grid-cols-[1.15fr_1fr]")}>
+    <section className="relative overflow-hidden bg-[linear-gradient(90deg,#ECEBF8_45%,#DDDAED_85%)] px-6 pt-16 lg:pt-[4.5rem]">
+      <div className="mx-auto grid max-w-7xl xl:min-h-[44rem] xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] xl:items-center">
+        <div className="relative z-10 py-14 sm:py-16">
+          <HeroCopy page={page} navItem={navItem} bodyClassName="xl:max-w-[28rem]" />
+        </div>
+        <div className="pb-14 xl:self-end xl:pb-10">
+          <div className="relative -mx-6 h-[20rem] sm:h-[30rem] xl:absolute xl:bottom-0 xl:left-[calc(50%-32.5rem)] xl:mx-0 xl:h-[52.1rem] xl:w-[78rem] xl:[mask-composite:intersect] xl:[mask-image:linear-gradient(104deg,transparent_30%,black_41%),linear-gradient(90deg,black_84%,transparent_99%)]">
+            <Photo name="payroll-lead" priority sizes="(min-width: 1200px) 78rem, 100vw" aspect={1.2} className="max-xl:!object-[38%_50%]" />
+          </div>
+          <div className={cn(GLASS, "relative z-10 mx-auto -mt-16 w-full max-w-[22.5rem] p-2 sm:-mt-28 xl:mx-0 xl:ml-auto xl:mt-0")}>
+            <PaydayDemo people={PAYDAY} others={20} total="₦6,126,800" staff={24} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The other product heroes: the words on one half, and on the other, out to
+ * the edge of the window, a photo of the person the product is for with its
+ * screen in front. `heroLayout` puts the photo left or right, or the words on
+ * Brand Black.
+ */
+export default function FeatureHero({ page, navItem, product }: FeatureHeroProps) {
+  if (product === "payroll") return <PayrollHero page={page} navItem={navItem} />;
+
+  const dark = page.heroLayout === "dark";
+  const reversed = page.heroLayout === "split-reversed";
+  return (
+    <section className={cn("relative overflow-hidden pt-16 lg:pt-[4.5rem]", dark ? "bg-ink" : "bg-gray-100")}>
+      <Backdrop tone={dark ? "dark" : "light"} />
+      <div className="relative px-6">
+        <div className="mx-auto grid max-w-7xl lg:min-h-[44rem] lg:grid-cols-2">
+          <div className={cn("self-center py-14 sm:py-16 lg:py-20", reversed ? "lg:col-start-2 lg:pl-16 xl:pl-20" : "lg:pr-16 xl:pr-20")}>
+            <HeroCopy page={page} navItem={navItem} dark={dark} />
+          </div>
+        </div>
+      </div>
+      {/* Half the window from lg. Below that the screen hangs off the photo's bottom edge, so it never reaches the face. */}
+      <div className={cn("relative lg:absolute lg:bottom-0 lg:top-[4.5rem] lg:w-1/2", reversed ? "lg:left-0" : "lg:right-0")}>
+        <div className="relative h-[23rem] sm:h-[34rem] lg:h-full">
+          <Photo name={HERO_PHOTOS[product]} priority sizes="(min-width: 960px) 50vw, 100vw" aspect={0.95} />
+        </div>
         <div
           className={cn(
-            "relative flex flex-col justify-center overflow-hidden rounded-[28px] px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-14 xl:px-16 xl:py-20",
-            dark ? DARK_BG : "bg-[#F4EFE4]",
+            "relative mx-auto -mt-16 w-[calc(100%-3rem)] max-w-[22rem] pb-12 sm:-mt-32 lg:absolute lg:bottom-10 lg:mx-0 lg:mt-0 lg:pb-0",
+            reversed ? "lg:right-10" : "lg:left-10",
           )}
         >
-          <GridBackdrop tone={dark ? "dark" : "light"} />
-          <div className="relative flex flex-col">{copy}</div>
+          <div className={cn(GLASS, "p-2")}>
+            <ProductScreen name={product} priority />
+          </div>
         </div>
-        {/*
-          The image fills its panel: 4:5 on phones, square on tablets, and the
-          height of the copy panel beside it from lg up. Cropping is even from
-          the sides, and from the top and bottom in a 30:70 split, so faces
-          near the top of a photo stay in frame.
-        */}
-        <FeatureImage
-          {...page.heroImage}
-          priority
-          tone={dark ? "dark" : "light"}
-          sizes={SPLIT_HERO_SIZES}
-          className={cn(
-            "rounded-[28px] sm:aspect-square lg:aspect-auto lg:min-h-[34rem] [&_img]:object-[50%_30%]",
-            dark ? DEEP_GREEN_BG : "bg-brand-mint",
-            reversed && "lg:order-first",
-          )}
-        />
       </div>
     </section>
   );

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export default function MobileTableOfContents({ entries, className }: { entries: OutlineEntry[]; className?: string }) {
   return (
     <details className={cn("group rounded-2xl border border-gray-200 px-5 py-4 lg:hidden", className)}>
-      <summary className="flex cursor-pointer list-none items-center justify-between font-sans text-sm font-semibold text-[#111111] [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between font-sans text-sm font-semibold text-[#0A0A0A] [&::-webkit-details-marker]:hidden">
         Table of Contents
         <ChevronDown
           aria-hidden="true"

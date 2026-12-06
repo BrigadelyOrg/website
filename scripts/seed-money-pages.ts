@@ -7,7 +7,7 @@
  *   hr-teams, founders. Each new one gets its stock photo (public/img/stock,
  *   uploaded to the media library) as its hero image.
  * - The "Who it's for" menu: four groups, only if the menu is still empty.
- * - Comparisons: brigadely-vs-excel, and an empty brigadely-vs-bujeti.
+ * The "Switch to Brigadely" pages have their own script: seed-competitors.ts.
  *
  * Every page is created as a DRAFT, and a page whose slug already exists is
  * skipped (never changed), so running it twice is safe. It writes to the
@@ -26,7 +26,7 @@ import { getPayload } from "payload";
 
 import { STOCK_IMAGES } from "../content/stockImages";
 import config from "../payload.config";
-import type { Comparison, Solution } from "../payload-types";
+import type { Solution } from "../payload-types";
 
 type Faq = { question: string; answer: string };
 type Item = { title: string; body: string };
@@ -332,105 +332,9 @@ const SOLUTIONS: SolutionSeed[] = [
   },
 ];
 
-const today = new Date();
-const checkedOn = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), 12)).toISOString();
-
-type ComparisonSeed = Pick<
-  Comparison,
-  "title" | "slug" | "competitor" | "intro" | "checkedOn" | "rows" | "bestForBrigadely" | "bestForOther" | "faqs" | "meta"
->;
-
-const COMPARISONS: ComparisonSeed[] = [
-  {
-    title: "Brigadely vs Excel for payroll",
-    slug: "brigadely-vs-excel",
-    competitor: "Spreadsheets",
-    intro:
-      "Many Nigerian businesses run payroll in a spreadsheet. Here is how that compares with running it on Brigadely, the financial operating system for every payment out of your business.",
-    checkedOn,
-    rows: [
-      {
-        category: "Statutory compliance",
-        criterion: "Working out PAYE and pension",
-        brigadely: "Calculated on each payroll run from each employee's pay structure.",
-        brigadelyMark: "yes",
-        other: "Formulas you build and keep up to date yourself.",
-        otherMark: "partly",
-      },
-      {
-        category: "Statutory compliance",
-        criterion: "Remitting and filing",
-        brigadely: "PAYE and pension are remitted to the right authority and filed.",
-        brigadelyMark: "yes",
-        other: "Done separately, outside the spreadsheet.",
-        otherMark: "no",
-      },
-      {
-        category: "Running payroll",
-        criterion: "Paying salaries",
-        brigadely: "Paid from your Brigadely wallet in one approval.",
-        brigadelyMark: "yes",
-        other: "Exported or typed into your bank, then paid.",
-        otherMark: "no",
-      },
-      {
-        category: "Running payroll",
-        criterion: "Payslips",
-        brigadely: "One for every employee, every run.",
-        brigadelyMark: "yes",
-        other: "Made by hand or from a template.",
-        otherMark: "partly",
-      },
-      {
-        category: "One ledger",
-        criterion: "Audit trail",
-        brigadely: "Every calculation, approval and payment on record by period.",
-        brigadelyMark: "yes",
-        other: "Depends on version history and careful file handling.",
-        otherMark: "partly",
-      },
-      {
-        category: "One ledger",
-        criterion: "Suppliers and contractors",
-        brigadely: "Paid and recorded on the same ledger.",
-        brigadelyMark: "yes",
-        other: "A separate sheet or system.",
-        otherMark: "no",
-      },
-    ],
-    bestForBrigadely: "Businesses with 5 to 200 staff that want payroll, PAYE and pension remittance and supplier payments in one place.",
-    bestForOther: "Very small teams with simple pay, and someone confident maintaining tax formulas and remitting by hand.",
-    faqs: [
-      { question: "Can we bring our employee records across from a spreadsheet?", answer: "Yes. You can import your employee records when you set up Brigadely." },
-      { question: "What does Brigadely cost compared with a spreadsheet?", answer: "Plans go by team size, with a platform fee and a fee per employee paid; see the pricing page. Every plan has a 30-day free trial." },
-    ],
-    meta: {
-      title: "Brigadely vs Excel for Payroll in Nigeria | Brigadely",
-      description: "How running payroll in a spreadsheet compares with Brigadely: PAYE and pension, remittance and filing, salary payments, payslips and audit trail.",
-    },
-  },
-  {
-    title: "Brigadely vs Bujeti",
-    slug: "brigadely-vs-bujeti",
-    competitor: "Bujeti",
-    intro: "TODO(selim): verified competitor facts. Add rows only with facts checked on Bujeti's own site, and set the checked-on date.",
-    checkedOn: null,
-    rows: [],
-    bestForBrigadely: "",
-    bestForOther: "",
-    faqs: [],
-    meta: { title: "", description: "" },
-  },
-];
-
 const payload = await getPayload({ config });
 let created = 0;
 let skipped = 0;
-
-async function exists(collection: "solutions" | "comparisons", slug: string) {
-  const { totalDocs } = await payload.count({ collection, where: { slug: { equals: slug } } });
-  return totalDocs > 0;
-}
 
 /** Uploads a stock photo from public/img/stock to the media library. */
 async function uploadStockImage(key: keyof typeof STOCK_IMAGES): Promise<number> {
@@ -475,14 +379,6 @@ if ((menu.groups ?? []).length === 0) {
   console.log("The Who it's for menu was set up with four groups.");
 } else {
   console.log("The Who it's for menu already has groups; left unchanged.");
-}
-for (const page of COMPARISONS) {
-  if (await exists("comparisons", page.slug)) {
-    skipped++;
-    continue;
-  }
-  await payload.create({ collection: "comparisons", data: { ...page, status: "draft" } });
-  created++;
 }
 
 console.log(`Summary: ${created} drafts created, ${skipped} skipped (already existed). Nothing was published.`);

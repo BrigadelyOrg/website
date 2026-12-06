@@ -6,7 +6,7 @@ import { LEADS_ENABLED } from "@/lib/leads/enabled";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { buildMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
-import { GridBackdrop } from "@/components/pages/styles";
+import { Backdrop } from "@/components/pages/styles";
 
 export const metadata = buildMetadata({
   path: "/book-a-demo",
@@ -17,12 +17,12 @@ export const metadata = buildMetadata({
 export default function BookADemoPage() {
   return (
     <main>
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F4EFE4_0%,#FFFFFF_36rem)] px-6 pb-24 pt-36 lg:pt-44">
-        <GridBackdrop />
-        <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#F5F5F5_0%,#FFFFFF_36rem)] px-6 pb-24 pt-36 lg:pt-44">
+        <Backdrop />
+        <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <p className={cn(EYEBROW, "text-primary-dark")}>Book a demo</p>
-            <h1 className="mt-5 text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] md:text-5xl">
+            <h1 className="mt-5 text-balance font-sans text-4xl font-bold leading-[1.12] tracking-[-0.01em] text-[#0A0A0A] md:text-5xl">
               See Brigadely run your <span className="text-primary">payroll.</span>
             </h1>
             <p className="mt-6 max-w-md font-sans text-lg leading-relaxed text-gray-600">
@@ -34,8 +34,8 @@ export default function BookADemoPage() {
             <DemoRequestForm />
           ) : (
             // Until Plunk is configured there is no form: book a call, WhatsApp or email instead.
-            <div className="rounded-3xl border border-gray-200 bg-white p-8">
-              <p className="font-sans text-xl font-black tracking-[-0.02em] text-[#111111]">Book a call with our team</p>
+            <div className="rounded-2xl border border-gray-200 bg-white p-8">
+              <p className="font-sans text-xl font-bold tracking-[-0.01em] text-[#0A0A0A]">Book a call with our team</p>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">
                 Pick a time that suits you, or email{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary-dark underline underline-offset-4">
@@ -43,7 +43,7 @@ export default function BookADemoPage() {
                 </a>{" "}
                 and we&apos;ll arrange it.
               </p>
-              <CalendlyButton className="mt-6 cursor-pointer rounded-full bg-primary px-6 py-3.5 font-sans text-sm font-semibold text-white hover:bg-primary-dark" />
+              <CalendlyButton className="mt-6 cursor-pointer rounded-lg bg-primary px-5 py-3 font-sans text-[15px] font-semibold text-white hover:bg-primary-dark" />
             </div>
           )}
         </div>

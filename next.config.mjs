@@ -12,6 +12,10 @@ const nextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  images: {
+    // 75 is the default; photos of people use 90 (components/pages/Photo.tsx).
+    qualities: [75, 90],
+  },
   // The GA4 Data API client loads Google's API definitions from its own files at
   // runtime, so require it (and the auth library it shares) from node_modules
   // instead of bundling them.
@@ -24,6 +28,9 @@ const nextConfig = {
       // The glossary term was renamed in the CMS (FIRS became NRS) on 2026-12. Google
       // still ranks the old URL, so it must keep working.
       { source: "/glossary/firs-vs-sirs", destination: "/glossary/nrs-vs-sirs", permanent: true },
+      // Comparison pages became "Switch to Brigadely" on 2026-12-06.
+      { source: "/compare", destination: "/switch", permanent: true },
+      { source: "/compare/:slug", destination: "/switch/:slug", permanent: true },
       // TODO(selim): old pricing or plan page URLs, if any existed before /pricing,
       // e.g. { source: "/plans", destination: "/pricing", permanent: true }.
       // Redirects for CMS content (articles, glossary terms) live in /admin → Redirects

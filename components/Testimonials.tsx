@@ -16,21 +16,21 @@ export default async function Testimonials({ className }: { className?: string }
   if (testimonials.length === 0) return null;
 
   return (
-    <section aria-labelledby="testimonials-heading" className={cn("bg-[#F4EFE4] px-6 py-24 md:py-28", className)}>
-      <div className="mx-auto max-w-6xl">
+    <section aria-labelledby="testimonials-heading" className={cn("bg-[#F5F5F5] px-6 py-24 md:py-28", className)}>
+      <div className="mx-auto max-w-7xl">
         <p className={cn(EYEBROW, "text-primary-dark")}>Testimonials</p>
-        <h2 id="testimonials-heading" className={cn(H2, "mt-5 max-w-3xl text-[#111111]")}>
+        <h2 id="testimonials-heading" className={cn(H2, "mt-5 max-w-3xl text-[#0A0A0A]")}>
           <Emphasis text={TESTIMONIALS_HEADING.text} emphasis={TESTIMONIALS_HEADING.emphasis} />
         </h2>
         <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
-            <li key={t.id} className="flex flex-col rounded-[24px] border border-white/80 bg-white/75 p-8 shadow-[0_28px_60px_-34px_rgba(17,17,17,0.3)] backdrop-blur-xl">
+            <li key={t.id} className="flex flex-col rounded-2xl border border-white/80 bg-white/75 p-8 shadow-[0_28px_60px_-34px_rgba(17,17,17,0.3)] backdrop-blur-xl">
               {t.outcome && (
-                <p className="self-start rounded-full bg-brand-mint px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-primary-dark">
+                <p className="self-start rounded-full bg-brand-mint px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-primary-dark">
                   {t.outcome}
                 </p>
               )}
-              <blockquote className="mt-5 flex-1 font-sans text-lg leading-relaxed text-[#111111]">
+              <blockquote className="mt-5 flex-1 font-sans text-lg leading-relaxed text-[#0A0A0A]">
                 <p>&ldquo;{t.quote}&rdquo;</p>
               </blockquote>
               <div className="mt-8 flex items-center gap-4 border-t border-gray-100 pt-6">
@@ -45,7 +45,7 @@ export default async function Testimonials({ className }: { className?: string }
                   />
                 )}
                 <p className="font-sans text-sm text-gray-600">
-                  <span className="block font-semibold text-[#111111]">{t.author}</span>
+                  <span className="block font-semibold text-[#0A0A0A]">{t.author}</span>
                   {[t.role, t.customer].filter(Boolean).join(", ")}
                 </p>
               </div>

@@ -53,12 +53,12 @@ Per-phase records:
 
 **E. Money pages**
 - **Templates:** Solution pages and Comparisons collections and templates, with draft preview for signed-in CMS users.
-- **Drafts:** `npm run seed:money-pages` creates the three solution drafts and the two comparison drafts.
+- **Drafts:** `npm run seed:money-pages` creates the solution drafts; `npm run seed:competitors` creates the competitor drafts (section N).
 - **Pricing:** the cost estimator replaces the worked example on /pricing.
 - **Product pages:** keyword titles and a "Related guides" section on each.
 
 **F. Calculators**
-- **Pages:** the PAYE and employee cost calculators and a `/tools` hub, behind `NEXT_PUBLIC_ENABLE_TAX_TOOLS`.
+- **Pages:** the PAYE and employee cost calculators and a `/tools` hub. (Finished and switched on by default in section K.)
 - **Indexing:** `noindex` until the rules are reviewed.
 - **PAYE:** band thresholds are TODO; the calculator refuses to give a figure until they are reviewed.
 - **Privacy:** figures never leave the browser, enforced by a test.
@@ -139,6 +139,70 @@ Per-phase records:
   - Seven free Pexels photos in `public/img/stock` (licence and sources in `content/stockImages.ts`).
   - The seed uploads the solution page photos to the media library for the drafts it creates.
 
+**K. Brand Identity 2026 and the calculators (Selim's feedback, 6 December)**
+- **Brand guide applied site-wide:**
+  - **Type:** IBM Plex Sans everywhere, bold or semibold headings, #555555 body copy, tracked uppercase labels.
+  - **Colour:** white, G-100 and Brand Black surfaces; Brand Green for actions and the closing band. Bone, the Inter font and the old 900-weight headlines are gone.
+  - **Accents mark the kind of work:** Josh for payroll and expenses, Kimbarley for compliance and assets, Bud for contractors and vendors (`content/categories.ts`). They also tint the soft washes behind drawings.
+  - **States:** the guide's success, warning and info colours, always as a dot or tint beside dark text.
+  - **Shape:** 8 to 16px corners and rectangular buttons instead of large pills.
+- **Header:** a full-width white bar with **Sign in** (the "Nigeria" label is gone).
+- **Home page:**
+  - The hero is a month's ledger (₦9,800,000 outgoing) with a bar split by category.
+  - The platform tabs slide a highlight through a running ledger as you switch.
+  - The persona cards come in two sizes.
+- **Product pages:** the old photo composites, with icon badges and another font baked in, are replaced by live drawings in each product's colour. The image files are kept in `public/images/features`.
+- **Pricing, "What every plan includes":** grouped by kind of work beside a dark price-lock panel, instead of eight equal boxes.
+- **Calculators finished and on by default:**
+  - **PAYE:** the 2026 bands are filled in (0% to ₦800,000, 15% to ₦3m, 18% to ₦12m, 21% to ₦25m, 23% to ₦50m, 25% above), with NHF, NHIS and life assurance deductions and the minimum wage exemption. Checked against PwC (pages reviewed 29 May 2026) and KPMG, which agree; six worked examples are tested.
+  - **Employee cost:** rates checked against PwC's 2023 tax card and the ITF's site. ITF applies from five staff or ₦50m turnover; PwC's card still shows the pre-2011 figure of 25.
+  - **Pages:** each opens with a worked example, shows where the rates come from and the date they were checked, and is in the sitemap. A Nigerian tax adviser should still review them (`reviewedAt` in `lib/tax/*`).
+- **"Who it's for" menu after a deploy:** pages built before the menu is read now fetch it from `/api/menu`, so it appears straight away.
+
+**L. People, the closing band, the footer and the calendar sign-up (Selim's feedback, 6 December)**
+- **Photos of people:**
+  - 18 photos, each 3840 px on its long side, scaled down from larger Pexels originals and never up. The seven older ones were replaced at this size.
+  - The Ibadan photo in the footer is 2478 × 3000, the largest available, so it is only shown as a small tile.
+  - `components/pages/Photo.tsx` serves them at quality 90 and allows for cropping, so a wide photo in a tall box still gets enough pixels.
+  - They are models, not customers or staff: never put a name, quote or company beside one (`content/stockImages.ts`).
+- **Payroll hero:** the photo's lavender wall carries on as the page background, so the payroll manager sits in the page with no frame. Beside them is an example payroll visitors can approve and watch being paid. Net pay comes from the PAYE calculator's rules.
+- **Other product heroes:** half the window is a photo of the person the product is for, with its screen in front. On phones the screen hangs off the photo's lower edge, so it never covers a face.
+- **Closing band:** three columns of portraits that drift against each other as the page scrolls (CSS only, still with reduced motion). Each product page has its own words and its own person in the middle (`content/closing.ts`).
+- **Footer:** the tagline, the monthly email and a photo of Ibadan with the local time, then links by product colour, "Who it's for" from the CMS, resources and company.
+- **Compliance calendar sign-up:** its own section under each calculator, always visible, beside a January 2027 calendar with the glossary's deadlines (PAYE, annual return, ITF). It used to appear inside the results while someone typed.
+- **Home page:** photos on all four "Who it's for" cards, and the two approvers' faces on the hero's payroll pill.
+
+**M. Product screens as images, contracts and onboarding, a new footer, and a clean-up (Selim's feedback, 6 December)**
+- **Navbar:** going from the top of the home page to another page left the bar see-through there. It now depends only on the page and the scroll position.
+- **Product screens are image files:**
+  - The ten cards that were drawn in code are now files in `public/img/screens` (listed in `content/productScreens.ts`).
+  - To change one everywhere, replace its file and update its size and alt text in that list. To show a different one in one place, add it to the list and use its name there.
+  - They are not in the CMS: one upload per product would force the same picture everywhere (Selim, 6 December).
+  - Two things stay in code because they respond to visitors: the payroll you can approve on /payroll, and the ledger under the platform tabs (`content/exampleLedger.ts`).
+- **Contracts and onboarding:** now the first platform tab on the home page, and in step 1 of How it works. The employer emails a contract with the scope of work attached as a PDF, and one link signs it and onboards the employee (confirmed by Selim, 6 December).
+- **Footer:** the logo, the monthly email sign-up, links and small print, on deep green under a slim band of the category colours, split like the bar on the ledger.
+- **Removed as unused:**
+  - the /security page, which was never switched on, and its setting;
+  - old product photos, mock-ups, app store badges and starter icons;
+  - unused components, icon data and five packages.
+- **Production database:** a migration for the CMS version of the product screens, `20261206_215239_product_screens`, was applied to it on 6 December at 22:01, when a local test server was started with `.env` by mistake. That version was dropped before it was committed, so the migration has no file. It left an empty `product_screens` table and a row in `payload_migrations`. Nothing reads the table, and Payload ignores the row (tested locally); both can be deleted.
+
+**N. Switch to Brigadely (Selim's feedback, 6 December)**
+- **Hub, `/switch`:** a switch that turns "before" (a grey photo, a broken spreadsheet, half-typed transfers) into the same photo in colour with one ledger; a card per competitor; what changes compared with doing it yourself; how it works; the closing band. Words: `content/switch.ts`.
+- **Competitor pages, `/switch/<slug>`:** one per competitor, published one at a time in /admin → Pages → **Switch to Brigadely** (the old Comparisons). Publishing adds a card to the hub and a link to the Resources menu, the sitemap and /llms.txt.
+- **New CMS fields, all optional:** the competitor's logo, the card text, and a headline, text and product link for each category.
+- **Old addresses:** `/compare` and `/compare/<slug>` redirect permanently.
+- **Resources menu:** full width like the others, with Learn, The Brigadely advantage and Tools.
+- **Competitor drafts:** after the deploy, `npm run seed:competitors` creates drafts for PaidHR, SeamlessHR, Lenco, Duplo and Aster BI, and fills in the empty Bujeti draft. It publishes nothing, leaves the live Excel page alone and is safe to run twice (rehearsed on a local database).
+  - Facts are from each company's own site on 6 December 2026, listed beside each draft in `scripts/seed-competitors.ts`, including where they do more than Brigadely.
+  - **Lenco** blocks automated visits, so its facts come from search results. Its draft has TODO notes and no "Facts checked on" date, so the CMS won't publish it until somebody has read lenco.co.
+  - **Duplo** uses "The financial operating system for African businesses" in its own footer, the same words as Brigadely's.
+- **Introductions for the live Excel page** (add under Category introductions):
+  - Statutory compliance: "The formulas were only half the job." A spreadsheet can work out PAYE. It can't pay it to the state, file it, or prove you did.
+  - Running payroll: "From a finished sheet to paid salaries." On Brigadely, approving the run is what pays people. Nothing gets copied into a banking app.
+  - One ledger: "One record, not a folder of versions." Staff, suppliers and contractors on the same ledger, with who approved what and when.
+- **Closing band on phones:** portraits could drift over the small print; they no longer can.
+
 ## Verification (production-like local build, 6 December)
 
 **Settings:** no Plunk keys, no WhatsApp link, calculators and /security off (what would go live today). A local test database with test content.
@@ -174,6 +238,8 @@ Per-phase records:
   - No page scrolls sideways at 390 px or 1440 px.
   - Saving a solution page in /admin refreshed the menu on the prebuilt home page.
 
+  After the Brand Identity 2026 pass (section K): 67 tests pass, none skipped. Lighthouse scores 100 for accessibility, best practices and SEO on 13 pages, including both calculators, with no sideways scrolling on the pages checked at phone and desktop width.
+
   Treat the performance scores with care. This Mac's CPU benchmark was 465–1,076 (a normal desktop is about 1,500+), and most of the measured blocking time was "unattributable" machine overhead rather than the site's scripts (about 480 KB per page). Measure the live site with PageSpeed Insights after deploying.
 
 ## New environment variables (Netlify)
@@ -189,14 +255,13 @@ All of these are documented in `.env.example`.
 | `LEAD_WEBHOOK_URL` | Optional: also POST demo requests as JSON (e.g. to a CRM) | **yes** |
 | `PLUNK_API_URL` | Testing only; leave empty | no |
 | `NEXT_PUBLIC_WHATSAPP_GROUP_URL` | The WhatsApp group invite link; buttons are hidden until it is set | no |
-| `NEXT_PUBLIC_ENABLE_TAX_TOOLS` | `true` to show the calculators (after the tax review) | no |
-| `ENABLE_SECURITY_PAGE` | `true` to show /security (after its facts are confirmed) | no |
+| `NEXT_PUBLIC_ENABLE_TAX_TOOLS` | The calculators are on; set `false` to hide them | no |
 
 `NEXT_PUBLIC_*` values are built into the pages, so changing them needs a new deploy.
 
 ## Database migrations
 
-Seven migrations, all additive. Each was tested up, down and up on a local database only. **They run automatically on the production database at the first deploy after you push.** Netlify and local `.env` share the same Neon database.
+Eight migrations, all additive. Each was tested up, down and up on a local database only. **They run automatically on the production database at the first deploy after you push.** Netlify and local `.env` share the same Neon database.
 
 1. `20261206_023112_seo_foundation`: redirects table and the media share crop.
 2. `20261206_024820_case_studies`: the Case studies table.
@@ -205,6 +270,7 @@ Seven migrations, all additive. Each was tested up, down and up on a local datab
 5. `20261206_041833_linking_fields`: `posts.pillar` and the four new glossary fields.
 6. `20261206_055756_comparison_marks`: the optional category and Yes/Partly/No marks on comparison rows.
 7. `20261206_063317_solution_designs`: the "Who it's for menu" setting, and on solution pages the page design, menu name and subtitle, hero photo, and each item's label and photo.
+8. `20261206_225045_switch_pages`: the competitor pages' logo, card text and category introductions.
 
 Payload's generated `down()` steps dropped tables before their foreign keys and failed. Each file is corrected and commented.
 
@@ -217,7 +283,7 @@ Payload's generated `down()` steps dropped tables before their foreign keys and 
 - **USDC payouts live?** Mentioned on the home page, in the FAQ and on /contractor-payments; you chose to keep the claims for now.
 - **Accounting firms draft:** how client records are kept apart, what the firm and the client each see and who approves, the partner programme, and how firms are billed.
 - **Healthcare draft:** how variable allowances are entered each month.
-- **Bujeti comparison:** verified competitor facts, the rows and a checked-on date.
+- **Competitor drafts (section N):** confirm what they say isn't part of Brigadely: company cards, hiring and performance reviews, pay before payday, payroll loans, customer invoices, e-invoicing and financial statements. Read lenco.co for the Lenco draft.
 - **/security facts** (`content/security.ts`):
   - compliance with the Nigeria Data Protection Act;
   - where data is stored, and encryption;
@@ -231,10 +297,10 @@ Payload's generated `down()` steps dropped tables before their foreign keys and 
 - **Privacy policy:** updated on 6 December for Plunk, the website forms, the first-touch cookie and the consent banner (sections 3, 4, 5, 6, 10, 11 and 12). Have it checked legally before it goes live.
 - **Share images:** `public/og-image.png` and the six product share images still contain the old green, and two product images show NHF amounts.
 
-**Tax reviewer** (`checkpoint-f.md` has the full list)
-- **PAYE:** the band thresholds; the 0% first ₦800,000 and 25% top rate; rent relief (20%, cap ₦500,000); pension and other deductions; the effective date; source links.
-- **Employer rates:** pension 10%, NSITF 1%, ITF 1% and who it applies to.
-- **Tests:** three worked examples with expected figures, to switch the skipped tests on.
+**Tax reviewer** (recommended, no longer blocking)
+- **PAYE:** confirm the bands, rent relief, deductible contributions and the minimum wage exemption in `lib/tax/ng-paye-2026.ts` against the Act's text. They currently follow PwC and KPMG.
+- **Employer rates:** confirm pension 10%, NSITF 1% and ITF 1%, and who ITF applies to, in `lib/tax/employee-cost.ts`.
+- Then set `reviewedAt` in both files.
 
 **Product team**
 - **Sign-up link tags:** which parameter names the app reads from them (`utm_*` are passed today; `lib/attribution.ts`).
@@ -254,7 +320,8 @@ Payload's generated `down()` steps dropped tables before their foreign keys and 
    - **Pages the seed created before today:** it skips them, so set these yourself in /admin:
      - Page design: accounting firms = Partner, schools and healthcare = Industry.
      - Menu name and subtitle.
-     - A hero photo, uploaded from `public/img/stock`. If you ran it before 6 December's redesign, "Brigadely vs Excel for payroll" already exists and the seed skips it. Set each row's category and marks in /admin yourself:
+     - A hero photo, uploaded from `public/img/stock`.
+   - **Pages already live with the first photos** (founders, finance teams, HR teams): those uploads are 1800 px wide and look soft on large, high-density screens. In /admin → Media, open each one, replace its file with the 3840 px version of the same name from `public/img/stock`, and save. If you ran it before 6 December's redesign, "Brigadely vs Excel for payroll" already exists and the seed skips it. Set each row's category and marks in /admin yourself:
    - **Statutory compliance:** PAYE and pension (Brigadely Yes, Spreadsheets Partly); Remitting and filing (Yes, No).
    - **Running payroll:** Paying salaries (Yes, No); Payslips (Yes, Partly).
    - **One ledger:** Audit trail (Yes, Partly); Suppliers and contractors (Yes, No).
@@ -272,7 +339,7 @@ Payload's generated `down()` steps dropped tables before their foreign keys and 
    - Register `cta_label`, `placement` and `tool` as custom dimensions if you want them in reports.
    - Expect lower numbers: only visitors who accept cookies are counted now.
 8. **Optional CRM:** set `LEAD_WEBHOOK_URL` to the CRM's webhook (Zapier, Make, HubSpot…) to copy demo requests there.
-9. **Tax tools:** after the tax review, fill in `lib/tax/*`, set `reviewedAt`, set `NEXT_PUBLIC_ENABLE_TAX_TOOLS=true` and redeploy.
+9. **Tax tools:** live after you push; nothing to set. If you set `NEXT_PUBLIC_ENABLE_TAX_TOOLS` in Netlify earlier, make sure it isn't `false`. Ask a Nigerian tax adviser to review the rates when you can, then set `reviewedAt` in `lib/tax/*`.
 10. **Performance:** run PageSpeed Insights on the live home page, /pricing and a busy glossary term.
 
 ## Suggested PR description
@@ -303,9 +370,10 @@ Payload's generated `down()` steps dropped tables before their foreign keys and 
 >   - Free Pexels stock photos.
 >   - Pricing cost estimator.
 >   - Related guides on product pages.
-> - **Calculators:** PAYE and employee cost, behind `NEXT_PUBLIC_ENABLE_TAX_TOOLS`, `noindex` until reviewed, figures never leave the browser (tested).
+> - **Calculators:** PAYE (2026 bands, sourced and tested) and employee cost, live and indexed; figures never leave the browser (tested).
+> - **Brand Identity 2026:** IBM Plex Sans, the brand neutrals, category accent colours and state colours across the site; product screens as image files; a rebuilt pricing "included" section.
 > - **Linking:** article pillars, new glossary fields, internal-linking report.
-> - **Migrations:** seven, all additive; they run on deploy.
+> - **Migrations:** eight, all additive; they run on deploy.
 > - **Checks:** build, type-check, lint (0 errors) and 59 tests pass. Every sitemap URL validated. Lighthouse SEO, best practices and accessibility 100 on seven key pages.
 > - **Before merging:** see `docs/seo/changes.md` for environment variables and manual steps.
 

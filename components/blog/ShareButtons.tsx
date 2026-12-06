@@ -29,7 +29,7 @@ function XLogo(props: SVGProps<SVGSVGElement>) {
 }
 
 const BUTTON =
-  "grid h-11 w-11 place-items-center rounded-full border border-gray-300 bg-white text-[#111111] transition-colors duration-200 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+  "grid h-11 w-11 place-items-center rounded-full border border-gray-300 bg-white text-[#0A0A0A] transition-colors duration-200 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -120,7 +120,7 @@ export default function ShareButtons({ url, title, variant, progressTargetId, cl
   if (variant === "inline") {
     return (
       <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-3", className)}>
-        <p className="font-sans text-sm font-semibold text-[#111111]">Share this article</p>
+        <p className="font-sans text-sm font-semibold text-[#0A0A0A]">Share this article</p>
         <ul className="flex gap-2.5">{buttons}</ul>
         {status}
       </div>
@@ -134,7 +134,7 @@ export default function ShareButtons({ url, title, variant, progressTargetId, cl
         onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" })}
         className="group flex flex-col items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <span className="rotate-180 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 transition-colors [writing-mode:vertical-rl] group-hover:text-[#111111]">
+        <span className="rotate-180 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500 transition-colors [writing-mode:vertical-rl] group-hover:text-[#0A0A0A]">
           Back to top
         </span>
         <span aria-hidden="true" className="relative h-28 w-0.5 overflow-hidden rounded-full bg-gray-200">

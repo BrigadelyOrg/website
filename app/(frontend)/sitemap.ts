@@ -24,6 +24,8 @@ const FEATURES_UPDATED = "2026-11-25T00:00:00.000Z";
 const PRICING_UPDATED = "2026-11-27T00:00:00.000Z";
 // /book-a-demo (the demo request form).
 const DEMO_UPDATED = "2026-12-06T00:00:00.000Z";
+// /switch (content/switch.ts); the competitor pages have their own dates.
+const SWITCH_UPDATED = "2026-12-06T00:00:00.000Z";
 /** For /blog and /glossary when nothing is published (or the CMS is unreachable). */
 const LISTING_FALLBACK = "2026-11-16T00:00:00.000Z";
 
@@ -61,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1.0 },
     { url: `${SITE_URL}/pricing`, lastModified: PRICING_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/book-a-demo`, lastModified: DEMO_UPDATED, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/switch`, lastModified: SWITCH_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     ...FEATURE_SLUGS.map((slug) => ({
       url: `${SITE_URL}/${slug}`,
       lastModified: FEATURES_UPDATED,
@@ -84,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Calculators: only once NEXT_PUBLIC_ENABLE_TAX_TOOLS is on and their rules are reviewed.
     ...TOOLS.filter(toolIndexable).map((tool) => ({
       url: `${SITE_URL}/tools/${tool.slug}`,
-      lastModified: tool.reviewedAt!,
+      lastModified: tool.checkedOn,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

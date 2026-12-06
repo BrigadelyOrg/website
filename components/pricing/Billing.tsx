@@ -43,7 +43,7 @@ export function BillingSwitch({ maxSaving, className }: { maxSaving: number; cla
   ];
 
   return (
-    <div role="group" aria-label="Billing period" className={cn("inline-flex rounded-full p-1", className)}>
+    <div role="group" aria-label="Billing period" className={cn("inline-flex rounded-lg p-1", className)}>
       {options.map((option) => {
         const selected = period === option.value;
         return (
@@ -53,9 +53,9 @@ export function BillingSwitch({ maxSaving, className }: { maxSaving: number; cla
             aria-pressed={selected}
             onClick={() => setPeriod(option.value)}
             className={cn(
-              "rounded-full px-4 py-2 font-sans text-sm font-medium transition-colors duration-200 motion-reduce:transition-none",
+              "rounded-md px-4 py-2 font-sans text-sm font-medium transition-colors duration-200 motion-reduce:transition-none",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
-              selected ? "bg-[#111111] text-white" : "text-gray-600 hover:text-[#111111]",
+              selected ? "bg-[#0A0A0A] text-white" : "text-gray-600 hover:text-[#0A0A0A]",
             )}
           >
             {option.label}

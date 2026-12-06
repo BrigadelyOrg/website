@@ -66,8 +66,8 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
               className={cn(
                 "shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-sans text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a8754] focus-visible:ring-offset-2",
                 isActive
-                  ? "bg-[#111111] text-white"
-                  : "bg-white text-gray-600 ring-1 ring-inset ring-gray-200 hover:text-[#111111] hover:ring-gray-300",
+                  ? "bg-[#0A0A0A] text-white"
+                  : "bg-white text-gray-600 ring-1 ring-inset ring-gray-200 hover:text-[#0A0A0A] hover:ring-gray-300",
               )}
             >
               {filter.title}
@@ -101,7 +101,7 @@ export default function BlogIndex({ posts, categories }: BlogIndexProps) {
           <button
             type="button"
             onClick={loadMore}
-            className="rounded-full border border-[#111111]/20 bg-transparent px-8 py-3.5 font-sans text-sm font-semibold text-[#111111] transition duration-200 hover:border-[#111111]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a8754] focus-visible:ring-offset-2"
+            className="rounded-lg border border-[#0A0A0A]/20 bg-transparent px-5 py-3 font-sans text-[15px] font-semibold text-[#0A0A0A] transition duration-200 hover:border-[#0A0A0A]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a8754] focus-visible:ring-offset-2"
           >
             Load more
           </button>

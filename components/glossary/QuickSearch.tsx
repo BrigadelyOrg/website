@@ -24,7 +24,7 @@ export default function QuickSearch() {
         placeholder="Search the glossary"
         autoComplete="off"
         enterKeyHint="search"
-        className="h-11 w-full rounded-full border border-black/10 bg-white pl-11 pr-4 font-sans text-sm text-[#111111] outline-none transition placeholder:text-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/15"
+        className="h-11 w-full rounded-full border border-black/10 bg-white pl-11 pr-4 font-sans text-sm text-[#0A0A0A] outline-none transition placeholder:text-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/15"
       />
     </Form>
   );

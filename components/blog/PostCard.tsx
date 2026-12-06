@@ -19,7 +19,7 @@ export default function PostCard({ post, headingLevel = "h3", className, style }
 
   return (
     <article className={cn("group relative flex h-full flex-col", className)} style={style}>
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#F4EFE4]">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#F5F5F5]">
         {post.coverImage && (
           <Image
             src={post.coverImage.url}
@@ -38,7 +38,7 @@ export default function PostCard({ post, headingLevel = "h3", className, style }
         {formatPostDate(post.publishedDate)}
       </time>
 
-      <Heading className="mt-2 font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#111111] transition-colors duration-200 group-hover:text-[#0a8754]">
+      <Heading className="mt-2 font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0a8754]">
         {/* The link stretches over the whole card, so the title stays the link's accessible name. */}
         <Link
           href={`/blog/${post.slug}`}

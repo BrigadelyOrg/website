@@ -22,7 +22,7 @@ export default function GlossaryFeatureCallout({ slug, product, className }: { s
       className={cn("flex items-start gap-4 rounded-2xl border border-gray-200 border-l-4 border-l-primary bg-white p-5 sm:items-center sm:p-6", className)}
     >
       <div className="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between sm:gap-6">
-        <p id="glossary-feature-callout-heading" className="font-sans text-base font-bold leading-snug text-[#111111]">
+        <p id="glossary-feature-callout-heading" className="font-sans text-base font-bold leading-snug text-[#0A0A0A]">
           {callout.heading}
         </p>
         <Link

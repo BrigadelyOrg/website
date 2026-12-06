@@ -1,5 +1,7 @@
 # Checkpoint F: calculators (behind a flag)
 
+> **Update, 6 December 2026:** the PAYE bands are filled in from PwC and KPMG, the worked examples are tested and the calculators are on by default. See section K of `changes.md`.
+
 Date: 6 December 2026 · **Not committed** · Design note: `design-notes/calculators.md`
 
 ## Built

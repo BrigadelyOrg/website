@@ -73,7 +73,7 @@ export default function ArticlePrompt() {
         type="button"
         onClick={() => setOpen(false)}
         aria-label="Close"
-        className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <X aria-hidden="true" className="h-4 w-4" />
       </button>

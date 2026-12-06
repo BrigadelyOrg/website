@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { CONSENT_OPEN_EVENT, readConsent, saveConsent, type Consent } from "@/lib/consent";
 
 const BUTTON =
-  "rounded-full px-5 py-2.5 font-sans text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+  "rounded-lg px-5 py-2.5 font-sans text-[15px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
 /**
  * The cookie choice. It doesn't block the page, both choices are equally easy,
@@ -48,7 +48,7 @@ export default function ConsentBanner() {
         <button type="button" onClick={() => choose("granted")} className={`${BUTTON} bg-primary text-white hover:bg-primary-dark`}>
           Accept analytics
         </button>
-        <button type="button" onClick={() => choose("denied")} className={`${BUTTON} border border-[#111111]/20 text-[#111111] hover:border-[#111111]/50`}>
+        <button type="button" onClick={() => choose("denied")} className={`${BUTTON} border border-[#0A0A0A]/20 text-[#0A0A0A] hover:border-[#0A0A0A]/50`}>
           Reject
         </button>
       </div>

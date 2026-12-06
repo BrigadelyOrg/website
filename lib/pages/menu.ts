@@ -2,10 +2,11 @@ import config from "@payload-config";
 import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 
-import type { NavGroup } from "@/content/navigation";
+import type { NavGroup, NavItem } from "@/content/navigation";
 
 import { BLOG_CACHE_TAG } from "../blog/cache";
 import { SOLUTIONS_MENU_CACHE_TAG } from "./menu-cache";
+import { getComparisonCards } from "./queries";
 
 const fetchMenu = unstable_cache(
   async (): Promise<NavGroup[]> => {
@@ -48,6 +49,17 @@ export async function getSolutionsMenu(): Promise<NavGroup[]> {
     return await fetchMenu();
   } catch (error) {
     console.error("menu: could not load the Who it's for menu", error);
+    return [];
+  }
+}
+
+/** The published competitor pages, as links for the Resources menu. Empty during the build or on a database error, like the menu above. */
+export async function getComparisonsMenu(): Promise<NavItem[]> {
+  if (process.env.NEXT_PHASE === "phase-production-build") return [];
+  try {
+    return (await getComparisonCards()).map(({ title, slug }) => ({ name: title, href: `/switch/${slug}` }));
+  } catch (error) {
+    console.error("menu: could not load the competitor pages", error);
     return [];
   }
 }

@@ -16,6 +16,7 @@ export default function BlogCTA({ className }: BlogCTAProps) {
         placement="blog-end"
         heading="Every payment out of your business, on one ledger."
         body="Start with payroll and compliance. Add vendor payments, expenses and cross-border payouts as you grow. Every payment tracked, every obligation met."
+        lead="creative-director"
         className="mx-auto max-w-[88rem]"
       />
     </div>

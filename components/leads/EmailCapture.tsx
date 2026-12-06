@@ -21,6 +21,8 @@ type EmailCaptureProps = {
   tool?: string;
   /** "dark" for the footer. */
   tone?: "light" | "dark";
+  /** Only the form: the page around it has the heading, the introduction and the card. */
+  bare?: boolean;
   className?: string;
 };
 
@@ -32,7 +34,6 @@ const COPY: Record<CaptureVariant, { heading: string; body?: string; button: str
   "lead-magnet": { heading: "", button: "Send me the download" },
   "calculator-followup": {
     heading: "Get the 2027 employer compliance calendar and an alert when tax rules change.",
-    body: "We send your email address (and team size, if you add it) only. Your figures stay on your device.",
     button: "Send me the calendar",
   },
 };
@@ -48,7 +49,7 @@ type Status =
  * contact in Plunk only. Never pre-ticks anything; the consent wording below
  * the field is stored with the contact.
  */
-export default function EmailCapture({ variant, placement, download, tool, tone = "light", className }: EmailCaptureProps) {
+export default function EmailCapture({ variant, placement, download, tool, tone = "light", bare = false, className }: EmailCaptureProps) {
   const id = useId();
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const dark = tone === "dark";
@@ -91,28 +92,26 @@ export default function EmailCapture({ variant, placement, download, tool, tone 
     }
   }
 
-  const input = cn(
-    "w-full rounded-full border px-5 py-3 font-sans text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-    dark ? "border-white/15 bg-white/10 text-white placeholder:text-gray-400" : "border-gray-300 bg-white text-[#111111] placeholder:text-gray-500",
-  );
+  const input =
+    "h-12 w-full rounded-lg border border-gray-300 bg-white px-4 font-sans text-[15px] text-[#0A0A0A] placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
   const label = cn("mb-1.5 block font-sans text-xs font-semibold", dark ? "text-gray-300" : "text-gray-700");
-  const muted = dark ? "text-gray-400" : "text-gray-600";
+  const muted = dark ? "text-brand-100" : "text-gray-600";
 
   return (
-    <div className={cn(variant !== "newsletter" && !dark && "not-prose rounded-3xl border border-gray-200 bg-white p-7 md:p-8", className)}>
+    <div className={cn(variant !== "newsletter" && !dark && !bare && "not-prose rounded-2xl border border-gray-200 bg-white p-7 md:p-8", className)}>
       {variant === "lead-magnet" && (
-        <p className="mb-2 inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-primary-dark">
+        <p className="mb-2 inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-primary-dark">
           <Download aria-hidden="true" className="h-3.5 w-3.5" /> Free download
         </p>
       )}
-      <p className={cn("font-sans font-bold leading-snug", dark ? "text-sm text-white" : "text-lg text-[#111111]")}>{heading}</p>
-      {body && <p className={cn("mt-2 font-sans text-sm leading-relaxed", muted)}>{body}</p>}
+      {!bare && <p className={cn("font-sans text-lg font-bold leading-snug", dark ? "text-white" : "text-[#0A0A0A]")}>{heading}</p>}
+      {!bare && body && <p className={cn("mt-2 font-sans text-sm leading-relaxed", muted)}>{body}</p>}
 
       {status.state === "done" ? (
-        <div role="status" className="mt-4 font-sans text-sm">
+        <div role="status" className={cn("font-sans", bare ? "text-base" : "mt-4 text-sm")}>
           {variant === "lead-magnet" && status.downloadUrl ? (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href={status.downloadUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">
+              <a href={status.downloadUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:bg-primary-dark">
                 <Download aria-hidden="true" className="h-4 w-4" /> Download now
               </a>
               {status.product && (
@@ -122,7 +121,7 @@ export default function EmailCapture({ variant, placement, download, tool, tone 
               )}
             </div>
           ) : (
-            <p className={dark ? "text-white" : "text-[#111111]"}>
+            <p className={dark ? "text-white" : "text-[#0A0A0A]"}>
               Thanks, you&apos;re on the list.{" "}
               <Link href="/#how-it-works" className={cn("font-semibold underline underline-offset-4", dark ? "text-white" : "text-primary-dark")}>
                 See how Brigadely works
@@ -131,7 +130,7 @@ export default function EmailCapture({ variant, placement, download, tool, tone 
           )}
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="mt-4">
+        <form onSubmit={onSubmit} className={bare ? undefined : "mt-4"}>
           {/* Hidden from people (and from screen readers); bots that fill it in are ignored. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label htmlFor={`${id}-hp`}>Leave this empty</label>
@@ -167,23 +166,7 @@ export default function EmailCapture({ variant, placement, download, tool, tone 
               </div>
             </div>
           )}
-          {variant === "calculator-followup" && (
-            <div className="mb-3">
-              <label htmlFor={`${id}-team`} className={label}>
-                Team size <span className="font-normal">(optional)</span>
-              </label>
-              <select id={`${id}-team`} name="headcount" defaultValue="" className={input}>
-                <option value="">Choose</option>
-                {HEADCOUNT_BANDS.map((band) => (
-                  <option key={band.value} value={band.value}>
-                    {band.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="flex-1">
               <label htmlFor={`${id}-email`} className={variant === "newsletter" ? "sr-only" : label}>
                 Email address
@@ -198,12 +181,27 @@ export default function EmailCapture({ variant, placement, download, tool, tone 
                 className={input}
               />
             </div>
+            {variant === "calculator-followup" && (
+              <div className="sm:w-36">
+                <label htmlFor={`${id}-team`} className={label}>
+                  Team size <span className="font-normal">(optional)</span>
+                </label>
+                <select id={`${id}-team`} name="headcount" defaultValue="" className={input}>
+                  <option value="">Choose</option>
+                  {HEADCOUNT_BANDS.map((band) => (
+                    <option key={band.value} value={band.value}>
+                      {band.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <button
               type="submit"
               disabled={status.state === "sending"}
               className={cn(
-                "shrink-0 self-end rounded-full bg-primary px-6 py-3 font-sans text-sm font-semibold text-white transition hover:bg-primary-dark disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
-                dark && "focus-visible:ring-offset-[#111111]",
+                "h-12 shrink-0 rounded-lg bg-primary px-5 font-sans text-[15px] font-semibold text-white transition hover:bg-primary-dark disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                dark && "bg-josh text-ink hover:bg-josh-light focus-visible:ring-white focus-visible:ring-offset-brand-900",
               )}
             >
               {status.state === "sending" ? "Sending…" : copy.button}
@@ -215,7 +213,7 @@ export default function EmailCapture({ variant, placement, download, tool, tone 
             </p>
           )}
           <p className={cn("mt-3 font-sans text-xs leading-relaxed", muted)}>
-            {CONSENT_TEXT[variant]}{" "}
+            {CONSENT_TEXT[variant]} {variant === "calculator-followup" && "The figures you typed above are never sent. "}
             <Link href="/privacy" className="underline underline-offset-2">
               Privacy policy
             </Link>

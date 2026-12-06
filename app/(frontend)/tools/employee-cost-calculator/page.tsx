@@ -1,10 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
-import EmailCapture from "@/components/leads/EmailCapture";
 import EmployeeCostCalculator from "@/components/tools/EmployeeCostCalculator";
 import ToolLayout from "@/components/tools/ToolLayout";
-import { LEADS_ENABLED } from "@/lib/leads/enabled";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/structured-data";
 import { EMPLOYER_COST_RULES_2026 } from "@/lib/tax/employee-cost";
@@ -31,15 +29,7 @@ export default function EmployeeCostCalculatorPage() {
         slug={TOOL.slug}
         title={TITLE}
         intro="See what an employee costs your business each month: salary plus employer pension, NSITF and ITF."
-        calculator={
-          <EmployeeCostCalculator
-            followUp={
-              LEADS_ENABLED ? (
-                <EmailCapture variant="calculator-followup" placement="employee-cost-calculator" tool="employee-cost-calculator" />
-              ) : undefined
-            }
-          />
-        }
+        calculator={<EmployeeCostCalculator />}
         method={
           <>
             <p>We add the employer&apos;s statutory contributions to the employee&apos;s gross pay:</p>
@@ -50,8 +40,8 @@ export default function EmployeeCostCalculatorPage() {
             </ul>
           </>
         }
-        effectiveDate={rules.effectiveDate}
-        reviewedAt={rules.reviewedAt}
+        checkedOn={rules.checkedOn}
+        sources={rules.sources}
         faqs={[
           {
             question: "Where do the rates come from?",

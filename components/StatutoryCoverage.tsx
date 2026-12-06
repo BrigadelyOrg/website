@@ -12,12 +12,12 @@ const STATUS = {
  */
 export default function StatutoryCoverage({ className }: { className?: string }) {
   return (
-    <div className={cn("rounded-3xl border border-gray-200 p-6 md:p-8", className)}>
-      <h3 className="font-sans text-lg font-bold text-[#111111]">What Brigadely does today</h3>
+    <div className={cn("rounded-2xl border border-gray-200 p-6 md:p-8", className)}>
+      <h3 className="font-sans text-lg font-bold text-[#0A0A0A]">What Brigadely does today</h3>
       <ul className="mt-5 divide-y divide-gray-200">
         {coverageRows().map((row) => (
           <li key={row.names} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:gap-6">
-            <p className="font-sans text-sm font-bold text-[#111111] sm:w-36 sm:shrink-0">{row.names}</p>
+            <p className="font-sans text-sm font-bold text-[#0A0A0A] sm:w-36 sm:shrink-0">{row.names}</p>
             <p className="flex-1 font-sans text-sm leading-relaxed text-gray-700">{row.note}</p>
             <span
               className={cn(

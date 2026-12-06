@@ -580,7 +580,7 @@ export interface CaseStudy {
   createdAt: string;
 }
 /**
- * Comparison pages at brigadely.com/compare/…
+ * One page per competitor, at brigadely.com/switch/…. Publishing one adds its card to the Switch to Brigadely page and its link to the Resources menu.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "comparisons".
@@ -595,7 +595,45 @@ export interface Comparison {
    * Its name as a column heading, e.g. "Spreadsheets".
    */
   competitor: string;
+  /**
+   * Optional. A PNG or WebP with a transparent background. Without one, its name is shown.
+   */
+  logo?: (number | null) | Media;
   intro: string;
+  /**
+   * Optional. One or two sentences for its card on the Switch to Brigadely page. Defaults to the intro.
+   */
+  summary?: string | null;
+  /**
+   * Optional. A headline and a few words beside each category of the table below.
+   */
+  sections?:
+    | {
+        /**
+         * The same category name as in the table.
+         */
+        category: string;
+        /**
+         * Optional. The product page to link to. It also sets the colour.
+         */
+        product?:
+          | (
+              | 'payroll'
+              | 'statutory-compliance'
+              | 'contractor-payments'
+              | 'expense-management'
+              | 'vendor-payments'
+              | 'asset-management'
+            )
+          | null;
+        /**
+         * e.g. "PAYE and pension go out with the salaries."
+         */
+        heading: string;
+        body?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Rows with the same category are shown together, numbered, in the order their categories first appear.
    */
@@ -1008,7 +1046,18 @@ export interface SolutionsSelect<T extends boolean = true> {
 export interface ComparisonsSelect<T extends boolean = true> {
   title?: T;
   competitor?: T;
+  logo?: T;
   intro?: T;
+  summary?: T;
+  sections?:
+    | T
+    | {
+        category?: T;
+        product?: T;
+        heading?: T;
+        body?: T;
+        id?: T;
+      };
   rows?:
     | T
     | {

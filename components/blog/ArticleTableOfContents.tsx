@@ -44,7 +44,7 @@ export default function ArticleTableOfContents({ entries, button }: ArticleTable
       className="flex max-h-[calc(100vh-9rem)] flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[0_16px_40px_-18px_rgba(17,17,17,0.22)]"
     >
       <div className="flex items-center gap-3 border-b border-gray-100 px-5 py-4">
-        <p id="toc-heading" className="font-sans text-base font-bold text-[#111111]">
+        <p id="toc-heading" className="font-sans text-base font-bold text-[#0A0A0A]">
           Table of Contents
         </p>
       </div>
@@ -61,8 +61,8 @@ export default function ArticleTableOfContents({ entries, button }: ArticleTable
                 className={cn(
                   "relative block rounded-sm py-3.5 font-sans text-sm leading-snug transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   active
-                    ? "font-semibold text-[#111111] after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:bg-primary"
-                    : "text-gray-600 hover:text-[#111111]",
+                    ? "font-semibold text-[#0A0A0A] after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:bg-primary"
+                    : "text-gray-600 hover:text-[#0A0A0A]",
                 )}
               >
                 {entry.title}
@@ -77,7 +77,7 @@ export default function ArticleTableOfContents({ entries, button }: ArticleTable
           href={button.url}
           {...(external ? { target: "_blank", rel: "noopener" } : {})}
           data-track-cta={`Table of contents: ${button.label}`}
-          className="flex w-full items-center justify-center rounded-full bg-primary px-6 py-3.5 text-center font-sans text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex w-full items-center justify-center rounded-lg bg-primary px-5 py-3 text-center font-sans text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           {button.label}
         </Link>

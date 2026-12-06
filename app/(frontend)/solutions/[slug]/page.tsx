@@ -8,7 +8,7 @@ import FeatureFaqs from "@/components/features/FeatureFaqs";
 import { EYEBROW, H2, ON_DARK_ACCENT } from "@/components/features/shared";
 import CustomerQuote from "@/components/pages/CustomerQuote";
 import PreviewBanner from "@/components/pages/PreviewBanner";
-import ProductPreview from "@/components/pages/solutions/ProductPreview";
+import ProductScreen from "@/components/pages/ProductScreen";
 import {
   HelpsBlocks,
   HelpsGrid,
@@ -20,7 +20,9 @@ import {
   type Help,
 } from "@/components/pages/solutions/SolutionSections";
 import WorkflowTabs from "@/components/pages/solutions/WorkflowTabs";
-import { GridBackdrop, INK_BAND, TrustedLogos } from "@/components/pages/styles";
+import { Backdrop, INK_BAND, TrustedLogos } from "@/components/pages/styles";
+import { PRODUCT_ACCENT } from "@/content/categories";
+import { ledgerRows } from "@/content/exampleLedger";
 import { FEATURE_NAV, FEATURE_SLUGS, type FeatureSlug } from "@/content/navigation";
 import { toImage } from "@/lib/blog/queries";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
@@ -127,9 +129,8 @@ export default async function SolutionPage({ params }: PageProps) {
       {helps.length > 0 && layout === "partner" && <HelpsGrid helps={helps} />}
       {helps.length > 0 && layout === "industry" && (
         <section aria-labelledby="helps-heading" className={cn("relative overflow-hidden px-6 py-24 md:py-28", INK_BAND)}>
-          <GridBackdrop tone="dark" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-24 h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-[130px]" />
-          <div className="relative mx-auto max-w-6xl">
+          <Backdrop tone="dark" />
+          <div className="relative mx-auto max-w-7xl">
             <p className={cn(EYEBROW, ON_DARK_ACCENT)}>How it works</p>
             <h2 id="helps-heading" className={cn(H2, "mt-5 max-w-2xl text-white")}>
               How Brigadely <span className={ON_DARK_ACCENT}>helps.</span>
@@ -141,8 +142,11 @@ export default async function SolutionPage({ params }: PageProps) {
                   title: item.title,
                   body: item.body,
                   link: item.product ? { href: FEATURE_NAV[item.product].href, label: `See ${FEATURE_NAV[item.product].name}` } : null,
-                  preview: <ProductPreview product={item.product} />,
+                  preview: <ProductScreen name={item.product ?? "ledger"} />,
+                  accent: item.product ? PRODUCT_ACCENT[item.product] : undefined,
+                  ledgerKey: item.product,
                 }))}
+                ledger={ledgerRows(products)}
               />
             </div>
           </div>
@@ -159,10 +163,10 @@ export default async function SolutionPage({ params }: PageProps) {
       {/* 6. FAQ */}
       {faqs.length > 0 && (
         <section aria-labelledby="faq-heading" className="px-6 py-24 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <p className={cn(EYEBROW, "text-primary-dark")}>FAQ</p>
-              <h2 id="faq-heading" className={cn(H2, "mt-5 text-[#111111]")}>
+              <h2 id="faq-heading" className={cn(H2, "mt-5 text-[#0A0A0A]")}>
                 Frequently asked <span className="text-primary">questions.</span>
               </h2>
             </div>

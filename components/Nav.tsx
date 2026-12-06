@@ -9,7 +9,7 @@ import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 import {
   PLATFORM_GROUPS,
   PLATFORM_MENU,
-  RESOURCE_GROUPS,
+  resourceGroups,
   SECTION_NAV,
   type NavGroup,
   type NavItem,
@@ -40,22 +40,22 @@ const panelState = (open: boolean) =>
 const PANEL_MOTION = "transition-[opacity,transform,visibility] duration-150 motion-reduce:transition-none";
 
 /** A wide panel, positioned against the header bar (Header.jsx), not its button. */
-const WIDE_PANEL = `pointer-events-none absolute inset-x-0 top-full whitespace-normal px-3 pt-2 ${PANEL_MOTION}`;
+const WIDE_PANEL = `pointer-events-none absolute inset-x-0 top-full whitespace-normal pt-1 ${PANEL_MOTION}`;
 const PANEL_CARD =
-  "pointer-events-auto mx-auto max-w-6xl overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)]";
+  "pointer-events-auto overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_24px_64px_-24px_rgba(10,10,10,0.3)]";
 
 function MenuLink({ item, pathname, onNavigate }: { item: NavItem; pathname: string; onNavigate: () => void }) {
-  const current = isCurrentPath(pathname, item.href);
+  const current = pathname === item.href;
   return (
     <Link
       href={item.href}
       onClick={onNavigate}
       aria-current={current ? "page" : undefined}
-      className={`group block rounded-lg px-3 py-2.5 transition-colors hover:bg-[#F4EFE4]/70 ${FOCUS_RING}`}
+      className={`group block rounded-lg px-3 py-2.5 transition-colors hover:bg-[#F5F5F5]/70 ${FOCUS_RING}`}
     >
       <span
         className={`block font-sans text-[15px] font-semibold leading-snug transition-colors group-hover:text-primary-dark ${
-          current ? "text-primary-dark" : "text-[#111111]"
+          current ? "text-primary-dark" : "text-[#0A0A0A]"
         }`}
       >
         {item.name}
@@ -72,7 +72,7 @@ function MenuColumn({ group, pathname, onNavigate }: { group: NavGroup; pathname
     <div className="min-w-0">
       <p
         id={headingId}
-        className="mx-3 border-b border-gray-200 pb-3 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-gray-600"
+        className="mx-3 border-b border-gray-200 pb-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-gray-600"
       >
         {group.heading}
       </p>
@@ -107,14 +107,14 @@ function PanelFooter({
   onClose: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-6 bg-[#F4EFE4] px-8 py-3.5">
-      <ul className="flex items-center divide-x divide-[#111111]/15">
+    <div className="flex items-center justify-between gap-6 bg-[#F5F5F5] px-8 py-3.5">
+      <ul className="flex items-center divide-x divide-[#0A0A0A]/15">
         {links.map((link) => (
           <li key={link.href} className="px-4 first:pl-0">
             <Link
               href={link.href}
               onClick={onNavigate}
-              className={`rounded-sm font-sans text-[13px] font-semibold text-[#111111] hover:text-primary-dark ${FOCUS_RING}`}
+              className={`rounded-sm font-sans text-[13px] font-semibold text-[#0A0A0A] hover:text-primary-dark ${FOCUS_RING}`}
             >
               {link.label}
             </Link>
@@ -124,7 +124,7 @@ function PanelFooter({
       <button
         type="button"
         onClick={onClose}
-        className={`inline-flex items-center gap-1.5 rounded-sm font-sans text-[13px] font-semibold text-[#111111] hover:text-primary-dark ${FOCUS_RING}`}
+        className={`inline-flex items-center gap-1.5 rounded-sm font-sans text-[13px] font-semibold text-[#0A0A0A] hover:text-primary-dark ${FOCUS_RING}`}
       >
         <X aria-hidden="true" className="h-4 w-4" strokeWidth={2.25} />
         Close
@@ -138,6 +138,7 @@ const PLATFORM_FOOTER = [
   { label: "Pricing", href: "/pricing" },
   { label: "Book a demo", href: "/book-a-demo" },
 ];
+/** Under "Who it's for" and "Resources". */
 const WHO_FOOTER = [
   { label: "Book a demo", href: "/book-a-demo" },
   { label: "Pricing", href: "/pricing" },
@@ -151,12 +152,13 @@ const WHO_FOOTER = [
  * its button; a click outside, tabbing out of it, or its Close button closes
  * it too.
  */
-const Nav = ({ solutionGroups = [] }: { solutionGroups?: readonly NavGroup[] }) => {
+const Nav = ({ solutionGroups = [], comparisons = [] }: { solutionGroups?: readonly NavGroup[]; comparisons?: readonly NavItem[] }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState<MenuId | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const triggers = useRef<Record<MenuId, HTMLButtonElement | null>>({ platform: null, who: null, resources: null });
   const hasWhoMenu = solutionGroups.length > 0;
+  const resources = resourceGroups(comparisons);
 
   useEffect(() => {
     if (!open) return;
@@ -202,8 +204,8 @@ const Nav = ({ solutionGroups = [] }: { solutionGroups?: readonly NavGroup[] }) 
         aria-expanded={expanded}
         aria-controls={PANEL_IDS[menu]}
         onClick={() => toggle(menu)}
-        className={`flex items-center gap-1 rounded-sm font-sans text-sm font-medium transition-colors duration-200 hover:text-[#111111] ${
-          expanded || inSection ? "text-[#111111]" : "text-gray-500"
+        className={`flex items-center gap-1 rounded-sm font-sans text-[15px] font-medium transition-colors duration-200 hover:text-ink ${
+          expanded || inSection ? "text-ink" : "text-gray-600"
         } ${FOCUS_RING}`}
       >
         {label}
@@ -229,8 +231,8 @@ const Nav = ({ solutionGroups = [] }: { solutionGroups?: readonly NavGroup[] }) 
           <div id={PANEL_IDS.platform} className={`${WIDE_PANEL} ${panelState(open === "platform")}`}>
             <div className={PANEL_CARD}>
               <div className="grid grid-cols-[17rem_1fr_1fr] gap-8 p-8 xl:grid-cols-[19rem_1fr_1fr]">
-                <div className="flex flex-col rounded-xl bg-[#F4EFE4] p-6">
-                  <p className="font-sans text-base font-black tracking-[-0.01em] text-[#111111]">{PLATFORM_MENU.heading}</p>
+                <div className="flex flex-col rounded-xl bg-[#F5F5F5] p-6">
+                  <p className="font-sans text-base font-bold tracking-[-0.01em] text-[#0A0A0A]">{PLATFORM_MENU.heading}</p>
                   <p className="mt-2 font-sans text-[13px] leading-relaxed text-gray-600">{PLATFORM_MENU.subtext}</p>
                   <div className="mt-5 rounded-lg bg-white/70 p-3">
                     <Image
@@ -280,8 +282,8 @@ const Nav = ({ solutionGroups = [] }: { solutionGroups?: readonly NavGroup[] }) 
               <Link
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={`rounded-sm font-sans text-sm font-medium transition-colors duration-200 hover:text-[#111111] ${
-                  current ? "text-[#111111]" : "text-gray-500"
+                className={`rounded-sm font-sans text-[15px] font-medium transition-colors duration-200 hover:text-ink ${
+                  current ? "text-ink" : "text-gray-600"
                 } ${FOCUS_RING}`}
               >
                 {link.name}
@@ -290,17 +292,17 @@ const Nav = ({ solutionGroups = [] }: { solutionGroups?: readonly NavGroup[] }) 
           );
         })}
 
-        {/* Resources: Learn and Tools */}
-        <li className="relative" onBlur={closeOnFocusOut("resources")}>
-          {trigger("resources", "Resources", RESOURCE_GROUPS)}
-          <div
-            id={PANEL_IDS.resources}
-            className={`absolute right-0 top-full w-[36rem] whitespace-normal pt-7 xl:left-1/2 xl:right-auto xl:-translate-x-1/2 ${PANEL_MOTION} ${panelState(open === "resources")}`}
-          >
-            <div className="grid grid-cols-2 gap-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)]">
-              {RESOURCE_GROUPS.map((group) => (
-                <MenuColumn key={group.heading} group={group} pathname={pathname} onNavigate={closeMenus} />
-              ))}
+        {/* Resources: Learn, the Brigadely advantage (competitor pages from the CMS) and Tools */}
+        <li onBlur={closeOnFocusOut("resources")}>
+          {trigger("resources", "Resources", resources)}
+          <div id={PANEL_IDS.resources} className={`${WIDE_PANEL} ${panelState(open === "resources")}`}>
+            <div className={PANEL_CARD}>
+              <div className="grid grid-cols-3 gap-8 p-8">
+                {resources.map((group) => (
+                  <MenuColumn key={group.heading} group={group} pathname={pathname} onNavigate={closeMenus} />
+                ))}
+              </div>
+              <PanelFooter links={WHO_FOOTER} onNavigate={closeMenus} onClose={closeAndReturn("resources")} />
             </div>
           </div>
         </li>

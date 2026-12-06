@@ -29,14 +29,14 @@ type ContentNode =
 // Article typography. Colours come from the `prose-brigadely` theme in tailwind.config.js.
 const PROSE = [
   "prose prose-lg prose-brigadely max-w-none",
-  "prose-headings:font-sans prose-headings:font-extrabold prose-headings:tracking-[-0.02em]",
+  "prose-headings:font-sans prose-headings:font-extrabold prose-headings:tracking-[-0.01em]",
   "prose-h2:mt-14 prose-h2:text-[1.75rem] prose-h2:leading-tight",
   "prose-h3:mt-10 prose-h3:text-[1.3rem] prose-h3:leading-snug",
   "prose-p:leading-[1.8] prose-li:leading-[1.75]",
   "prose-a:font-medium prose-a:underline-offset-4 prose-a:decoration-[#0a8754]/40 hover:prose-a:decoration-[#0a8754]",
   "prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-[1.15em]",
   "prose-figure:my-10 prose-img:rounded-2xl",
-  "prose-th:bg-[#F4EFE4] prose-th:px-4 prose-th:py-3 prose-td:px-4 prose-td:py-3",
+  "prose-th:bg-[#F5F5F5] prose-th:px-4 prose-th:py-3 prose-td:px-4 prose-td:py-3",
   // Lexical puts a paragraph in every table cell; its margins would make each row very tall.
   "[&_td>p]:my-0 [&_th>p]:my-0",
   // Lexical wraps tables in this container: scroll sideways on small screens.
