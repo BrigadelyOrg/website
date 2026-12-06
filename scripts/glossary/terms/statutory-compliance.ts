@@ -58,7 +58,7 @@ export const STATUTORY_COMPLIANCE_TERMS: SeedTerm[] = [
           "An employee who can show that tax was deducted from their pay can't be refused a TCC for that year, as long as any balance has been paid. In practice, missing remittances make that evidence hard to produce, which is why employers should remit PAYE every month.",
       },
     ],
-    related: ["paye", "annual-paye-returns-form-h1", "lirs", "firs-vs-sirs"],
+    related: ["paye", "annual-paye-returns-form-h1", "lirs", "nrs-vs-sirs"],
   },
   {
     term: "LIRS (Lagos State Internal Revenue Service)",
@@ -131,14 +131,14 @@ export const STATUTORY_COMPLIANCE_TERMS: SeedTerm[] = [
           "By the 10th day of the month after the salaries were paid, together with a schedule of each employee's pay and tax. The annual employer return, Form H1, is due by 31 January for the previous year.",
       },
     ],
-    related: ["paye", "annual-paye-returns-form-h1", "firs-vs-sirs", "fct-irs", "tax-clearance-certificate"],
+    related: ["paye", "annual-paye-returns-form-h1", "nrs-vs-sirs", "fct-irs", "tax-clearance-certificate"],
   },
   {
-    term: "FIRS vs. SIRS (Federal vs. State Tax Authorities)",
-    slug: "firs-vs-sirs",
+    term: "NRS vs. SIRS (Federal vs. State Tax Authorities)",
+    slug: "nrs-vs-sirs",
     category: "statutory-compliance",
     shortDefinition:
-      "FIRS vs. SIRS describes how Nigeria splits tax collection between federal and state authorities. The Nigeria Revenue Service (formerly FIRS) administers company income tax, VAT and withholding tax on payments to companies, while each State Internal Revenue Service collects personal income tax, including PAYE, from the individuals who live in that state.",
+      "NRS vs. SIRS describes how Nigeria splits tax collection between federal and state authorities. The Nigeria Revenue Service (formerly FIRS) administers company income tax, VAT and withholding tax on payments to companies, while each State Internal Revenue Service collects personal income tax, including PAYE, from the individuals who live in that state.",
     content: doc(
       heading("Who collects what"),
       paragraph(
@@ -261,7 +261,7 @@ export const STATUTORY_COMPLIANCE_TERMS: SeedTerm[] = [
           "Mararaba is in Nasarawa State, so their PAYE goes to the Nasarawa State Internal Revenue Service, not the FCT-IRS. PAYE always follows where the employee lives, judged on 1 January of the tax year.",
       },
     ],
-    related: ["firs-vs-sirs", "lirs", "paye", "annual-paye-returns-form-h1"],
+    related: ["nrs-vs-sirs", "lirs", "paye", "annual-paye-returns-form-h1"],
   },
   {
     term: "Pension Fund Administrator (PFA) & RSA PIN",

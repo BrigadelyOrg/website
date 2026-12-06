@@ -41,7 +41,7 @@ const GROUPS: { callout: GlossaryCallout; slugs: string[] }[] = [
       "paye",
       "lirs",
       "fct-irs",
-      "firs-vs-sirs",
+      "nrs-vs-sirs",
       "annual-paye-returns-form-h1",
       "contributory-pension",
       "pfa-rsa-pin",
