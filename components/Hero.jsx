@@ -2,14 +2,14 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CalendlyButton from "@/components/CalendlyButton";
-import { TRUSTED_COMPANIES } from "@/content/customers";
+import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
+import { LIVE_REMITTANCES } from "@/content/capabilities";
 import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
 const BONE = "#F4EFE4";
 const GREEN = BRAND_GREEN;
 
-const statutoryItems = ["PAYE", "PENSION", "NHF", "NSITF", "TAX"];
 
 
 
@@ -43,9 +43,8 @@ const Hero = () => {
             </h1>
 
             <p className="font-sans text-lg leading-relaxed text-gray-600 mb-10 max-w-md">
-              Staff, contractors, vendors, and every statutory obligation your
-              business requires on a single ledger that calculates,
-              remits, and files itself on every cycle.
+              Pay staff, contractors and vendors, and remit and file {LIVE_REMITTANCES},
+              from a single ledger that records every payment as it happens.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -60,7 +59,7 @@ const Hero = () => {
               </Link>
               <CalendlyButton className="border border-[#111111]/20 text-[#111111] px-8 py-4 rounded-full font-sans font-semibold text-sm hover:border-[#111111]/50 transition duration-200 bg-transparent cursor-pointer" />
             </div>
-            <p className="font-sans text-xs text-gray-400">No commitment required.</p>
+            <p className="font-sans text-xs text-gray-600">No commitment required.</p>
           </div>
 
           {/* Right: dashboard screenshot */}
@@ -89,7 +88,7 @@ const Hero = () => {
       {/* Trusted by - 6 companies */}
       <div className="border-t border-gray-100 pt-6 pb-10 px-6">
         <p className="font-sans text-[10px] font-bold tracking-[0.18em] uppercase text-center text-black-300 mb-7">
-          Trusted by operators across Africa
+          {TRUSTED_HEADING}
         </p>
         <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6">
           {/* next/image: optimized formats, and width/height reserve the space so the row doesn't shift. */}

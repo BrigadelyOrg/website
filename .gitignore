@@ -35,5 +35,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# payload cms: local-dev uploads (production stores media in S3)
+# payload cms: local-dev uploads (production stores media and downloads in S3)
 /media
+/downloads

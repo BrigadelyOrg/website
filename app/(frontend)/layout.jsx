@@ -1,6 +1,4 @@
 import { Inter, Libre_Baskerville } from "next/font/google";
-import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,15 +6,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { ROBOTS_INDEX } from "@/lib/metadata";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
+import AnalyticsLoader from "@/components/consent/AnalyticsLoader";
+import ConsentBanner from "@/components/consent/ConsentBanner";
 import { CtaTracker } from "./CtaTracker";
 
-const GTM_ID = "GTM-NQPV8M79";
-
-// Optional GA4 tag (gtag.js), rendered only when NEXT_PUBLIC_GA_MEASUREMENT_ID is
-// set. Only this (frontend) layout loads it, so /admin activity is never tracked.
-// The GTM container above already sends page views to GA4 (G-4ZN7WY06BD): don't
-// set this to that same ID, or every page view is counted twice.
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+// GTM and the optional GA4 tag load in components/consent/AnalyticsLoader.tsx, only after consent.
 
 
 // --- Google fonts (primary system, matches Bujeti design standard) ---
@@ -81,40 +75,23 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-NG">
       <head>
-        {/* Calendly's widget loads only when a booking button is used (components/CalendlyButton.jsx). */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
+        {/* Calendly's widget loads only when a booking button is used (components/CalendlyButton.jsx).
+            GTM loads only after cookie consent (components/consent/AnalyticsLoader.tsx). */}
       </head>
       <body
         className={`${inter.variable} ${libreBaskerville.variable} antialiased`}
       >
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
         {/* On every page: the WebSite and the Organization behind it (lib/structured-data.ts). */}
         <JsonLd data={websiteSchema} />
         <JsonLd data={organizationSchema} />
-        {/* GA4 `cta_click` conversion events for sign-up and booking clicks. */}
+        {/* Analytics only after cookie consent; CTA, sign-up and booking events. */}
+        <AnalyticsLoader />
         <CtaTracker />
         <Header />
         {children}
         <Footer />
+        <ConsentBanner />
       </body>
-      {GA_MEASUREMENT_ID ? <GoogleAnalytics gaId={GA_MEASUREMENT_ID} /> : null}
     </html>
   );
 }

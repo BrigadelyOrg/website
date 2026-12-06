@@ -33,7 +33,7 @@ export default async function BlogPage() {
           <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-gray-600">
             {DESCRIPTION}
           </p>
-          <p className="mt-5 font-sans text-sm text-gray-500">
+          <p className="mt-5 font-sans text-sm text-gray-600">
             New to a term?{" "}
             <Link
               href="/glossary"
@@ -52,7 +52,7 @@ export default async function BlogPage() {
           ) : (
             <div className="rounded-3xl border border-dashed border-gray-200 px-6 py-20 text-center">
               <p className="font-sans text-lg font-semibold text-[#111111]">No articles yet.</p>
-              <p className="mt-2 font-sans text-sm text-gray-500">
+              <p className="mt-2 font-sans text-sm text-gray-600">
                 Guides on payroll, compliance, and financial operations are on the way.
               </p>
             </div>

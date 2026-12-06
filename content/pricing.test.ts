@@ -40,14 +40,15 @@ describe("planForTeam", () => {
 });
 
 describe("estimateMonthlyCost", () => {
-  it("adds the platform fee, per-employee fees and VAT (monthly billing)", () => {
+  it("adds the platform fee, per-employee fees, salary transfers and VAT (monthly billing)", () => {
     expect(estimateMonthlyCost({ employees: 10, billing: "monthly" })).toMatchObject({
       kind: "plan",
       platformFee: 20_000,
       perEmployeeTotal: 28_000,
-      subtotal: 48_000,
-      vat: 3_600,
-      total: 51_600,
+      salaryTransfers: 700,
+      subtotal: 48_700,
+      vat: 3_653,
+      total: 52_353,
     });
   });
 
@@ -55,27 +56,32 @@ describe("estimateMonthlyCost", () => {
     expect(estimateMonthlyCost({ employees: 10, billing: "annual" })).toMatchObject({
       platformFee: 19_000,
       perEmployeeTotal: 28_000,
-      vat: 3_525,
-      total: 50_525,
+      salaryTransfers: 700,
+      vat: 3_578,
+      total: 51_278,
     });
   });
 
   it("rounds VAT to the nearest naira", () => {
-    // 25,110 + 40 × 2,500 = 125,110; 7.5% = 9,383.25.
+    // 25,110 + 40 × 2,500 + 40 × 50 = 127,110; 7.5% = 9,533.25.
     expect(estimateMonthlyCost({ employees: 40, billing: "annual" })).toMatchObject({
       plan: expect.objectContaining({ name: "Growth" }),
-      subtotal: 125_110,
-      vat: 9_383,
-      total: 134_493,
+      subtotal: 127_110,
+      vat: 9_533,
+      total: 136_643,
     });
   });
 
+  it("matches the old worked example (Growth, 40 staff, monthly) before VAT", () => {
+    expect(estimateMonthlyCost({ employees: 40, billing: "monthly" })).toMatchObject({ subtotal: 129_000 });
+  });
+
   it.each([
-    [20, "Starter", 20_000 + 20 * 2_800],
-    [21, "Growth", 27_000 + 21 * 2_500],
-    [60, "Growth", 27_000 + 60 * 2_500],
-    [61, "Scale", 45_000 + 61 * 2_000],
-    [200, "Scale", 45_000 + 200 * 2_000],
+    [20, "Starter", 20_000 + 20 * (2_800 + 70)],
+    [21, "Growth", 27_000 + 21 * (2_500 + 50)],
+    [60, "Growth", 27_000 + 60 * (2_500 + 50)],
+    [61, "Scale", 45_000 + 61 * (2_000 + 30)],
+    [200, "Scale", 45_000 + 200 * (2_000 + 30)],
   ])("prices %i staff on %s at the plan boundary", (employees, name, subtotal) => {
     const estimate = estimateMonthlyCost({ employees, billing: "monthly" });
     expect(estimate).toMatchObject({ kind: "plan", plan: expect.objectContaining({ name }), subtotal });

@@ -1,3 +1,4 @@
+import { COMING_2027_REMITTANCES, LIVE_REMITTANCES } from "@/content/capabilities";
 import { FEATURE_PAGES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_SLUGS } from "@/content/navigation";
 import { getPublishedPosts } from "@/lib/blog/queries";
@@ -9,11 +10,11 @@ import { SITE_SUMMARY, SITE_URL, TRIAL_LABEL } from "@/lib/site";
 // glossary terms and articles are listed without a rebuild.
 export const dynamic = "force-dynamic";
 
-// Descriptions match the pages' own metadata. Name only what is live: NHF and
-// NSITF remittance are "coming in 2027" (content/pricing.ts).
+// Descriptions match the pages' own metadata. Statutory facts come from
+// content/capabilities.ts (what is live, and what comes in 2027).
 const SUMMARY = SITE_SUMMARY;
 const DETAILS =
-  "Brigadely is live in Nigeria. On every payroll run it calculates deductions and remits PAYE and pension; NHF and NSITF remittance are coming in 2027. The glossary below explains, in plain English, the Nigerian payroll, tax, compliance, cross-border payment and finance terms behind those obligations; each entry links to a full page with worked examples and FAQs.";
+  `Brigadely is live in Nigeria. On every payroll run it calculates, deducts, remits and files ${LIVE_REMITTANCES}; ${COMING_2027_REMITTANCES} are coming in 2027. The glossary below explains, in plain English, the Nigerian payroll, tax, compliance, cross-border payment and finance terms behind those obligations; each entry links to a full page with worked examples and FAQs.`;
 
 type Entry = { title: string; url: string; note?: string };
 

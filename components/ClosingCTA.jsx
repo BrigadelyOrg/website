@@ -55,7 +55,7 @@ const ClosingCTA = () => {
           </Link>
           <CalendlyButton className="border border-[#111111]/20 text-[#111111] px-8 py-4 rounded-full font-sans font-semibold text-sm hover:border-[#111111]/50 transition duration-200 bg-transparent cursor-pointer" />
         </div>
-        <p className="font-sans text-xs text-gray-400">No commitment required.</p>
+        <p className="font-sans text-xs text-gray-500">No commitment required.</p>
 
       </div>
     </section>

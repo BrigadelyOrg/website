@@ -3,6 +3,10 @@ import * as migration_20261113_222758_s3_storage_fields from './20261113_222758_
 import * as migration_20261114_195321_glossary from './20261114_195321_glossary';
 import * as migration_20261115_124626_article_features from './20261115_124626_article_features';
 import * as migration_20261206_023112_seo_foundation from './20261206_023112_seo_foundation';
+import * as migration_20261206_024820_case_studies from './20261206_024820_case_studies';
+import * as migration_20261206_031712_lead_capture from './20261206_031712_lead_capture';
+import * as migration_20261206_035902_money_pages from './20261206_035902_money_pages';
+import * as migration_20261206_041833_linking_fields from './20261206_041833_linking_fields';
 
 export const migrations = [
   {
@@ -28,6 +32,26 @@ export const migrations = [
   {
     up: migration_20261206_023112_seo_foundation.up,
     down: migration_20261206_023112_seo_foundation.down,
-    name: '20261206_023112_seo_foundation'
+    name: '20261206_023112_seo_foundation',
+  },
+  {
+    up: migration_20261206_024820_case_studies.up,
+    down: migration_20261206_024820_case_studies.down,
+    name: '20261206_024820_case_studies',
+  },
+  {
+    up: migration_20261206_031712_lead_capture.up,
+    down: migration_20261206_031712_lead_capture.down,
+    name: '20261206_031712_lead_capture',
+  },
+  {
+    up: migration_20261206_035902_money_pages.up,
+    down: migration_20261206_035902_money_pages.down,
+    name: '20261206_035902_money_pages',
+  },
+  {
+    up: migration_20261206_041833_linking_fields.up,
+    down: migration_20261206_041833_linking_fields.down,
+    name: '20261206_041833_linking_fields'
   },
 ];

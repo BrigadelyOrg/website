@@ -3,13 +3,14 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 
+import { LIVE_REMITTANCES } from "@/content/capabilities";
 import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
 
 
 /* ── Brand tokens ─────────────────────────────────────────────────── */
 const BONE       = "#F2EDE4";
 const NEAR_BLACK = "#16160F";
-const MUTED      = "#737065";
+const MUTED      = "#5f5c52"; // 5.7:1 on the bone background (WCAG AA)
 const GREEN      = BRAND_GREEN;      // fills, active pill, headline emphasis
 const GREEN_DARK = BRAND_GREEN_DARK; // small text and icons on bone or mint
 const GREEN_MINT = "#DCEFE0";
@@ -21,10 +22,10 @@ const personas = [
     pill:      "Founders",
     chipLabel: "Founders & business owners",
     headline:  "Payroll, without a finance team.",
-    copy:      "Run payroll, remit PAYE to the right state IRS, and pay contractors without a dedicated finance function. Brigadely handles the compliance so you can focus on growth.",
+    copy:      `Run payroll, remit ${LIVE_REMITTANCES}, and pay contractors without a dedicated finance function, so you can focus on growth.`,
     benefits:  [
-      "Run payroll in under ten minutes",
-      "PAYE, Pension, NHF, NSITF, ITF filed on every run",
+      "Payroll in one approval, with payslips",
+      `${LIVE_REMITTANCES} remitted and filed on every run`,
       "No compliance consultants or spreadsheets",
     ],
     src: "/img/payment.png",
@@ -34,10 +35,10 @@ const personas = [
     pill:      "CFOs",
     chipLabel: "CFOs & finance leads",
     headline:  "Every payment, accounted for.",
-    copy:      "Own the full picture: every payment leaving the business - staff, vendors, and statutory obligations - reconciled to the last cent and auditable from one dashboard.",
+    copy:      "Own the full picture: every payment leaving the business, to staff, vendors and statutory bodies, recorded and auditable on one ledger.",
     benefits:  [
       "All outgoing payments on one ledger",
-      "Reconciliation status by pay period",
+      "Payment status for every pay period",
       "Audit trail for every statutory filing",
     ],
     src: "/img/account.png",
@@ -48,10 +49,10 @@ const personas = [
     pill:      "Finance teams",
     chipLabel: "Finance & accounting teams",
     headline:  "Close your books faster.",
-    copy:      "A full statutory deduction ledger, automatic reconciliation, and clean audit trails across every pay period - so month-end close is never a scramble.",
+    copy:      "A full statutory deduction ledger and clean audit trails across every pay period, so month-end close is never a scramble.",
     benefits:  [
       "Deduction ledger exportable by pay period",
-      "Reconciliation status per statutory obligation",
+      `Remittance status for ${LIVE_REMITTANCES}`,
       "Audit-ready records for every filing",
     ],
     src: "/img/multi-image.png",
@@ -60,12 +61,14 @@ const personas = [
   {
     pill:      "Accountants",
     chipLabel: "Accountants & advisory firms",
+    // Multi-client access is live (confirmed 2026-12-06). Per-client filing
+    // calendars and deadline alerts aren't confirmed, so they aren't promised here.
     headline:  "Every client, one dashboard.",
-    copy:      "Manage payroll and compliance for multiple clients from one login. Per-client filing calendars, remittance records, and deadline alerts keep every account in order.",
+    copy:      "Manage payroll and statutory remittance for multiple clients from one login. Every deduction, remittance and filing is recorded against each client, ready for your month-end review.",
     benefits:  [
-      "Per-client statutory filing calendars",
+      "All your clients from one login",
+      `${LIVE_REMITTANCES} remitted and filed for each client`,
       "Remittance records ready to export per client",
-      "Deadline alerts so nothing slips",
     ],
     src: "/img/account.png",
     alt: "Brigadely Accounts screen with a client's account balance and monthly payroll history",

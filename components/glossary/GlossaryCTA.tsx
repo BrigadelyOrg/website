@@ -1,16 +1,22 @@
 import Link from "next/link";
 
+import { COMING_2027_REMITTANCES, LIVE_REMITTANCES, OBLIGATIONS } from "@/content/capabilities";
+import WhatsAppButton from "@/components/cta/WhatsAppButton";
 import { shortTermName } from "@/lib/glossary/categories";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
+/** Obligations Brigadely doesn't handle until 2027 (NHF, NSITF, ITF): never offer to automate them. */
+const NOT_LIVE = new Set(OBLIGATIONS.filter((o) => o.status !== "live").map((o) => o.name.toLowerCase()));
+
 /**
  * What the headline offers to automate: the term itself ("Automate PAYE…"), or
- * payroll and tax for comparison terms, since "Automate Gross Pay vs. Net Pay"
- * doesn't read as a sentence.
+ * payroll and remittances for comparison terms ("Automate Gross Pay vs. Net
+ * Pay" doesn't read as a sentence) and for obligations that aren't live yet.
  */
 function automationSubject(term: string): string {
   const name = shortTermName(term);
-  return /\bvs\.?(\s|$)/i.test(name) ? "payroll, tax" : name;
+  if (/\bvs\.?(\s|$)/i.test(name) || NOT_LIVE.has(name.toLowerCase())) return "payroll and remittances";
+  return name;
 }
 
 /** Conversion card at the end of every glossary term, in the style of the blog's closing CTA. */
@@ -27,12 +33,11 @@ export default function GlossaryCTA({ term }: { term: string }) {
         id="glossary-cta-heading"
         className="mt-4 max-w-xl text-balance font-sans text-3xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] md:text-4xl"
       >
-        Automate {automationSubject(term)} and every statutory obligation on one{" "}
-        <span className="text-primary">ledger.</span>
+        Automate {automationSubject(term)} on one <span className="text-primary">ledger.</span>
       </h2>
       <p className="mt-4 max-w-lg font-sans text-[15px] leading-relaxed text-gray-600">
-        Brigadely calculates, deducts and remits PAYE, pension, NHF, NSITF and ITF on every payroll
-        run, so every obligation is tracked and met.
+        Brigadely calculates, deducts, remits and files {LIVE_REMITTANCES} for every payroll run.{" "}
+        {COMING_2027_REMITTANCES} are coming in 2027.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
         <Link
@@ -43,7 +48,8 @@ export default function GlossaryCTA({ term }: { term: string }) {
         >
           {TRIAL_CTA}
         </Link>
-        <span className="font-sans text-xs text-gray-500">No commitment required.</span>
+        <WhatsAppButton placement="glossary-cta" className="px-6 py-3" />
+        <span className="font-sans text-xs text-gray-600">No commitment required.</span>
       </div>
     </aside>
   );

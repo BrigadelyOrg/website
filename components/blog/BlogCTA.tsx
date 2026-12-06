@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import CalendlyButton from "@/components/CalendlyButton";
+import WhatsAppButton from "@/components/cta/WhatsAppButton";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -41,9 +42,10 @@ export default function BlogCTA({ className }: BlogCTAProps) {
             {TRIAL_CTA}
           </Link>
           <CalendlyButton className="cursor-pointer rounded-full border border-[#111111]/20 bg-transparent px-8 py-4 font-sans text-sm font-semibold text-[#111111] transition duration-200 hover:border-[#111111]/50" />
+          <WhatsAppButton placement="blog-cta" className="px-8 py-4" />
         </div>
 
-        <p className="mt-5 font-sans text-xs text-gray-500">No commitment required.</p>
+        <p className="mt-5 font-sans text-xs text-gray-600">No commitment required.</p>
       </div>
     </section>
   );

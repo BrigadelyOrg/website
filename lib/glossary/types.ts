@@ -34,6 +34,12 @@ export type GlossaryTermPage = GlossaryTermLink & {
   faqs: GlossaryFaq[];
   relatedTerms: GlossaryTermLink[];
   relatedPosts: GlossaryRelatedPost[];
+  /** Optional sections, shown only when filled in. */
+  whyItMatters: string | null;
+  example: string | null;
+  commonMistake: string | null;
+  /** A product page slug that overrides content/glossaryFeatureMap.ts. */
+  relatedProduct: string | null;
   createdAt: string;
   updatedAt: string;
   meta: {

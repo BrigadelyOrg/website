@@ -68,7 +68,7 @@ const FAQ = () => {
                   activeIndex === index ? "max-h-60 pb-6" : "max-h-0"
                 }`}
               >
-                <p className="font-sans text-sm text-gray-500 leading-relaxed">{item.answer}</p>
+                <p className="font-sans text-sm text-gray-600 leading-relaxed">{item.answer}</p>
               </div>
             </div>
           ))}

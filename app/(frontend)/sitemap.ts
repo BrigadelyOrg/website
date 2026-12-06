@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 
 import { getSitemapEntries } from "@/lib/blog/queries";
 import { getGlossarySitemapEntries } from "@/lib/glossary/queries";
+import { getPageSitemapEntries } from "@/lib/pages/queries";
 import { FEATURE_SLUGS } from "@/content/navigation";
 import { SITE_URL } from "@/lib/site";
+import { TOOLS, toolIndexable } from "@/lib/tools";
 
 // Generated per request (from cached data) so new articles and glossary terms
 // appear without a rebuild. Posts and glossary terms have no Payload drafts
@@ -20,6 +22,8 @@ const LEGAL_UPDATED = "2026-11-16T00:00:00.000Z";
 const FEATURES_UPDATED = "2026-11-25T00:00:00.000Z";
 // /pricing (content/pricing.ts): new plans and layout.
 const PRICING_UPDATED = "2026-11-27T00:00:00.000Z";
+// /book-a-demo (the demo request form).
+const DEMO_UPDATED = "2026-12-06T00:00:00.000Z";
 /** For /blog and /glossary when nothing is published (or the CMS is unreachable). */
 const LISTING_FALLBACK = "2026-11-16T00:00:00.000Z";
 
@@ -45,9 +49,10 @@ function newestUpdate(entries: readonly { updatedAt: string }[]): string {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, terms] = await Promise.all([
+  const [posts, terms, cmsPages] = await Promise.all([
     orEmpty("blog posts", getSitemapEntries),
     orEmpty("glossary terms", getGlossarySitemapEntries),
+    orEmpty("solution and comparison pages", getPageSitemapEntries),
   ]);
 
   // Google reads `lastModified` (when it stays accurate) and ignores
@@ -55,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1.0 },
     { url: `${SITE_URL}/pricing`, lastModified: PRICING_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/book-a-demo`, lastModified: DEMO_UPDATED, changeFrequency: "yearly", priority: 0.5 },
     ...FEATURE_SLUGS.map((slug) => ({
       url: `${SITE_URL}/${slug}`,
       lastModified: FEATURES_UPDATED,
@@ -74,6 +80,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    })),
+    // Calculators: only once NEXT_PUBLIC_ENABLE_TAX_TOOLS is on and their rules are reviewed.
+    ...TOOLS.filter(toolIndexable).map((tool) => ({
+      url: `${SITE_URL}/tools/${tool.slug}`,
+      lastModified: tool.reviewedAt!,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    // Published solution and comparison pages (drafts never appear).
+    ...cmsPages.map((page) => ({
+      url: `${SITE_URL}${page.path}`,
+      lastModified: page.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...terms.map((term) => ({
       url: `${SITE_URL}/glossary/${term.slug}`,

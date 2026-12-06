@@ -69,10 +69,14 @@ export interface Config {
   collections: {
     posts: Post;
     glossary: GlossaryTerm;
+    solutions: Solution;
+    comparisons: Comparison;
     promos: Promo;
+    'case-studies': CaseStudy;
     categories: Category;
     redirects: Redirect;
     media: Media;
+    downloads: Download;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -83,10 +87,14 @@ export interface Config {
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
     glossary: GlossarySelect<false> | GlossarySelect<true>;
+    solutions: SolutionsSelect<false> | SolutionsSelect<true>;
+    comparisons: ComparisonsSelect<false> | ComparisonsSelect<true>;
     promos: PromosSelect<false> | PromosSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -201,6 +209,26 @@ export interface Post {
   status: 'draft' | 'published';
   publishedDate: string;
   readTime: number;
+  /**
+   * The topic cluster. Picks the related articles and the product page the article links to.
+   */
+  pillar?:
+    | (
+        | 'financial-operations'
+        | 'payroll'
+        | 'statutory'
+        | 'payables'
+        | 'expenses'
+        | 'contractors-cross-border'
+        | 'assets'
+        | 'multi-organisation'
+        | 'receivables-education'
+      )
+    | null;
+  /**
+   * For articles read by people choosing a provider (comparisons, pricing, "how to choose"). Adds a trial and WhatsApp bar on phones and a one-time email prompt.
+   */
+  buyerIntent?: boolean | null;
   category: number | Category;
   author: number | User;
   updatedAt: string;
@@ -310,9 +338,13 @@ export interface GlossaryTerm {
    */
   term: string;
   /**
-   * One or two sentences, shown in bold under the title. Define the term directly: search engines often quote this as the answer.
+   * One or two sentences, shown in bold under the title. Define the term directly, ideally in 40 words or fewer: search engines often quote this as the answer.
    */
   shortDefinition: string;
+  /**
+   * Optional. Shown under the definition: why a Nigerian employer should care.
+   */
+  whyItMatters?: string | null;
   /**
    * Start each section with an H2 heading: every H2 becomes an entry in the page's table of contents.
    */
@@ -331,6 +363,14 @@ export interface GlossaryTerm {
     };
     [k: string]: unknown;
   };
+  /**
+   * Optional. A short worked example, shown in a box after the content.
+   */
+  example?: string | null;
+  /**
+   * Optional. A mistake employers often make, shown as a callout.
+   */
+  commonMistake?: string | null;
   /**
    * Optional. Shown at the end of the page and marked up as FAQs for Google.
    */
@@ -359,6 +399,19 @@ export interface GlossaryTerm {
   status: 'draft' | 'published';
   category: 'payroll-tax' | 'statutory-compliance' | 'cross-border-fx' | 'finance-accounting';
   /**
+   * Optional. The product page the term's callout links to (otherwise the standard one for the term).
+   */
+  relatedProduct?:
+    | (
+        | 'payroll'
+        | 'statutory-compliance'
+        | 'contractor-payments'
+        | 'expense-management'
+        | 'vendor-payments'
+        | 'asset-management'
+      )
+    | null;
+  /**
    * Shown as links at the end of the page (published terms only).
    */
   relatedTerms?: (number | GlossaryTerm)[] | null;
@@ -366,6 +419,189 @@ export interface GlossaryTerm {
    * Blog articles suggested after the definition (published articles only).
    */
   relatedPosts?: (number | Post)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Industry and audience pages at brigadely.com/solutions/…
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions".
+ */
+export interface Solution {
+  id: number;
+  /**
+   * Who the page is for, e.g. "Accounting firms".
+   */
+  title: string;
+  hero: {
+    /**
+     * Small label above the headline, e.g. "For accounting firms".
+     */
+    eyebrow?: string | null;
+    heading: string;
+    /**
+     * Optional. The words of the headline shown in green (must appear in it).
+     */
+    emphasis?: string | null;
+    body: string;
+  };
+  /**
+   * The problems this reader has, in their words.
+   */
+  problems?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  helps?:
+    | {
+        title: string;
+        body: string;
+        /**
+         * The product page this links to.
+         */
+        product?:
+          | (
+              | 'payroll'
+              | 'statutory-compliance'
+              | 'contractor-payments'
+              | 'expense-management'
+              | 'vendor-payments'
+              | 'asset-management'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional. A customer quote (only shown if it is published and approved).
+   */
+  proof?: (number | null) | CaseStudy;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  cta?: {
+    stage?: ('consideration' | 'decision') | null;
+    heading?: string | null;
+    body?: string | null;
+  };
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Used in the URL. Leave blank to generate it from the title.
+   */
+  slug: string;
+  /**
+   * Only published entries appear on the site.
+   */
+  status: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Customer quotes shown on the home page and /pricing. Only published entries whose customer approved the quote appear.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  /**
+   * The company's name, as it should appear on the site.
+   */
+  customer: string;
+  /**
+   * Optional. The company's logo.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * The customer's own words, exactly as approved. No quotation marks: the site adds them.
+   */
+  quote: string;
+  quoteAuthor: string;
+  /**
+   * e.g. "Finance Manager"
+   */
+  quoteRole?: string | null;
+  /**
+   * Optional. One measurable result the customer has confirmed, e.g. "Payroll for 40 staff in one approval".
+   */
+  outcome?: string | null;
+  approved?: boolean | null;
+  /**
+   * Shown on the site only when published and approved.
+   */
+  status: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Comparison pages at brigadely.com/compare/…
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comparisons".
+ */
+export interface Comparison {
+  id: number;
+  /**
+   * e.g. "Brigadely vs Excel for payroll"
+   */
+  title: string;
+  /**
+   * Its name as a column heading, e.g. "Spreadsheets".
+   */
+  competitor: string;
+  intro: string;
+  rows?:
+    | {
+        criterion: string;
+        brigadely: string;
+        other: string;
+        id?: string | null;
+      }[]
+    | null;
+  bestForBrigadely?: string | null;
+  bestForOther?: string | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Used in the URL. Leave blank to generate it from the title.
+   */
+  slug: string;
+  /**
+   * Shown on the page as "Checked on …". Required to publish.
+   */
+  checkedOn?: string | null;
+  /**
+   * Only published entries appear on the site.
+   */
+  status: 'draft' | 'published';
   updatedAt: string;
   createdAt: string;
 }
@@ -427,6 +663,49 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * PDFs offered in articles with the editor's Lead magnet block.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads".
+ */
+export interface Download {
+  id: number;
+  /**
+   * What the reader gets, e.g. "2027 employer compliance calendar".
+   */
+  title: string;
+  /**
+   * One or two sentences shown with the download form.
+   */
+  description?: string | null;
+  /**
+   * Optional. After the download, "See how Brigadely handles this" links here.
+   */
+  product?:
+    | (
+        | 'payroll'
+        | 'statutory-compliance'
+        | 'contractor-payments'
+        | 'expense-management'
+        | 'vendor-payments'
+        | 'asset-management'
+      )
+    | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -459,8 +738,20 @@ export interface PayloadLockedDocument {
         value: number | GlossaryTerm;
       } | null)
     | ({
+        relationTo: 'solutions';
+        value: number | Solution;
+      } | null)
+    | ({
+        relationTo: 'comparisons';
+        value: number | Comparison;
+      } | null)
+    | ({
         relationTo: 'promos';
         value: number | Promo;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
       } | null)
     | ({
         relationTo: 'categories';
@@ -473,6 +764,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'downloads';
+        value: number | Download;
       } | null)
     | ({
         relationTo: 'users';
@@ -553,6 +848,8 @@ export interface PostsSelect<T extends boolean = true> {
   status?: T;
   publishedDate?: T;
   readTime?: T;
+  pillar?: T;
+  buyerIntent?: T;
   category?: T;
   author?: T;
   updatedAt?: T;
@@ -565,7 +862,10 @@ export interface PostsSelect<T extends boolean = true> {
 export interface GlossarySelect<T extends boolean = true> {
   term?: T;
   shortDefinition?: T;
+  whyItMatters?: T;
   content?: T;
+  example?: T;
+  commonMistake?: T;
   faqs?:
     | T
     | {
@@ -583,8 +883,103 @@ export interface GlossarySelect<T extends boolean = true> {
   slug?: T;
   status?: T;
   category?: T;
+  relatedProduct?: T;
   relatedTerms?: T;
   relatedPosts?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions_select".
+ */
+export interface SolutionsSelect<T extends boolean = true> {
+  title?: T;
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        emphasis?: T;
+        body?: T;
+      };
+  problems?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  helps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        product?: T;
+        id?: T;
+      };
+  proof?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        stage?: T;
+        heading?: T;
+        body?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "comparisons_select".
+ */
+export interface ComparisonsSelect<T extends boolean = true> {
+  title?: T;
+  competitor?: T;
+  intro?: T;
+  rows?:
+    | T
+    | {
+        criterion?: T;
+        brigadely?: T;
+        other?: T;
+        id?: T;
+      };
+  bestForBrigadely?: T;
+  bestForOther?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  checkedOn?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -602,6 +997,22 @@ export interface PromosSelect<T extends boolean = true> {
   image?: T;
   status?: T;
   theme?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  customer?: T;
+  logo?: T;
+  quote?: T;
+  quoteAuthor?: T;
+  quoteRole?: T;
+  outcome?: T;
+  approved?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -658,6 +1069,28 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "downloads_select".
+ */
+export interface DownloadsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  product?: T;
+  prefix?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -785,6 +1218,62 @@ export interface PromoBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'promo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallToActionBlock".
+ */
+export interface CallToActionBlock {
+  stage: 'educational' | 'consideration' | 'decision';
+  /**
+   * Optional. Leave blank for the standard heading.
+   */
+  heading?: string | null;
+  /**
+   * Optional. One or two sentences.
+   */
+  body?: string | null;
+  /**
+   * The product page to send readers to.
+   */
+  product?:
+    | (
+        | 'payroll'
+        | 'statutory-compliance'
+        | 'contractor-payments'
+        | 'expense-management'
+        | 'vendor-payments'
+        | 'asset-management'
+      )
+    | null;
+  /**
+   * The article or glossary term to recommend.
+   */
+  guide?:
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'glossary';
+        value: number | GlossaryTerm;
+      } | null);
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'callToAction';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LeadMagnetBlock".
+ */
+export interface LeadMagnetBlock {
+  /**
+   * Choose a PDF from Content → Downloads.
+   */
+  download: number | Download;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'leadMagnet';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

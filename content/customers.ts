@@ -1,5 +1,5 @@
 /**
- * Customer logos shown under "Trusted by operators across Africa": the home
+ * Customer logos shown under TRUSTED_HEADING: the home
  * page hero, the feature pages and /pricing. Files are in /public/img; sizes
  * are the files' own, for next/image.
  *
@@ -7,6 +7,12 @@
  * The section heading already gives the context (customers), so the alt text
  * doesn't repeat it or add keywords.
  */
+/**
+ * The heading above the logos. It used to say "across Africa", which isn't
+ * confirmed (TODO(selim): confirm whether customers outside Nigeria use Brigadely).
+ */
+export const TRUSTED_HEADING = "Trusted by growing businesses";
+
 export const TRUSTED_COMPANIES = [
   { name: "Alveum", alt: "Alveum logo", src: "/img/alveum.png", width: 706, height: 104 },
   { name: "FBIS Tech", alt: "FBIS Tech logo", src: "/img/fbis-logo.webp", width: 96, height: 96 },

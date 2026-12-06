@@ -55,6 +55,10 @@ function toTermPage(doc: GlossaryTerm): GlossaryTermPage {
     faqs: (doc.faqs ?? []).map(({ question, answer }) => ({ question, answer })),
     relatedTerms: publishedTerms(doc.relatedTerms),
     relatedPosts: publishedPosts(doc.relatedPosts),
+    whyItMatters: doc.whyItMatters?.trim() || null,
+    example: doc.example?.trim() || null,
+    commonMistake: doc.commonMistake?.trim() || null,
+    relatedProduct: doc.relatedProduct ?? null,
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
     meta: {

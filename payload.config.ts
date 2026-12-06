@@ -7,12 +7,16 @@ import { s3Storage } from "@payloadcms/storage-s3";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
+import { CaseStudies } from "./cms/collections/CaseStudies";
+import { Comparisons } from "./cms/collections/Comparisons";
 import { Categories } from "./cms/collections/Categories";
+import { Downloads } from "./cms/collections/Downloads";
 import { Glossary } from "./cms/collections/Glossary";
 import { Media } from "./cms/collections/Media";
 import { Posts } from "./cms/collections/Posts";
 import { Promos } from "./cms/collections/Promos";
 import { Redirects } from "./cms/collections/Redirects";
+import { Solutions } from "./cms/collections/Solutions";
 import { Users } from "./cms/collections/Users";
 import { editor } from "./cms/editor";
 import { analyticsOverviewEndpoint } from "./cms/endpoints/analyticsOverview";
@@ -60,8 +64,8 @@ export default buildConfig({
       icons: [{ rel: "icon", type: "image/x-icon", url: "/favicon.ico" }],
     },
   },
-  // Posts, Glossary, Promos, Categories and Redirects share the sidebar's "Content" group.
-  collections: [Posts, Glossary, Promos, Categories, Redirects, Media, Users],
+  // Posts, Glossary, Promos, Case studies, Categories and Redirects share the sidebar's "Content" group.
+  collections: [Posts, Glossary, Solutions, Comparisons, Promos, CaseStudies, Categories, Redirects, Media, Downloads, Users],
   globals: [ContentSettings],
   // GET /api/analytics/overview: GA4 + Search Console numbers for the dashboard (signed-in users only).
   endpoints: [analyticsOverviewEndpoint],
@@ -97,6 +101,7 @@ export default buildConfig({
       alwaysInsertFields: true,
       collections: {
         media: true,
+        downloads: true,
       },
       bucket: s3.bucket,
       config: {

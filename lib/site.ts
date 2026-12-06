@@ -1,3 +1,5 @@
+import { whatsappGroupUrl } from "./whatsapp";
+
 /**
  * Site-wide facts, each defined once. Pricing lives in content/pricing.ts and
  * statutory capabilities in content/capabilities.ts.
@@ -23,11 +25,11 @@ export const TRIAL_LABEL = `${TRIAL_DAYS}-day free trial`;
 export const TRIAL_CTA = `Start free - ${TRIAL_DAYS} days`;
 
 /**
- * Brigadely's WhatsApp number in international format, digits only (e.g.
- * 2348012345678), from NEXT_PUBLIC_WHATSAPP_NUMBER. Empty until it is set; the
- * WhatsApp buttons stay hidden while it is.
+ * Brigadely's WhatsApp group invite link (NEXT_PUBLIC_WHATSAPP_GROUP_URL, e.g.
+ * https://chat.whatsapp.com/AbCdEf123). Empty until it is set; the WhatsApp
+ * buttons stay hidden while it is.
  */
-export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+export const WHATSAPP_GROUP_URL = whatsappGroupUrl(process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL);
 
 /**
  * What Brigadely is, in one line: the structured data's `description` and the

@@ -7,6 +7,7 @@ import {
 } from "@payloadcms/plugin-seo/fields";
 import type { CollectionConfig } from "payload";
 
+import { FEATURE_NAV, FEATURE_SLUGS } from "../../content/navigation";
 import { GLOSSARY_CATEGORIES, shortTermName } from "../../lib/glossary/categories";
 import { slugField } from "../fields/slug";
 import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
@@ -52,8 +53,14 @@ export const Glossary: CollectionConfig = {
               required: true,
               admin: {
                 description:
-                  "One or two sentences, shown in bold under the title. Define the term directly: search engines often quote this as the answer.",
+                  "One or two sentences, shown in bold under the title. Define the term directly, ideally in 40 words or fewer: search engines often quote this as the answer.",
               },
+            },
+            {
+              name: "whyItMatters",
+              label: "Why it matters in Nigeria",
+              type: "textarea",
+              admin: { description: "Optional. Shown under the definition: why a Nigerian employer should care." },
             },
             {
               name: "content",
@@ -63,6 +70,17 @@ export const Glossary: CollectionConfig = {
                 description:
                   "Start each section with an H2 heading: every H2 becomes an entry in the page's table of contents.",
               },
+            },
+            {
+              name: "example",
+              type: "textarea",
+              admin: { description: "Optional. A short worked example, shown in a box after the content." },
+            },
+            {
+              name: "commonMistake",
+              label: "Common mistake",
+              type: "textarea",
+              admin: { description: "Optional. A mistake employers often make, shown as a callout." },
             },
             {
               name: "faqs",
@@ -137,6 +155,16 @@ export const Glossary: CollectionConfig = {
       options: GLOSSARY_CATEGORIES.map(({ label, value }) => ({ label, value })),
       admin: {
         position: "sidebar",
+      },
+    },
+    {
+      name: "relatedProduct",
+      label: "Related product page",
+      type: "select",
+      options: FEATURE_SLUGS.map((slug) => ({ label: FEATURE_NAV[slug].name, value: slug })),
+      admin: {
+        position: "sidebar",
+        description: "Optional. The product page the term's callout links to (otherwise the standard one for the term).",
       },
     },
     {

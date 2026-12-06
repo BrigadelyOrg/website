@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { BRAND_GREEN } from "@/lib/brand";
 import { SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
+import { LIVE_REMITTANCES } from "@/content/capabilities";
 
 const GREEN = BRAND_GREEN;
 
@@ -15,14 +16,14 @@ const steps = [
   {
     number: "02",
     title: "Run your first payroll.",
-    body: "Select your pay period, review the automated deduction calculations, and approve. Payslips go to employees automatically. Every statutory obligation is queued for remittance.",
+    body: `Select your pay period, review the automated deduction calculations, and approve. Payslips go to employees automatically. ${LIVE_REMITTANCES} are queued for remittance.`,
     detail: ["Automated statutory calculations", "Payslip generation and delivery", "Remittance schedule created", "Audit trail started"],
   },
   {
     number: "03",
     title: "Expand what you run on Brigadely.",
-    body: "Every subsequent cycle, Brigadely files your remittances and updates your ledger. As your business grows, bring vendor payments, contractor payroll, expense approvals, and cross-border payouts into the same operating layer.",
-    detail: ["Automatic remittance filing", "Full audit trail by pay period", "Vendor and contractor payments", "Cross-border USDC payouts"],
+    body: `Every subsequent cycle, Brigadely remits and files ${LIVE_REMITTANCES} and updates your ledger. As your business grows, bring vendor payments, contractor payroll, expense approvals, and cross-border payouts into the same operating layer.`,
+    detail: [`${LIVE_REMITTANCES} remitted and filed`, "Full audit trail by pay period", "Vendor and contractor payments", "Cross-border USDC payouts"],
   },
 ];
 
@@ -63,12 +64,13 @@ const HowItWorks = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((step, i) => (
             <div key={i} className="bg-white rounded-2xl p-8 flex flex-col gap-6 border border-gray-100">
+              {/* Decorative watermark: drawn with CSS content, since the step titles carry the order. */}
               <span
-                className="font-sans text-5xl font-black text-gray-100 leading-none select-none"
+                aria-hidden="true"
+                data-step={step.number}
+                className="font-sans text-5xl font-black text-gray-100 leading-none select-none before:content-[attr(data-step)]"
                 style={{ letterSpacing: "-0.04em" }}
-              >
-                {step.number}
-              </span>
+              />
 
               <div>
                 <h3
@@ -108,7 +110,7 @@ const HowItWorks = () => {
           >
             Start free trial
           </Link>
-          <p className="font-sans text-sm text-gray-400">{TRIAL_DAYS} days free. No commitment required.</p>
+          <p className="font-sans text-sm text-gray-500">{TRIAL_DAYS} days free. No commitment required.</p>
         </div>
 
       </div>

@@ -28,7 +28,7 @@ const sections = [
           or our HR and payroll platform (together, the &quot;Services&quot;).
         </p>
         <p>
-          This policy was last updated on <strong>28 April 2026</strong>. We
+          This policy was last updated on <strong>6 December 2026</strong>. We
           encourage you to review it periodically. Continued use of our Services
           after any update constitutes your acceptance of the revised policy.
         </p>
@@ -113,6 +113,19 @@ const sections = [
           </div>
 
           <div>
+            <p className="font-semibold text-gray-800 mb-2 text-sm">Website Enquiries & Sign-ups</p>
+            <ul className="list-disc ml-5 space-y-1.5 text-sm text-gray-600">
+              <li>Demo requests: your name, work email, phone or WhatsApp number, company name and team size</li>
+              <li>Newsletter, downloads and calculator follow-ups: your email address and, if you choose to give them, your first name, company name and team size</li>
+              <li>How you found us: the page you first landed on, the website that referred you, any campaign tags in the link you followed (UTM tags), and the page where you filled in the form</li>
+              <li>The consent wording shown with the form, and when you submitted it</li>
+            </ul>
+            <p className="mt-2 text-sm text-gray-600">
+              Our calculators run entirely in your browser. We don&apos;t receive or store the salaries, rent or other figures you enter.
+            </p>
+          </div>
+
+          <div>
             <p className="font-semibold text-gray-800 mb-2 text-sm">Communications Data</p>
             <ul className="list-disc ml-5 space-y-1.5 text-sm text-gray-600">
               <li>Messages sent to our support team or through in-app chat</li>
@@ -135,7 +148,9 @@ const sections = [
           <li><span className="font-semibold text-gray-800">Compliance & legal:</span> to meet tax filing, statutory payroll, and regulatory reporting obligations in the jurisdictions you operate in</li>
           <li><span className="font-semibold text-gray-800">Security:</span> to detect fraud, unauthorised access, and protect the integrity of the platform</li>
           <li><span className="font-semibold text-gray-800">Communications:</span> to send product updates, billing notices, and support responses</li>
-          <li><span className="font-semibold text-gray-800">Marketing (with consent):</span> to share relevant product news, guides, and offers - you may opt out at any time</li>
+          <li><span className="font-semibold text-gray-800">Enquiries and demos:</span> to respond to your demo request and arrange a demo</li>
+          <li><span className="font-semibold text-gray-800">Marketing (with consent):</span> to send our newsletter, the downloads you request, and relevant product news, guides, and offers - you may unsubscribe at any time</li>
+          <li><span className="font-semibold text-gray-800">How people find us:</span> to understand which pages, searches, and campaigns lead to enquiries and sign-ups</li>
           <li><span className="font-semibold text-gray-800">Analytics:</span> to understand usage patterns and improve product features using anonymised, aggregated data</li>
         </ul>
       </>
@@ -152,7 +167,8 @@ const sections = [
           <li><span className="font-semibold text-gray-800">Contractual necessity:</span> processing required to deliver the Services under your subscription agreement</li>
           <li><span className="font-semibold text-gray-800">Legal obligation:</span> processing required to comply with tax, employment, and data protection laws</li>
           <li><span className="font-semibold text-gray-800">Legitimate interests:</span> fraud prevention, platform security, and service improvement, balanced against your rights</li>
-          <li><span className="font-semibold text-gray-800">Consent:</span> for marketing communications and optional analytics cookies, which you may withdraw at any time</li>
+          <li><span className="font-semibold text-gray-800">Steps before a contract:</span> to respond to a demo request you send us</li>
+          <li><span className="font-semibold text-gray-800">Consent:</span> for marketing emails, analytics cookies, and the cookie that records how you found us, which you may withdraw at any time</li>
         </ul>
       </>
     ),
@@ -170,6 +186,14 @@ const sections = [
           <li><span className="font-semibold text-gray-800">Regulatory authorities:</span> tax agencies, pension administrators, and government bodies where legally required</li>
           <li><span className="font-semibold text-gray-800">Business transfers:</span> in the event of a merger, acquisition, or asset sale, subject to confidentiality obligations</li>
           <li><span className="font-semibold text-gray-800">Law enforcement:</span> where required by court order, subpoena, or applicable law</li>
+        </ul>
+        <p className="mb-2 text-sm text-gray-600">
+          The service providers that process data from our website are:
+        </p>
+        <ul className="list-disc ml-5 space-y-2 mb-4 text-sm text-gray-600">
+          <li><span className="font-semibold text-gray-800">Plunk:</span> stores the details you submit in our website forms, sends our emails (including the newsletter and the downloads you request), and tells our team about demo requests</li>
+          <li><span className="font-semibold text-gray-800">Google (Google Tag Manager and Google Analytics):</span> measures how our website is used, only if you accept analytics cookies</li>
+          <li><span className="font-semibold text-gray-800">Calendly:</span> handles call bookings when you choose &quot;Book a call&quot;; the details you give in the booking window are handled under Calendly&apos;s own privacy policy</li>
         </ul>
         <p className="text-sm text-gray-600">
           Any third party with access to your data is contractually bound to
@@ -269,18 +293,69 @@ const sections = [
     content: (
       <>
         <p className="mb-4">
-          We use cookies and similar tracking technologies to operate and improve
-          our Services. These fall into the following categories:
+          Our website uses a small number of cookies. Analytics cookies, and the
+          cookie that records how you found us, are only set if you choose
+          &quot;Accept analytics&quot; in our cookie banner. If you choose
+          &quot;Reject&quot;, they are not set and Google Analytics is not
+          loaded.
         </p>
-        <ul className="list-disc ml-5 space-y-2 text-sm text-gray-600">
-          <li><span className="font-semibold text-gray-800">Strictly necessary:</span> essential for authentication, security, and core platform function - always active</li>
-          <li><span className="font-semibold text-gray-800">Functional:</span> remember your preferences and settings to personalise your experience</li>
-          <li><span className="font-semibold text-gray-800">Analytics:</span> help us understand how users navigate the platform so we can improve it (requires consent)</li>
-          <li><span className="font-semibold text-gray-800">Marketing:</span> used to measure the effectiveness of campaigns (requires consent)</li>
+        <div className="overflow-x-auto rounded-xl border border-gray-200">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-gray-50 text-gray-800">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-semibold">Cookie</th>
+                <th scope="col" className="px-4 py-3 font-semibold">What it does</th>
+                <th scope="col" className="px-4 py-3 font-semibold">How long</th>
+                <th scope="col" className="px-4 py-3 font-semibold">When it is set</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 text-gray-600">
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs text-gray-800">brigadely_consent</td>
+                <td className="px-4 py-3">Remembers your choice in the cookie banner</td>
+                <td className="px-4 py-3">180 days</td>
+                <td className="px-4 py-3">When you make a choice (strictly necessary)</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs text-gray-800">brigadely_first_touch</td>
+                <td className="px-4 py-3">
+                  Records how you first found us (the page you landed on, the referring website, and any campaign tags), so
+                  that if you later contact us or sign up, we know which page or campaign brought you
+                </td>
+                <td className="px-4 py-3">90 days</td>
+                <td className="px-4 py-3">Only if you accept</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 font-mono text-xs text-gray-800">_ga, _ga_*</td>
+                <td className="px-4 py-3">
+                  Google Analytics, loaded through Google Tag Manager: counts visits and the pages and buttons people use. We
+                  don&apos;t send your email address or what you type into our forms to Google Analytics
+                </td>
+                <td className="px-4 py-3">Up to 2 years</td>
+                <td className="px-4 py-3">Only if you accept</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul className="mt-4 list-disc ml-5 space-y-2 text-sm text-gray-600">
+          <li>
+            Any other tags we add through Google Tag Manager, including marketing or advertising tags, also load only after you
+            accept.
+          </li>
+          <li>
+            If you don&apos;t accept, we don&apos;t store how you found us. If you then send us a form, it includes the page
+            you are on and how you arrived during that visit only.
+          </li>
+          <li>
+            Calendly may set its own cookies when you open the booking window. We use your browser&apos;s session storage
+            (cleared when you close the tab) to remember that you have closed our newsletter prompt.
+          </li>
+          <li>Our sign-in pages use strictly necessary cookies to keep you signed in securely.</li>
         </ul>
         <p className="mt-4 text-sm text-gray-600">
-          You can manage your cookie preferences at any time through your browser
-          settings or our cookie consent banner.
+          You can change or withdraw your choice at any time with &quot;Cookie settings&quot; at the bottom of every page.
+          If you withdraw consent, we remove the Google Analytics cookies from your browser. You can also block or delete
+          cookies in your browser settings.
         </p>
       </>
     ),
@@ -301,6 +376,8 @@ const sections = [
           <li><span className="font-semibold text-gray-800">Portability:</span> receive your data in a structured, machine-readable format</li>
           <li><span className="font-semibold text-gray-800">Objection:</span> object to processing based on legitimate interests or for direct marketing</li>
           <li><span className="font-semibold text-gray-800">Withdraw consent:</span> where processing is based on consent, withdraw it at any time without affecting prior lawful processing</li>
+          <li><span className="font-semibold text-gray-800">Unsubscribe:</span> stop our marketing emails at any time with the unsubscribe link in any of them, or by emailing us</li>
+          <li><span className="font-semibold text-gray-800">Cookie choice:</span> change your cookie choice at any time with &quot;Cookie settings&quot; at the bottom of every page</li>
         </ul>
         <p className="text-sm text-gray-600">
           To exercise any of these rights, email{" "}
@@ -321,7 +398,9 @@ const sections = [
         integrations. These services have their own privacy policies, and we are
         not responsible for their data practices. We encourage you to review the
         privacy policies of any third-party services you access through our
-        platform.
+        platform. If you join our WhatsApp group, your phone number and messages
+        are visible to the group&apos;s members and are handled by WhatsApp under
+        its own privacy policy.
       </p>
     ),
   },
@@ -392,7 +471,7 @@ const PrivacyPage = () => {
             Privacy Policy
           </h1>
           <p className="text-gray-400 font-sans text-sm">
-            Last updated: <span className="text-gray-300">28 April 2026</span>
+            Last updated: <span className="text-gray-300">6 December 2026</span>
           </p>
         </div>
       </div>

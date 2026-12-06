@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import { FEATURE_NAV } from "@/content/navigation";
 import { BRAND_GREEN } from "@/lib/brand";
+import { COMING_2027_REMITTANCES, LIVE_REMITTANCES } from "@/content/capabilities";
 
 const GREEN = BRAND_GREEN;
 const GREEN_TINT = "#e0f3ec";
@@ -55,7 +56,7 @@ const platformModules = [
     Chip: SquareChip,
     title: "Statutory compliance",
     feature: "statutory-compliance",
-    body: "Every statutory obligation your jurisdiction requires: calculated on each payroll run, remitted to the right authority, and filed on time - with a full audit trail.",
+    body: `${LIVE_REMITTANCES} calculated on each payroll run, remitted to the right authority and filed, with a full audit trail. ${COMING_2027_REMITTANCES} are coming in 2027.`,
   },
   {
     Chip: DiamondChip,
@@ -84,7 +85,8 @@ const platformModules = [
     Chip: CircleChip,
     title: "Contractor & USDC payouts",
     feature: "contractor-payments",
-    body: "Pay contractors, remote hires, and diaspora employees in USDC - settled instantly, at near-zero cost, without a correspondent banking chain. Proof that the ledger operates beyond a single currency.",
+    // TODO(selim): confirm USDC payouts are live.
+    body: "Pay contractors, remote hires and diaspora employees in USDC, with every payout recorded on the same ledger as your naira payments.",
   },
   {
     Chip: SquareChip,
@@ -127,9 +129,9 @@ const ProductTour = () => {
 
         {/* Connective paragraph */}
         <p className="font-sans text-base text-gray-500 leading-relaxed max-w-xl mb-16">
-          Brigadely is one record of everyone and everything you pay - staff, contractors,
-          vendors, and every statutory obligation. One place it actually happens: the money
-          moves, the remittances file, and the audit trail writes itself.
+          Brigadely is one record of everyone and everything you pay: staff, contractors,
+          vendors and the authorities you remit to. One place where it actually happens: the
+          money moves, the remittances go out, and the audit trail writes itself.
         </p>
 
         {/* Platform module grid */}

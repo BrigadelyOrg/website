@@ -19,8 +19,7 @@ import { TRIAL_LABEL } from "../lib/site";
  * - EVERY_PLAN_RULES: rules that apply to every plan (large transfers, what
  *   annual billing discounts, VAT), in a strip under the grid.
  * - INCLUDED: what every plan comes with, beyond the grid.
- * - workedExample(): the breakdown card, computed from PLANS.
- * - estimateMonthlyCost(): the cost estimate for a team size, computed from PLANS.
+ * - estimateMonthlyCost(): the estimator's monthly cost for a team size, computed from PLANS.
  *
  * Prices are in Nigerian Naira and exclude 7.5% VAT. Never show Brigadely's
  * own costs (provider or processing fees) here.
@@ -180,27 +179,7 @@ export const INCLUDED: readonly { text: string; icon: LucideIcon; href?: string 
   { text: "Your price is locked: the price you sign up at is the price you keep", icon: Lock },
 ];
 
-/** Not live yet: keep this wording until they are. */
-export const COMING_SOON = "NHF and NSITF remittance: coming in 2027";
 
-/** A Growth business with 40 employees and 2 team logins (within the 8 included), billed monthly. */
-export function workedExample() {
-  const plan = PLANS.find((p) => p.name === "Growth")!;
-  const employees = 40;
-  const logins = 2;
-  const people = employees * plan.perEmployee;
-  const monthly = plan.platformFee + people;
-  const transfers = employees * plan.transferOut;
-  return {
-    plan,
-    employees,
-    logins,
-    people,
-    monthly,
-    transfers,
-    total: monthly + transfers,
-  };
-}
 
 export type Billing = "monthly" | "annual";
 
@@ -214,6 +193,9 @@ export type CostEstimate =
       platformFee: number;
       /** Employees paid × the plan's per-employee fee. */
       perEmployeeTotal: number;
+      /** One salary transfer per employee: the plan's pay-out fee × employees (one payroll run a month). */
+      salaryTransfers: number;
+      /** Before VAT. */
       subtotal: number;
       vat: number;
       /** Subtotal plus VAT. */
@@ -227,12 +209,13 @@ export function planForTeam(employees: number): Plan | null {
 }
 
 /**
- * What a team pays per month, in Naira: the platform fee plus the
- * per-employee fee, then VAT. Annual billing is shown as its monthly
- * equivalent (the year is paid up front).
+ * What a team pays per month, in Naira: the platform fee, the per-employee
+ * fee and the transfer fee for paying each salary once (one payroll run a
+ * month), then VAT. Annual billing is shown as its monthly equivalent (the
+ * year is paid up front).
  *
  * Left out, because they depend on usage rather than team size: extra team
- * logins and per-transaction fees (pay out, pay in, large transfers).
+ * logins and other transfers (suppliers, payments in, large transfers).
  */
 export function estimateMonthlyCost({ employees, billing }: { employees: number; billing: Billing }): CostEstimate {
   if (!Number.isInteger(employees) || employees < 1) {
@@ -243,7 +226,8 @@ export function estimateMonthlyCost({ employees, billing }: { employees: number;
 
   const platformFee = billing === "annual" ? withYearlySaving(plan.platformFee, plan) : plan.platformFee;
   const perEmployeeTotal = employees * plan.perEmployee;
-  const subtotal = platformFee + perEmployeeTotal;
+  const salaryTransfers = employees * plan.transferOut;
+  const subtotal = platformFee + perEmployeeTotal + salaryTransfers;
   const vat = Math.round(subtotal * VAT_RATE);
-  return { kind: "plan", plan, billing, employees, platformFee, perEmployeeTotal, subtotal, vat, total: subtotal + vat };
+  return { kind: "plan", plan, billing, employees, platformFee, perEmployeeTotal, salaryTransfers, subtotal, vat, total: subtotal + vat };
 }

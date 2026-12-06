@@ -16,6 +16,8 @@ import { glossaryCategoryLabel } from "@/lib/glossary/categories";
 import { outlineOf, type OutlineEntry } from "@/lib/outline";
 import { getGlossaryTerm } from "@/lib/glossary/queries";
 import { GLOSSARY_SET_NAME } from "@/lib/glossary/schema";
+import { TOOLS, toolIndexable } from "@/lib/tools";
+import { GLOSSARY_TOOLS } from "@/content/glossaryTools";
 import type { BlogImage } from "@/lib/blog/types";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
 import { findRedirect } from "@/lib/redirects";
@@ -101,6 +103,9 @@ export default async function GlossaryTermPage({ params }: PageProps) {
   const { entries, headingIds } = outlineOf(term.content, PAGE_IDS);
   const toc: OutlineEntry[] = term.faqs.length > 0 ? [...entries, { id: "faqs", title: "FAQs" }] : entries;
   const hasRelated = term.relatedTerms.length > 0 || term.relatedPosts.length > 0;
+  // A calculator card for PAYE-related terms, once the calculator is live and reviewed.
+  const toolSlug = GLOSSARY_TOOLS[term.slug];
+  const tool = toolSlug ? (TOOLS.find((t) => t.slug === toolSlug && toolIndexable(t)) ?? null) : null;
 
   const definedTermSchema = {
     "@context": "https://schema.org",
@@ -153,6 +158,17 @@ export default async function GlossaryTermPage({ params }: PageProps) {
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm">
                 <li>
                   <Link
+                    href="/"
+                    className={`rounded-sm font-medium text-gray-500 transition-colors hover:text-primary-dark ${FOCUS_RING}`}
+                  >
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true" className="text-gray-300">
+                  /
+                </li>
+                <li>
+                  <Link
                     href="/glossary"
                     className={`rounded-sm font-medium text-gray-500 transition-colors hover:text-primary ${FOCUS_RING}`}
                   >
@@ -196,14 +212,44 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                 <p className="mt-6 font-sans text-lg font-semibold leading-relaxed text-[#111111] md:text-xl md:leading-relaxed">
                   {term.shortDefinition}
                 </p>
+                {term.whyItMatters && (
+                  <div className="mt-6 rounded-2xl bg-[#F4EFE4] px-6 py-5">
+                    <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-primary-dark">Why it matters in Nigeria</p>
+                    <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-[#111111]">{term.whyItMatters}</p>
+                  </div>
+                )}
               </header>
 
               {toc.length > 0 && <MobileTableOfContents entries={toc} className="mt-8" />}
 
               <RichText data={term.content} headingIds={headingIds} className={`mt-10 ${CALLOUTS}`} />
 
+              {term.example && (
+                <section aria-labelledby="example-heading" className="mt-10 rounded-2xl border border-gray-200 p-6">
+                  <h2 id="example-heading" className="font-sans text-lg font-bold text-[#111111]">Example</h2>
+                  <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-gray-700">{term.example}</p>
+                </section>
+              )}
+              {term.commonMistake && (
+                <section aria-labelledby="mistake-heading" className="mt-6 rounded-2xl border-l-4 border-amber-400 bg-amber-50 px-6 py-5">
+                  <h2 id="mistake-heading" className="font-sans text-lg font-bold text-[#111111]">Common mistake</h2>
+                  <p className="mt-2 whitespace-pre-line font-sans text-[16px] leading-relaxed text-gray-800">{term.commonMistake}</p>
+                </section>
+              )}
+              {tool && (
+                <aside aria-label="Calculator" className="mt-10 flex flex-col gap-4 rounded-2xl bg-[#111111] p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="font-sans text-base font-bold">{tool.name}</p>
+                    <p className="mt-1 font-sans text-sm text-gray-300">{tool.description}</p>
+                  </div>
+                  <Link href={`/tools/${tool.slug}`} className={`shrink-0 rounded-full bg-white px-5 py-2.5 font-sans text-sm font-semibold text-[#111111] hover:bg-gray-100 ${FOCUS_RING}`}>
+                    Try it free
+                  </Link>
+                </aside>
+              )}
+
               {/* The matching product page, if this term has one (content/glossaryFeatureMap.ts). */}
-              <GlossaryFeatureCallout slug={term.slug} className="mt-12" />
+              <GlossaryFeatureCallout slug={term.slug} product={term.relatedProduct} className="mt-12" />
 
               {term.faqs.length > 0 && (
                 <section

@@ -29,9 +29,10 @@ const CARD_FIELDS = {
   coverImage: true,
   author: true,
   category: true,
+  pillar: true,
 } as const;
 
-type BaseSource = Pick<Post, "id" | "title" | "slug" | "publishedDate" | "coverImage" | "category">;
+type BaseSource = Pick<Post, "id" | "title" | "slug" | "publishedDate" | "coverImage" | "category" | "pillar">;
 type CardSource = BaseSource & Pick<Post, "author">;
 
 // --- Mapping: Payload documents → view models ---------------------------------
@@ -68,6 +69,7 @@ function toAuthor(value: number | User | null | undefined): BlogAuthor | null {
 /** Fields shared by cards and full posts. */
 function toPostBase(doc: BaseSource) {
   return {
+    pillar: doc.pillar ?? null,
     id: doc.id,
     slug: doc.slug,
     title: doc.title,
@@ -94,6 +96,7 @@ function toPost(doc: Post): BlogPost {
     faqs: (doc.faqs ?? []).map(({ question, answer }) => ({ question, answer })),
     author: toAuthor(doc.author),
     updatedAt: doc.updatedAt,
+    buyerIntent: Boolean(doc.buyerIntent),
     meta: {
       // Blank SEO fields fall back to the post's own title, excerpt and cover.
       title: doc.meta?.title || null,
@@ -130,12 +133,15 @@ async function fetchPostBySlug(slug: string): Promise<BlogPost | null> {
   return docs[0] ? toPost(docs[0]) : null;
 }
 
-async function fetchRelatedPosts(postId: number, categoryId: number): Promise<BlogPostCard[]> {
+/** Up to three other published articles from the same pillar or, without one, the same category. */
+async function fetchRelatedPosts(postId: number, categoryId: number | null, pillar: string | null = null): Promise<BlogPostCard[]> {
+  if (!pillar && !categoryId) return [];
   const payload = await getPayload({ config });
+  const same: Where = pillar ? { pillar: { equals: pillar } } : { category: { equals: categoryId } };
   const { docs } = await payload.find({
     collection: "posts",
     where: {
-      and: [PUBLISHED, { category: { equals: categoryId } }, { id: { not_equals: postId } }],
+      and: [PUBLISHED, same, { id: { not_equals: postId } }],
     },
     sort: "-publishedDate",
     depth: 1,

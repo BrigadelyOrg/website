@@ -40,6 +40,8 @@ export type BlogPostCard = {
   coverImage: BlogImage | null;
   authorName: string;
   category: BlogCategory | null;
+  /** content/pillars.ts value, or null. */
+  pillar: string | null;
 };
 
 /** A full post for /blog/[slug]. */
@@ -51,6 +53,8 @@ export type BlogPost = Omit<BlogPostCard, "authorName"> & {
   faqs: BlogFaq[];
   author: BlogAuthor | null;
   updatedAt: string;
+  /** Adds the mobile trial bar and the one-time email prompt. */
+  buyerIntent: boolean;
   meta: {
     title: string | null;
     description: string | null;

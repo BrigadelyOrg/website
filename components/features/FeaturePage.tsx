@@ -6,9 +6,11 @@ import Link from "next/link";
 import CalendlyButton from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
 import BlogCTA from "@/components/blog/BlogCTA";
-import { TRUSTED_COMPANIES } from "@/content/customers";
+import PostCard from "@/components/blog/PostCard";
+import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
 import { FEATURE_PAGES, GLOSSARY_GUIDES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_NAV_ITEMS, type FeatureSlug } from "@/content/navigation";
+import { guidesForProduct } from "@/lib/blog/guides";
 import { publicFileExists } from "@/lib/public-files";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/structured-data";
@@ -51,9 +53,10 @@ export function featureMetadata(slug: FeatureSlug): Metadata {
  * content sets (`heroLayout`, `capabilities.layout`), so the pages share one
  * system without looking identical.
  */
-export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
+export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
   const page = FEATURE_PAGES[slug];
   const navItem = FEATURE_NAV[slug];
+  const guides = await guidesForProduct(slug);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -76,7 +79,7 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
       {/* 2. Module switcher (links between the six pages) and customer logos */}
       <div className="px-6 pt-14 md:pt-16">
         <nav aria-label="Brigadely platform" className="mx-auto max-w-6xl">
-          <p className="text-center font-sans text-sm font-semibold text-gray-500">Explore the platform</p>
+          <p className="text-center font-sans text-sm font-semibold text-gray-600">Explore the platform</p>
           <ul className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:justify-center lg:overflow-visible lg:px-0">
             {FEATURE_NAV_ITEMS.map((item) => {
               const current = item.href === navItem.href;
@@ -105,8 +108,8 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
         </nav>
 
         <div className="mx-auto mt-14 max-w-6xl border-y border-gray-100 py-10">
-          <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500">
-            Trusted by operators across Africa
+          <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
+            {TRUSTED_HEADING}
           </p>
           <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
             {TRUSTED_COMPANIES.map((company) => (
@@ -206,6 +209,23 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
           </ul>
         </div>
       </section>
+
+      {/* 5b. Blog articles on this product (filled in after the build; nothing shows until there are some) */}
+      {guides.length > 0 && (
+        <section aria-labelledby="guides-heading" className="px-6 pt-24 md:pt-28">
+          <div className="mx-auto max-w-6xl">
+            <p className={`${EYEBROW} text-primary-dark`}>From the blog</p>
+            <h2 id="guides-heading" className={`${H2} mt-5 text-[#111111]`}>
+              Related <span className="text-primary">guides.</span>
+            </h2>
+            <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+              {guides.map((post) => (
+                <PostCard key={post.id} post={post} headingLevel="h3" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 6. FAQs (also the FAQPage structured data above) */}
       <section aria-labelledby="faq-heading" className="px-6 py-24 md:py-28">

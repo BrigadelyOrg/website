@@ -56,6 +56,7 @@ import {
 } from "lucide-react";
 
 import type { FeatureSlug } from "./navigation";
+import { LIVE_REMITTANCES } from "./capabilities";
 
 export type ImageSlot = {
   /** Path under /public. */
@@ -174,7 +175,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
   // ─── /payroll ────────────────────────────────────────────────────────────
   payroll: {
     slug: "payroll",
-    metaTitle: "Payroll Software for Nigerian & African Businesses | Brigadely",
+    metaTitle: "Payroll for Nigerian Businesses, on One Ledger | Brigadely",
     metaDescription:
       "Run gross-to-net payroll for staff and contractors, generate payslips, handle off-cycle runs and post every payment to one ledger with Brigadely.",
     eyebrow: "Payroll",
@@ -198,7 +199,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         {
           icon: Calculator,
           title: "Gross-to-net from your pay structure",
-          body: "Set each employee's pay as basic salary, housing and transport allowances plus any other earnings. Brigadely applies pension, NHF and PAYE deductions to that structure and shows how every net figure was reached before you approve the run.",
+          body: "Set each employee's pay as basic salary, housing and transport allowances plus any other earnings. Brigadely applies pension and PAYE deductions to that structure and shows how every net figure was reached before you approve the run.",
         },
         // TODO: confirm live
         {
@@ -228,7 +229,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         {
           icon: ShieldCheck,
           label: "Statutory compliance",
-          body: "The deductions calculated in each run become the PAYE, pension and NHF amounts you owe, tied to the employees and period that produced them.",
+          body: "The deductions calculated in each run become the PAYE and pension amounts you owe, tied to the employees and period that produced them.",
         },
         {
           icon: ArrowLeftRight,
@@ -260,7 +261,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         question: "How does Brigadely calculate net pay?",
         // TODO: confirm live
         answer:
-          "Gross pay is the total of basic salary, housing, transport and any other earnings for the period. Brigadely deducts the employee's pension contribution, NHF where it applies and PAYE worked out under the Nigeria Tax Act 2025, which took effect in January 2026. What remains is net pay.",
+          "Gross pay is the total of basic salary, housing, transport and any other earnings for the period. Brigadely deducts the employee's pension contribution and PAYE worked out under the Nigeria Tax Act 2025, which took effect in January 2026. What remains is net pay.",
       },
       {
         question: "Can I pay someone who joins or leaves mid-month?",
@@ -291,15 +292,15 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
   // ─── /statutory-compliance ───────────────────────────────────────────────
   "statutory-compliance": {
     slug: "statutory-compliance",
-    metaTitle: "PAYE, Pension & Statutory Remittance for Nigerian Employers | Brigadely",
+    metaTitle: "PAYE & Pension Remittance for Nigerian Employers | Brigadely",
     metaDescription:
-      "Calculate PAYE, pension, NHF, NSITF and ITF on every payroll run, track remittances and keep an audit trail for your annual returns with Brigadely.",
+      `Calculate, remit and file ${LIVE_REMITTANCES} on every payroll run, see what is due to each authority and keep an audit trail for your annual returns.`,
     eyebrow: "Statutory compliance",
     h1: { text: "Statutory deductions calculated and tracked on every payroll run.", emphasis: "tracked" },
     heroLayout: "dark",
     // TODO: confirm live
     valueProp:
-      "Brigadely works out PAYE, pension, NHF, NSITF and ITF from the payroll you approve, records what is due to each authority and what has been remitted, and keeps the history your annual returns and tax clearance applications depend on.",
+      `Brigadely works out ${LIVE_REMITTANCES} from the payroll you approve, remits and files them, records what is due to each authority, and keeps the history your annual returns and tax clearance applications depend on.`,
     heroImage: {
       src: "/images/features/statutory-compliance/hero.jpg",
       alt: "An accountant working through payroll figures with a calculator, beside Brigadely cards for October's statutory deductions and the PAYE, pension and NHF amounts by authority",
@@ -353,7 +354,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
         {
           icon: House,
           title: "NHF, NSITF and ITF",
-          body: "NHF is deducted from employees' basic salary, while NSITF and ITF are contributions the employer pays on top of payroll. Brigadely calculates each one that applies to your business and shows the amount due for the period.",
+          body: `NHF is deducted from employees' basic salary, while NSITF and ITF are contributions the employer pays on top of payroll. Brigadely will calculate and remit all three from 2027.`,
         },
         // TODO: confirm live
         {
@@ -568,7 +569,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
   // ─── /expense-management ─────────────────────────────────────────────────
   "expense-management": {
     slug: "expense-management",
-    metaTitle: "Business Expense Management & Reimbursement Software | Brigadely",
+    metaTitle: "Expense Management & Staff Reimbursements | Brigadely",
     metaDescription:
       "Capture team expenses, route approvals, enforce spend policies and reimburse staff with a full audit trail on Brigadely's financial operating system.",
     eyebrow: "Expense management",
@@ -784,7 +785,7 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
   // ─── /asset-management ───────────────────────────────────────────────────
   "asset-management": {
     slug: "asset-management",
-    metaTitle: "Fixed Asset Tracking & Depreciation for Businesses | Brigadely",
+    metaTitle: "Fixed Asset Tracking for Nigerian Businesses | Brigadely",
     metaDescription:
       "Keep a register of company assets, assign equipment to staff, track depreciation and record disposals, all tied to your ledger with Brigadely.",
     eyebrow: "Asset management",

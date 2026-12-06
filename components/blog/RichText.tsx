@@ -12,12 +12,19 @@ import {
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
-import type { Media, Post, PromoBlock } from "@/payload-types";
+import Cta from "@/components/cta/Cta";
+import EmailCapture from "@/components/leads/EmailCapture";
+import { LEADS_ENABLED } from "@/lib/leads/enabled";
+import type { CallToActionBlock, LeadMagnetBlock, Media, Post, PromoBlock } from "@/payload-types";
 
 import PromoCard from "./PromoCard";
 
-/** Lexical nodes the content can contain: the defaults plus the Promo block (cms/blocks/Promo.ts). */
-type ContentNode = DefaultNodeTypes | SerializedBlockNode<PromoBlock>;
+/** Lexical nodes the content can contain: the defaults plus the editor blocks (cms/blocks). */
+type ContentNode =
+  | DefaultNodeTypes
+  | SerializedBlockNode<PromoBlock>
+  | SerializedBlockNode<CallToActionBlock>
+  | SerializedBlockNode<LeadMagnetBlock>;
 
 // Article typography. Colours come from the `prose-brigadely` theme in tailwind.config.js.
 const PROSE = [
@@ -59,6 +66,15 @@ function internalDocToHref({ linkNode }: { linkNode: SerializedLinkNode }): stri
   return section;
 }
 
+/** The guide a "Learn" call to action recommends, once the relationship is populated. */
+function guideOf(guide: CallToActionBlock["guide"]): { title: string; href: string } | null {
+  const value: unknown = guide?.value;
+  if (!guide || typeof value !== "object" || value === null || !("slug" in value) || typeof value.slug !== "string") return null;
+  if ("status" in value && value.status !== "published") return null;
+  const title = "term" in value && typeof value.term === "string" ? value.term : "title" in value && typeof value.title === "string" ? value.title : null;
+  return title ? { title, href: `${PAGE_PATHS[guide.relationTo]}/${value.slug}` } : null;
+}
+
 function buildConverters(headingIds?: WeakMap<object, string>): JSXConvertersFunction<ContentNode> {
   return ({ defaultConverters }) => ({
     ...defaultConverters,
@@ -66,6 +82,33 @@ function buildConverters(headingIds?: WeakMap<object, string>): JSXConvertersFun
     blocks: {
       // An advert from Content → Promos; drafts render nothing.
       promo: ({ node }) => <PromoCard promo={node.fields.promo} />,
+      // A call to action chosen by the writer (cms/blocks/CallToAction.ts).
+      callToAction: ({ node }) => (
+        <Cta
+          stage={node.fields.stage}
+          heading={node.fields.heading}
+          body={node.fields.body}
+          product={node.fields.product}
+          guide={guideOf(node.fields.guide)}
+          placement="article-block"
+          className="my-10"
+        />
+      ),
+      // A PDF offered for an email address (cms/blocks/LeadMagnet.ts).
+      leadMagnet: ({ node }) => {
+        if (!LEADS_ENABLED) return null;
+        const download: unknown = node.fields.download;
+        if (typeof download !== "object" || download === null || !("id" in download) || !("title" in download)) return null;
+        const doc = download as { id: number; title: string; description?: string | null };
+        return (
+          <EmailCapture
+            variant="lead-magnet"
+            placement="article-block"
+            download={{ id: doc.id, title: doc.title, description: doc.description }}
+            className="my-10"
+          />
+        );
+      },
     },
     // Headings with an anchor id (a table of contents links to them) stop below the fixed header.
     heading: ({ node, nodesToJSX }) => {

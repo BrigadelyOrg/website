@@ -20,6 +20,11 @@ export function BillingProvider({ children }: { children: ReactNode }) {
   return <BillingContext.Provider value={{ period, setPeriod }}>{children}</BillingContext.Provider>;
 }
 
+/** The selected billing period (for components that compute with it, like the estimator). */
+export function useBilling(): BillingPeriod {
+  return useContext(BillingContext).period;
+}
+
 /** Shows `annual` or `monthly`, whichever billing period is selected. */
 export function ByBilling({ annual, monthly }: { annual: ReactNode; monthly: ReactNode }) {
   const { period } = useContext(BillingContext);

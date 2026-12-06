@@ -8,11 +8,13 @@
  * "Top converting pages" reads) rather than as a separate parameter.
  *
  * The server imports CTA_EVENT too (the dashboard counts these events), so
- * nothing here may touch `window` at import time.
+ * nothing here may touch `window` at import time (track() only does when called).
  */
 import { SIGNUP_URL } from "../site";
+import { EVENTS } from "./events";
+import { track } from "./track";
 
-export const CTA_EVENT = "cta_click";
+export const CTA_EVENT = EVENTS.ctaClick;
 
 /** Link or button text that marks a primary conversion CTA. */
 const CTA_TEXT = /\b(start free|book a call)\b/i;
@@ -41,20 +43,7 @@ export function ctaLabelFor(target: Element): string | null {
   return null;
 }
 
-type DataLayerWindow = Window & { dataLayer?: unknown[] };
-
-/**
- * The standard gtag() function. The Google tag, whether GTM or gtag.js loaded
- * it, reads these commands from the dataLayer; each must be the `arguments`
- * object itself, not an array.
- */
-const gtag: (...command: unknown[]) => void = function () {
-  const page = window as DataLayerWindow;
-  // An array would be read as a GTM command, not a gtag one: it must be `arguments`.
-  // eslint-disable-next-line prefer-rest-params
-  (page.dataLayer ??= []).push(arguments);
-};
-
-export function trackCtaClick(label: string, pagePath: string = window.location.pathname): void {
-  gtag("event", CTA_EVENT, { cta_label: label, page_path: pagePath });
+/** Sends `cta_click` for a sign-up or booking CTA (see lib/analytics/track.ts). */
+export function trackCtaClick(label: string): void {
+  track(CTA_EVENT, { cta_label: label });
 }

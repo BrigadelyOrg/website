@@ -2,15 +2,19 @@ import { Layers } from "lucide-react";
 import Link from "next/link";
 
 import { glossaryFeatureCallout } from "@/content/glossaryFeatureMap";
-import { FEATURE_NAV_ITEMS } from "@/content/navigation";
+import { FEATURE_NAV, FEATURE_NAV_ITEMS, type FeatureSlug } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
 /**
  * A small card under a glossary definition pointing to the matching product
  * page (content/glossaryFeatureMap.ts). Renders nothing for unmapped terms.
  */
-export default function GlossaryFeatureCallout({ slug, className }: { slug: string; className?: string }) {
-  const callout = glossaryFeatureCallout(slug);
+export default function GlossaryFeatureCallout({ slug, product, className }: { slug: string; product?: string | null; className?: string }) {
+  // A product chosen in the CMS (Related product page) wins over the standard mapping.
+  const chosen = product && product in FEATURE_NAV ? FEATURE_NAV[product as FeatureSlug] : null;
+  const callout = chosen
+    ? { href: chosen.href, heading: `See how Brigadely handles ${chosen.name.toLowerCase()}`, linkText: `See ${chosen.name}` }
+    : glossaryFeatureCallout(slug);
   if (!callout) return null;
 
   // The feature page's menu icon; the ledger icon for the "how it works" callout.

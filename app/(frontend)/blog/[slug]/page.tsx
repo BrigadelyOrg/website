@@ -15,6 +15,13 @@ import MobileTableOfContents from "@/components/blog/MobileTableOfContents";
 import PostCard from "@/components/blog/PostCard";
 import RichText from "@/components/blog/RichText";
 import ShareButtons from "@/components/blog/ShareButtons";
+import Cta from "@/components/cta/Cta";
+import ArticlePrompt from "@/components/leads/ArticlePrompt";
+import EmailCapture from "@/components/leads/EmailCapture";
+import StickyTrialBar from "@/components/leads/StickyTrialBar";
+import { introCtaFor } from "@/content/blogCtas";
+import { splitIntro } from "@/lib/blog/intro";
+import { LEADS_ENABLED } from "@/lib/leads/enabled";
 import { formatPostDate } from "@/lib/blog/format";
 import { getPostBySlug, getRelatedPosts } from "@/lib/blog/queries";
 import { getContentSettings } from "@/lib/blog/settings";
@@ -113,13 +120,24 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  const related = post.category ? await getRelatedPosts(post.id, post.category.id) : [];
+  const related = await getRelatedPosts(post.id, post.category?.id ?? null, post.pillar);
   const url = `${SITE_URL}/blog/${post.slug}`;
   const image = shareImage(post.meta.image ?? post.coverImage);
 
   const { entries, headingIds } = outlineOf(post.content, PAGE_IDS);
   const toc: OutlineEntry[] = post.faqs.length > 0 ? [...entries, { id: "faqs", title: "FAQs" }] : entries;
   const hasToc = toc.length >= MIN_TOC_ENTRIES;
+
+  const split = splitIntro(post.content);
+  const introCtaChoice = introCtaFor(post.category?.title, post.title, post.pillar);
+  const introCta = (
+    <Cta
+      stage={introCtaChoice.stage}
+      product={introCtaChoice.stage === "consideration" ? introCtaChoice.product : null}
+      placement="article-intro"
+      className="my-10"
+    />
+  );
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -180,7 +198,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm">
                 <li>
-                  <Link href="/" className={`rounded-sm text-gray-500 transition-colors hover:text-primary-dark ${FOCUS_RING}`}>
+                  <Link href="/" className={`rounded-sm text-gray-600 transition-colors hover:text-primary-dark ${FOCUS_RING}`}>
                     Home
                   </Link>
                 </li>
@@ -188,7 +206,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   ›
                 </li>
                 <li>
-                  <Link href="/blog" className={`rounded-sm text-gray-500 transition-colors hover:text-primary-dark ${FOCUS_RING}`}>
+                  <Link href="/blog" className={`rounded-sm text-gray-600 transition-colors hover:text-primary-dark ${FOCUS_RING}`}>
                     Blog
                   </Link>
                 </li>
@@ -234,13 +252,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <div className="flex items-center gap-3">
                       <AuthorAvatar author={post.author} size={52} />
                       <div className="font-sans">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">Author</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-600">Author</p>
                         <p className="mt-1 text-base font-medium text-[#111111]">{post.author.name}</p>
                       </div>
                     </div>
                   )}
                   <div className="font-sans sm:text-right">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">Last updated</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-600">Last updated</p>
                     <time dateTime={lastModified(post)} className="mt-1 block text-base font-medium text-[#111111]">
                       {formatPostDate(lastModified(post))}
                     </time>
@@ -286,9 +304,25 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </div>
                 )}
 
-                <RichText data={post.content} headingIds={headingIds} />
+                {/* The introduction, then a call to action matched to the article's topic, then the rest. */}
+                {split ? (
+                  <>
+                    <RichText data={split.intro} headingIds={headingIds} />
+                    {introCta}
+                    <RichText data={split.rest} headingIds={headingIds} />
+                  </>
+                ) : (
+                  <>
+                    <RichText data={post.content} headingIds={headingIds} />
+                    {introCta}
+                  </>
+                )}
 
                 {post.faqs.length > 0 && <ArticleFaqs faqs={post.faqs} />}
+
+                {LEADS_ENABLED && (
+                  <EmailCapture variant="newsletter" placement="article-end" className="mt-14 rounded-3xl bg-[#F4EFE4] p-7 md:p-8" />
+                )}
 
                 {post.author && <AboutTheAuthor author={post.author} />}
 
@@ -304,6 +338,14 @@ export default async function BlogPostPage({ params }: PageProps) {
       </article>
 
       <BlogCTA className="pb-20 pt-6 md:pt-10" />
+
+      {/* Buyer-intent articles (a checkbox in the CMS): the phone trial bar and a one-time email prompt. */}
+      {post.buyerIntent && (
+        <>
+          <StickyTrialBar />
+          {LEADS_ENABLED && <ArticlePrompt />}
+        </>
+      )}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="bg-white px-6 pb-24">

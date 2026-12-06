@@ -7,6 +7,7 @@ import {
 } from "@payloadcms/plugin-seo/fields";
 import type { CollectionConfig } from "payload";
 
+import { PILLARS } from "../../content/pillars";
 import { slugField } from "../fields/slug";
 import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
 import { revalidateBlogHooks } from "../hooks/revalidateBlog";
@@ -170,6 +171,26 @@ export const Posts: CollectionConfig = {
       admin: {
         position: "sidebar",
         step: 1,
+      },
+    },
+    {
+      name: "pillar",
+      type: "select",
+      options: PILLARS.map(({ label, value }) => ({ label, value })),
+      admin: {
+        position: "sidebar",
+        description: "The topic cluster. Picks the related articles and the product page the article links to.",
+      },
+    },
+    {
+      name: "buyerIntent",
+      label: "Buyer-intent article",
+      type: "checkbox",
+      defaultValue: false,
+      admin: {
+        position: "sidebar",
+        description:
+          "For articles read by people choosing a provider (comparisons, pricing, \"how to choose\"). Adds a trial and WhatsApp bar on phones and a one-time email prompt.",
       },
     },
     {

@@ -1,4 +1,5 @@
-import { TRIAL_DAYS, TRIAL_LABEL } from "./site";
+import { payeCoverage } from "../content/capabilities";
+import { CONTACT_EMAIL, TRIAL_DAYS, TRIAL_LABEL } from "./site";
 
 /**
  * The home page FAQ: the single source for the visible accordion
@@ -20,17 +21,19 @@ export const HOMEPAGE_FAQS: readonly HomepageFaq[] = [
   {
     question: "Where does Brigadely operate?",
     answer:
-      "Brigadely is live in Nigeria today, where we serve businesses across all 36 states and the FCT. Kenya, Ghana, and South Africa are in our pipeline. The ledger is built to handle multi-currency, multi-jurisdiction compliance, and cross-border payments - so as your business expands across Africa, Brigadely expands with it.",
+      // TODO(selim): name expansion markets here once they are confirmed.
+      `Brigadely is live in Nigeria today: the financial operating system for African businesses, starting with Nigeria. PAYE remittance covers ${payeCoverage()}. Pension remittance is included on every plan.`,
   },
   {
     question: "Can I use Brigadely if my business operates outside Nigeria?",
     answer:
-      "Today, our compliance modules are configured for Nigerian regulation, so businesses operating fully outside Nigeria aren't yet a fit. If you're a multi-country African business with Nigerian operations, the ledger already supports that. If you'd like to be first in line when we launch in your market, join the waitlist.",
+      `Today, Brigadely's payroll and statutory remittance work with Nigerian authorities, so businesses operating fully outside Nigeria aren't yet a fit. If you have operations in Nigeria, you can run them on Brigadely. To hear when Brigadely reaches your market, email ${CONTACT_EMAIL}.`,
   },
   {
     question: "Do you support payments in currencies other than the naira?",
     answer:
-      "Yes. The ledger is currency-agnostic. Naira is supported today for local payments and statutory remittance; stablecoin (USDC) is supported for cross-border payouts, contractor payments, and diaspora hires. Additional African currencies will follow as we expand.",
+      // TODO(selim): confirm USDC payouts are live.
+      "Yes. Naira is supported for local payments and statutory remittance, and USDC, a dollar stablecoin, for cross-border payouts to contractors and diaspora hires.",
   },
   {
     question: `What does the ${TRIAL_LABEL} include?`,
@@ -40,12 +43,12 @@ export const HOMEPAGE_FAQS: readonly HomepageFaq[] = [
   {
     question: "Who is Brigadely built for?",
     answer:
-      "Brigadely is built for operators running African businesses - founders managing their first payroll, CFOs overseeing multi-entity groups, finance teams closing month-end, and accountants managing compliance across a client portfolio. If your business has employees or contractors and statutory obligations, the ledger is for you.",
+      "Brigadely is built for the people who run the money in African businesses: founders managing their first payroll, CFOs and finance teams closing month-end, and accountants managing compliance across a client portfolio. If your business has employees or contractors and statutory obligations, the ledger is for you.",
   },
   {
     question: "How does Brigadely differ from accounting software?",
     answer:
-      "Accounting software records what has already happened. Brigadely executes it. When payroll runs, deductions are calculated, filed, and remitted - not just posted to a journal entry. When a vendor is paid, the ledger updates in the same action. Brigadely is an operating layer, not a record-keeping layer.",
+      "Accounting software records what has already happened. Brigadely executes it. When payroll runs, deductions are calculated, deducted, remitted and filed - not just posted to a journal entry. When a vendor is paid, the ledger updates in the same action. Brigadely is an operating layer, not a record-keeping layer.",
   },
   {
     question: "Is my data secure?",

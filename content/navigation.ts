@@ -47,7 +47,7 @@ export const FEATURE_NAV: Record<FeatureSlug, NavItem> = {
   "statutory-compliance": {
     name: "Statutory Compliance",
     href: "/statutory-compliance",
-    subtitle: "PAYE, pension, NHF, NSITF & ITF",
+    subtitle: "PAYE & pension remittance",
     icon: ShieldCheck,
   },
   "contractor-payments": {

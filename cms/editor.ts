@@ -7,6 +7,8 @@ import {
   lexicalEditor,
 } from "@payloadcms/richtext-lexical";
 
+import { CallToActionBlock } from "./blocks/CallToAction";
+import { LeadMagnetBlock } from "./blocks/LeadMagnet";
 import { PromoBlock } from "./blocks/Promo";
 
 // Default features we either reconfigure below or drop:
@@ -23,7 +25,7 @@ export const editor = lexicalEditor({
     LinkFeature({ enabledCollections: ["posts", "glossary"] }),
     FixedToolbarFeature(),
     EXPERIMENTAL_TableFeature(),
-    // Articles and glossary entries share this editor, so both can include promos.
-    BlocksFeature({ blocks: [PromoBlock] }),
+    // Articles and glossary entries share this editor, so both can include these.
+    BlocksFeature({ blocks: [PromoBlock, CallToActionBlock, LeadMagnetBlock] }),
   ],
 });

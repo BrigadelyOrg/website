@@ -31,10 +31,10 @@ const STARTERS: StarterPromo[] = [
   {
     name: "Statutory compliance",
     label: "Statutory compliance",
-    heading: "Every statutory obligation, on one ledger",
-    body: "Brigadely calculates, remits and files every statutory deduction your jurisdiction requires on each payroll run, with a verifiable audit trail for every filing.",
+    heading: "PAYE and pension, on one ledger",
+    body: "Brigadely calculates, deducts, remits and files PAYE and pension on each payroll run, with an audit trail for every filing. NHF, NSITF and ITF are coming in 2027.",
     buttonLabel: "Learn more",
-    buttonUrl: "/#compliance",
+    buttonUrl: "/statutory-compliance",
     theme: "bone",
     image: {
       file: "mockup-compliance.png",

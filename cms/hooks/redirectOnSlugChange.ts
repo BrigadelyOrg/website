@@ -12,7 +12,7 @@ type Routed = { id: number | string; slug?: string | null; status?: string | nul
  *   changed back).
  * - Drafts never had a public URL, so they get no redirect.
  */
-export function redirectOnSlugChange(section: "blog" | "glossary"): CollectionAfterChangeHook<Routed> {
+export function redirectOnSlugChange(section: "blog" | "glossary" | "solutions" | "compare"): CollectionAfterChangeHook<Routed> {
   return async ({ doc, previousDoc, operation, req }) => {
     if (doc.status !== "published" || !doc.slug) return doc;
     const to = `/${section}/${doc.slug}`;

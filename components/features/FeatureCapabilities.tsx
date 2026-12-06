@@ -1,10 +1,11 @@
 import type { Capability, CapabilitiesSection, Comparison, AuthorityRow } from "@/content/featurePages";
 import { cn } from "@/lib/utils";
+import StatutoryCoverage from "@/components/StatutoryCoverage";
 
 import { DARK_BG, EYEBROW, EmphasisedText, H2, ON_DARK_ACCENT, TILE_STYLES, TILE_STYLES_ON_WHITE } from "./shared";
 
 const CARD_TINT = "bg-[#F4EFE4]/60";
-const STEP_LABEL = "font-sans text-sm font-semibold tabular-nums text-gray-400";
+const STEP_LABEL = "font-sans text-sm font-semibold tabular-nums text-gray-500";
 
 const stepNumber = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -106,6 +107,8 @@ function Authorities({ section, rows }: { section: CapabilitiesSection; rows: Au
             </tbody>
           </table>
         </div>
+        {/* What Brigadely does for each obligation today (content/capabilities.ts). */}
+        <StatutoryCoverage className="mt-6" />
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {section.cards.map((card, index) => (
             <CompactCard key={card.title} card={card} index={index} />

@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +5,7 @@ import type { CSSProperties } from "react";
 
 import CalendlyButton from "@/components/CalendlyButton";
 import { JsonLd } from "@/components/JsonLd";
+import Testimonials from "@/components/Testimonials";
 import {
   DEEP_GREEN_BG,
   EYEBROW,
@@ -16,9 +16,10 @@ import {
   TILE_STYLES,
 } from "@/components/features/shared";
 import { BillingProvider, BillingSwitch, ByBilling } from "@/components/pricing/Billing";
-import { TRUSTED_COMPANIES } from "@/content/customers";
+import CostEstimator from "@/components/pricing/CostEstimator";
+import { COMING_SOON } from "@/content/capabilities";
+import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
 import {
-  COMING_SOON,
   EVERY_PLAN_RULES,
   INCLUDED,
   MAX_STAFF,
@@ -28,7 +29,6 @@ import {
   naira,
   staffRange,
   withYearlySaving,
-  workedExample,
   type ByPeriod,
   type Plan,
 } from "@/content/pricing";
@@ -42,6 +42,9 @@ const TITLE = "Pricing and Plans";
 const planNames = PLANS.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 const DESCRIPTION =
   `Brigadely pricing in naira: ${planNames} plans for Nigerian businesses. Flat transfer fees, pension remittance included and a ${TRIAL_LABEL}.`;
+
+// Regenerated every 10 minutes (and when a case study is saved) for CMS testimonials.
+export const revalidate = 600;
 
 // Indexed and in the sitemap since 2026-11-27.
 export const metadata: Metadata = buildMetadata({ path: "/pricing", title: TITLE, description: DESCRIPTION });
@@ -94,7 +97,7 @@ function PlanGrid() {
         {PLAN_ROWS.map((row) => (
           <div key={row.label} className={cn(rowCell, "flex flex-col justify-center bg-[#FBF9F4] font-sans")}>
             <span className="text-sm font-semibold text-[#111111]">{row.label}</span>
-            {row.sub && <span className="mt-0.5 text-xs leading-snug text-gray-500">{row.sub}</span>}
+            {row.sub && <span className="mt-0.5 text-xs leading-snug text-gray-600">{row.sub}</span>}
           </div>
         ))}
       </div>
@@ -130,9 +133,9 @@ function PlanColumn({ plan, rowCell }: { plan: Plan; rowCell: string }) {
           <span className="text-[2.75rem] font-black leading-none tracking-[-0.04em] text-[#111111] lg:text-[2.125rem] xl:text-[2.5rem]">
             <ByBilling annual={naira(annualFee)} monthly={naira(plan.platformFee)} />
           </span>
-          <span className="ml-1.5 text-sm font-medium text-gray-500">/ month</span>
+          <span className="ml-1.5 text-sm font-medium text-gray-600">/ month</span>
         </p>
-        <p className="mt-2 font-sans text-sm text-gray-500">
+        <p className="mt-2 font-sans text-sm text-gray-600">
           <ByBilling
             annual={`Platform fee, billed yearly at ${naira(annualFee * 12)}`}
             monthly="Platform fee, billed monthly"
@@ -166,7 +169,7 @@ function PlanColumn({ plan, rowCell }: { plan: Plan; rowCell: string }) {
           >
             <dt className="text-sm text-gray-600 lg:sr-only">
               {row.label}
-              {row.sub && <span className="block text-xs text-gray-400">{row.sub}</span>}
+              {row.sub && <span className="block text-xs text-gray-600">{row.sub}</span>}
             </dt>
             <dd
               className={cn(
@@ -184,7 +187,6 @@ function PlanColumn({ plan, rowCell }: { plan: Plan; rowCell: string }) {
 }
 
 export default function PricingPage() {
-  const example = workedExample();
 
   return (
     <main>
@@ -240,7 +242,7 @@ export default function PricingPage() {
 
             {/* Rules on every plan, stated once */}
             <div className="mt-12">
-              <h3 className={cn(EYEBROW, "text-gray-500")}>Applies to every plan</h3>
+              <h3 className={cn(EYEBROW, "text-gray-600")}>Applies to every plan</h3>
               <dl className="mt-5 grid gap-x-10 gap-y-6 border-t border-gray-200 pt-6 md:grid-cols-3">
                 {EVERY_PLAN_RULES.map((rule) => (
                   <div key={rule.title}>
@@ -256,8 +258,8 @@ export default function PricingPage() {
         {/* 2. Customer logos */}
         <div className="px-6 pt-20">
           <div className="mx-auto max-w-6xl border-y border-gray-100 py-10">
-            <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500">
-              Trusted by operators across Africa
+            <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
+              {TRUSTED_HEADING}
             </p>
             <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
               {TRUSTED_COMPANIES.map((company) => (
@@ -276,66 +278,24 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* 3. Worked example, as one breakdown */}
-        <section aria-labelledby="example-heading" className="mt-20 px-3 lg:px-4">
+        {/* Customer quotes from the CMS; renders nothing until one is published. */}
+        <Testimonials className="pb-0" />
+
+        {/* 3. Cost estimator: team size in, plan and monthly cost out (content/pricing.ts). */}
+        <section aria-labelledby="estimator-heading" className="mt-20 px-3 lg:px-4">
           <div className={cn(PANEL_WIDTH, "rounded-[28px] px-6 py-20 sm:px-10 md:py-24 lg:px-14", DEEP_GREEN_BG)}>
             <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
               <div>
-                <p className={cn(EYEBROW, ON_DARK_ACCENT)}>Worked example</p>
-                <h2 id="example-heading" className={cn(H2, "mt-5 text-white")}>
-                  What a {example.plan.name} team <span className={ON_DARK_ACCENT}>pays.</span>
+                <p className={cn(EYEBROW, ON_DARK_ACCENT)}>Cost estimator</p>
+                <h2 id="estimator-heading" className={cn(H2, "mt-5 text-white")}>
+                  What your team <span className={ON_DARK_ACCENT}>pays.</span>
                 </h2>
                 <p className="mt-6 max-w-md font-sans text-base leading-relaxed text-white/70">
-                  How the fees add up for one month, billed monthly.
+                  Enter how many people you pay each month to see your plan and a month&apos;s cost, including VAT.
+                  Pension and PAYE remittance are included on every plan.
                 </p>
               </div>
-
-              <div className="rounded-[24px] bg-white p-6 font-sans sm:p-8">
-                <p className="text-base font-semibold leading-snug text-[#111111]">
-                  A {example.plan.name} business with {example.employees} employees and {example.logins} team logins
-                  pays:
-                </p>
-                <dl className="mt-5 text-sm">
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-gray-600">Platform fee</dt>
-                    <dd className="font-semibold text-[#111111]">{naira(example.plan.platformFee)}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-gray-600">
-                      {example.employees} employees × {naira(example.plan.perEmployee)}
-                    </dt>
-                    <dd className="font-semibold text-[#111111]">{naira(example.people)}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 border-t border-gray-100 py-3">
-                    <dt className="font-semibold text-[#111111]">A month</dt>
-                    <dd className="font-bold text-[#111111]">{naira(example.monthly)}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-gray-600">
-                      Transfer fees to pay {example.employees} salaries ({example.employees} ×{" "}
-                      {naira(example.plan.transferOut)})
-                    </dt>
-                    <dd className="font-semibold text-[#111111]">{naira(example.transfers)}</dd>
-                  </div>
-                  <div className="mt-2 flex items-end justify-between gap-4 rounded-2xl bg-brand-mint px-4 py-4">
-                    <dt className="font-semibold text-[#111111]">
-                      Total a month
-                      <span className="block text-xs font-normal text-gray-600">before VAT</span>
-                    </dt>
-                    <dd className="text-3xl font-black tracking-[-0.03em] text-primary">{naira(example.total)}</dd>
-                  </div>
-                </dl>
-                <ul className="mt-6 space-y-2 text-sm text-gray-600">
-                  <li className="flex items-center gap-2">
-                    <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} />
-                    Pension and PAYE remittance included
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} />
-                    {example.logins} team logins, within the {example.plan.loginsIncluded} included
-                  </li>
-                </ul>
-              </div>
+              <CostEstimator maxSaving={MAX_YEARLY_SAVING} />
             </div>
           </div>
         </section>
@@ -376,7 +336,7 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 font-sans text-sm text-gray-500">{COMING_SOON}</p>
+            <p className="mt-8 font-sans text-sm text-gray-600">{COMING_SOON}</p>
           </div>
         </section>
 
