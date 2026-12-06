@@ -15,8 +15,8 @@ const sections = [
       <>
         <p className="mb-4">
           By accessing or using Brigadely&apos;s platform, website, or any
-          associated services (collectively, the "Services"), you agree to be
-          bound by these Terms of Service ("Terms"). If you are entering into
+          associated services (collectively, the &quot;Services&quot;), you agree to be
+          bound by these Terms of Service (&quot;Terms&quot;). If you are entering into
           these Terms on behalf of a company or other legal entity, you represent
           that you have the authority to bind that entity to these Terms. If you
           do not agree to these Terms, you may not access or use the Services.

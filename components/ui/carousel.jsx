@@ -77,11 +77,14 @@ const Carousel = React.forwardRef((
       return
     }
 
-    onSelect(api)
+    // Read the initial scroll state on the next frame (not synchronously in the effect).
+    const frame = requestAnimationFrame(() => onSelect(api))
     api.on("reInit", onSelect)
     api.on("select", onSelect)
 
     return () => {
+      cancelAnimationFrame(frame)
+      api?.off("reInit", onSelect)
       api?.off("select", onSelect)
     };
   }, [api, onSelect])
