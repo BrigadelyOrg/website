@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 
 import CalendlyButton from "@/components/CalendlyButton";
+import { JsonLd } from "@/components/JsonLd";
 import {
   DEEP_GREEN_BG,
   EYEBROW,
@@ -33,6 +34,7 @@ import {
 } from "@/content/pricing";
 import { buildMetadata } from "@/lib/metadata";
 import { SIGNUP_URL, TRIAL_CTA, TRIAL_LABEL } from "@/lib/site";
+import { breadcrumbSchema, softwareApplicationSchema } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Pricing and Plans";
@@ -186,6 +188,8 @@ export default function PricingPage() {
 
   return (
     <main>
+      <JsonLd data={softwareApplicationSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: "Pricing", path: "/pricing" }])} />
       <BillingProvider>
         {/*
           1. Hero and plans, on a bone wash that fades to white behind the

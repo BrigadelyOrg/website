@@ -20,7 +20,7 @@ import { getPostBySlug, getRelatedPosts } from "@/lib/blog/queries";
 import { getContentSettings } from "@/lib/blog/settings";
 import type { BlogImage } from "@/lib/blog/types";
 import { outlineOf, type OutlineEntry } from "@/lib/outline";
-import { DEFAULT_OG_IMAGE, LOGO_URL, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_URL } from "@/lib/site";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
@@ -132,11 +132,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           description: post.author.bio ?? undefined,
         }
       : { "@type": "Organization", name: "Brigadely", url: SITE_URL },
-    publisher: {
-      "@type": "Organization",
-      name: "Brigadely",
-      logo: { "@type": "ImageObject", url: LOGO_URL },
-    },
+    // The Organization on every page (root layout), by id.
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Brigadely" },
     mainEntityOfPage: url,
     articleSection: post.category?.title,
   };

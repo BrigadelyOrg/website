@@ -6,7 +6,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ROBOTS_INDEX } from "@/lib/metadata";
-import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { CtaTracker } from "./CtaTracker";
 
 const GTM_ID = "GTM-NQPV8M79";
@@ -17,17 +18,6 @@ const GTM_ID = "GTM-NQPV8M79";
 // set this to that same ID, or every page view is counted twice.
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-// Site-wide. The Organization schema is on the home page (app/(frontend)/page.jsx);
-// `publisher` points at it by id, which search engines resolve across pages.
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": WEBSITE_ID,
-  name: "Brigadely",
-  url: SITE_URL,
-  inLanguage: "en-NG",
-  publisher: { "@id": ORGANIZATION_ID },
-};
 
 // --- Google fonts (primary system, matches Bujeti design standard) ---
 const inter = Inter({
@@ -115,7 +105,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        {/* On every page: the WebSite and the Organization behind it (lib/structured-data.ts). */}
         <JsonLd data={websiteSchema} />
+        <JsonLd data={organizationSchema} />
         {/* GA4 `cta_click` conversion events for sign-up and booking clicks. */}
         <CtaTracker />
         <Header />

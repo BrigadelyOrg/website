@@ -11,6 +11,7 @@ import { FEATURE_PAGES, GLOSSARY_GUIDES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_NAV_ITEMS, type FeatureSlug } from "@/content/navigation";
 import { publicFileExists } from "@/lib/public-files";
 import { buildMetadata } from "@/lib/metadata";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 import { cn } from "@/lib/utils";
 
@@ -67,6 +68,7 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
   return (
     <main>
       <JsonLd data={faqSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: navItem.name, path: `/${slug}` }])} />
 
       {/* 1. Hero */}
       <FeatureHero page={page} navItem={navItem} />
