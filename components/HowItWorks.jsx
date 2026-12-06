@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
+import { BRAND_GREEN } from "@/lib/brand";
 
-const GREEN = "#007a3d";
+const GREEN = BRAND_GREEN;
 
 const steps = [
   {

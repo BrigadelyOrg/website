@@ -5,8 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FEATURE_NAV } from "@/content/navigation";
+import { BRAND_GREEN } from "@/lib/brand";
 
-const GREEN = "#007a3d";
+const GREEN = BRAND_GREEN;
 const GREEN_TINT = "#e0f3ec";
 const BONE = "#F4EFE4";
 
@@ -154,7 +155,7 @@ const ProductTour = () => {
                   // The ::after overlay stretches the link over the whole card.
                   <Link
                     href={feature.href}
-                    className="mt-auto font-sans text-xs font-semibold text-[#007a3d] hover:text-[#005a2d] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#007a3d]"
+                    className="mt-auto font-sans text-xs font-semibold text-[#0a8754] hover:text-[#076b43] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#0a8754]"
                   >
                     Explore {feature.name} <span aria-hidden="true">→</span>
                   </Link>

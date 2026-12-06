@@ -1,6 +1,8 @@
 import React from "react";
 
-const GREEN = "#007a3d";
+import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
+
+const GREEN = BRAND_GREEN;
 const BONE = "#F4EFE4";
 
 const rows = [
@@ -46,7 +48,7 @@ const StatusBadge = ({ status }) => {
     return (
       <span
         className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
-        style={{ backgroundColor: "#e0f3ec", color: GREEN }}
+        style={{ backgroundColor: "#e0f3ec", color: BRAND_GREEN_DARK }}
       >
         <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: GREEN }} />
         Live

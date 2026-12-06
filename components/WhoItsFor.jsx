@@ -3,13 +3,15 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 
+import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
+
 
 /* ── Brand tokens ─────────────────────────────────────────────────── */
 const BONE       = "#F2EDE4";
 const NEAR_BLACK = "#16160F";
 const MUTED      = "#737065";
-const GREEN_DARK = "#0B5E34";
-const GREEN_MID  = "#1A8D49";
+const GREEN      = BRAND_GREEN;      // fills, active pill, headline emphasis
+const GREEN_DARK = BRAND_GREEN_DARK; // small text and icons on bone or mint
 const GREEN_MINT = "#DCEFE0";
 const PILL_EDGE  = "#DEDAD4";
 
@@ -131,7 +133,7 @@ const WhoItsFor = () => {
           <div>
             <p
               className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-5"
-              style={{ color: GREEN_MID }}
+              style={{ color: GREEN_DARK }}
             >
               Who it&apos;s for
             </p>
@@ -146,7 +148,7 @@ const WhoItsFor = () => {
               }}
             >
               Built for every operator{" "}
-              <span style={{ color: GREEN_MID }}>running a business.</span>
+              <span style={{ color: GREEN }}>running a business.</span>
             </h2>
           </div>
         </div>
@@ -160,9 +162,9 @@ const WhoItsFor = () => {
                 onClick={() => pick(i)}
                 className="px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all duration-150 cursor-pointer"
                 style={{
-                  backgroundColor: i === active ? GREEN_DARK : "white",
+                  backgroundColor: i === active ? GREEN : "white",
                   color:           i === active ? "white"     : NEAR_BLACK,
-                  border:          `1px solid ${i === active ? GREEN_DARK : PILL_EDGE}`,
+                  border:          `1px solid ${i === active ? GREEN : PILL_EDGE}`,
                 }}
               >
                 {pa.pill}

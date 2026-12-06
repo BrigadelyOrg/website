@@ -14,7 +14,7 @@ export default function BlogCTA({ className }: BlogCTAProps) {
   return (
     <section aria-labelledby="blog-cta-heading" className={cn("bg-white px-6 py-20", className)}>
       <div className="mx-auto max-w-6xl rounded-3xl bg-[#F4EFE4] px-6 py-16 text-center md:px-16 md:py-20">
-        <p className="mb-6 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#007a3d]">
+        <p className="mb-6 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">
           Get started
         </p>
 
@@ -23,7 +23,7 @@ export default function BlogCTA({ className }: BlogCTAProps) {
           className="mx-auto max-w-3xl font-sans text-4xl font-black leading-[0.95] tracking-[-0.03em] text-[#111111] md:text-5xl"
         >
           Every payment out of your business, on one{" "}
-          <span className="text-[#007a3d]">ledger.</span>
+          <span className="text-[#0a8754]">ledger.</span>
         </h2>
 
         <p className="mx-auto mt-6 max-w-md font-sans text-base leading-relaxed text-gray-600">
@@ -36,7 +36,7 @@ export default function BlogCTA({ className }: BlogCTAProps) {
             href={SIGNUP_URL}
             target="_blank"
             rel="noopener"
-            className="rounded-full bg-[#007a3d] px-8 py-4 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-[#005a2d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a3d] focus-visible:ring-offset-2"
+            className="rounded-full bg-[#0a8754] px-8 py-4 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-[#076b43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a8754] focus-visible:ring-offset-2"
           >
             Start free - 30 days
           </Link>

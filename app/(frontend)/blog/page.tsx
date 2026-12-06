@@ -46,11 +46,11 @@ export default async function BlogPage() {
     <main>
       <section className="bg-[#F4EFE4] px-6 pb-16 pt-32 md:pb-20 lg:pt-36">
         <div className="mx-auto max-w-6xl">
-          <span className="inline-flex items-center rounded-full bg-[#e0f3ec] px-3 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#007a3d]">
+          <span className="inline-flex items-center rounded-full bg-[#e0f3ec] px-3 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">
             Our Blog
           </span>
           <h1 className="mt-6 max-w-3xl font-sans text-5xl font-black leading-[0.93] tracking-[-0.03em] text-[#111111] md:text-6xl lg:text-7xl">
-            Resources and <span className="text-[#007a3d]">insights.</span>
+            Resources and <span className="text-[#0a8754]">insights.</span>
           </h1>
           <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-gray-600">
             {DESCRIPTION}
@@ -59,7 +59,7 @@ export default async function BlogPage() {
             New to a term?{" "}
             <Link
               href="/glossary"
-              className="rounded-sm font-medium text-primary underline-offset-4 transition-colors hover:text-primary-dark hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="rounded-sm font-medium text-primary-dark underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               Browse the glossary <span aria-hidden="true">→</span>
             </Link>

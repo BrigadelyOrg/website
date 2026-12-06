@@ -38,11 +38,11 @@ export default function PostCard({ post, headingLevel = "h3", className, style }
         {formatPostDate(post.publishedDate)}
       </time>
 
-      <Heading className="mt-2 font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#111111] transition-colors duration-200 group-hover:text-[#007a3d]">
+      <Heading className="mt-2 font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#111111] transition-colors duration-200 group-hover:text-[#0a8754]">
         {/* The link stretches over the whole card, so the title stays the link's accessible name. */}
         <Link
           href={`/blog/${post.slug}`}
-          className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#007a3d] focus-visible:after:ring-offset-4"
+          className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#0a8754] focus-visible:after:ring-offset-4"
         >
           {post.title}
         </Link>

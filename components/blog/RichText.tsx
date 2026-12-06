@@ -26,7 +26,7 @@ const PROSE = [
   "prose-h2:mt-14 prose-h2:text-[1.75rem] prose-h2:leading-tight",
   "prose-h3:mt-10 prose-h3:text-[1.3rem] prose-h3:leading-snug",
   "prose-p:leading-[1.8] prose-li:leading-[1.75]",
-  "prose-a:font-medium prose-a:underline-offset-4 prose-a:decoration-[#007a3d]/40 hover:prose-a:decoration-[#007a3d]",
+  "prose-a:font-medium prose-a:underline-offset-4 prose-a:decoration-[#0a8754]/40 hover:prose-a:decoration-[#0a8754]",
   "prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-[1.15em]",
   "prose-figure:my-10 prose-img:rounded-2xl",
   "prose-th:bg-[#F4EFE4] prose-th:px-4 prose-th:py-3 prose-td:px-4 prose-td:py-3",

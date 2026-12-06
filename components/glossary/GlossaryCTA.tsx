@@ -20,7 +20,7 @@ export default function GlossaryCTA({ term }: { term: string }) {
       aria-labelledby="glossary-cta-heading"
       className="rounded-3xl bg-[#F4EFE4] px-7 py-10 md:px-12 md:py-12"
     >
-      <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+      <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">
         Brigadely
       </p>
       <h2

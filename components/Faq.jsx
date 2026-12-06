@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 
 import { HOMEPAGE_FAQS } from "@/lib/homepage-faqs";
+import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
 
-const GREEN = "#007a3d";
+const GREEN = BRAND_GREEN;
 const BONE = "#F4EFE4";
 
 // Questions and answers live in lib/homepage-faqs.ts, which also feeds the FAQPage structured data.
@@ -19,7 +20,7 @@ const FAQ = () => {
         {/* Eyebrow */}
         <p
           className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-6"
-          style={{ color: GREEN }}
+          style={{ color: BRAND_GREEN_DARK }}
         >
           FAQ
         </p>
@@ -46,7 +47,7 @@ const FAQ = () => {
                 aria-expanded={activeIndex === index}
               >
                 <span
-                  className="font-sans text-base font-semibold text-[#111111] group-hover:text-[#007a3d] transition-colors duration-200 leading-snug"
+                  className="font-sans text-base font-semibold text-[#111111] group-hover:text-primary-dark transition-colors duration-200 leading-snug"
                 >
                   {item.question}
                 </span>

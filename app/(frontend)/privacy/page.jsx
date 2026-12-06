@@ -22,7 +22,7 @@ const sections = [
           use it, and the rights you have over it when you use our website at{" "}
           <Link
             href="https://www.brigadely.com"
-            className="text-[#007a3d] hover:underline font-medium"
+            className="text-[#0a8754] hover:underline font-medium"
           >
             www.brigadely.com
           </Link>{" "}
@@ -50,7 +50,7 @@ const sections = [
           <p>
             <Link
               href="mailto:privacy@brigadely.com"
-              className="text-[#007a3d] hover:underline"
+              className="text-[#0a8754] hover:underline"
             >
               privacy@brigadely.com
             </Link>
@@ -197,7 +197,7 @@ const sections = [
         </ul>
         <p className="mt-4 text-sm text-gray-600">
           You may request a copy of the relevant safeguards by emailing{" "}
-          <Link href="mailto:privacy@brigadely.com" className="text-[#007a3d] hover:underline">
+          <Link href="mailto:privacy@brigadely.com" className="text-[#0a8754] hover:underline">
             privacy@brigadely.com
           </Link>
           .
@@ -224,7 +224,7 @@ const sections = [
           Despite these measures, no system is completely immune to risk. You
           are responsible for keeping your account credentials secure and
           notifying us immediately of any suspected breach at{" "}
-          <Link href="mailto:security@brigadely.com" className="text-[#007a3d] hover:underline">
+          <Link href="mailto:security@brigadely.com" className="text-[#0a8754] hover:underline">
             security@brigadely.com
           </Link>
           .
@@ -257,7 +257,7 @@ const sections = [
           records to satisfy statutory audit and tax requirements - after which
           deletion is carried out automatically. You may request early deletion
           of data not subject to a legal hold by contacting{" "}
-          <Link href="mailto:privacy@brigadely.com" className="text-[#007a3d] hover:underline">
+          <Link href="mailto:privacy@brigadely.com" className="text-[#0a8754] hover:underline">
             privacy@brigadely.com
           </Link>
           .
@@ -305,7 +305,7 @@ const sections = [
         </ul>
         <p className="text-sm text-gray-600">
           To exercise any of these rights, email{" "}
-          <Link href="mailto:privacy@brigadely.com" className="text-[#007a3d] hover:underline">
+          <Link href="mailto:privacy@brigadely.com" className="text-[#0a8754] hover:underline">
             privacy@brigadely.com
           </Link>
           . We will respond within 30 days. You also have the right to lodge a
@@ -365,7 +365,7 @@ const sections = [
           <p>
             <Link
               href="mailto:privacy@brigadely.com"
-              className="text-[#007a3d] hover:underline"
+              className="text-[#0a8754] hover:underline"
             >
               privacy@brigadely.com
             </Link>
@@ -400,7 +400,7 @@ const PrivacyPage = () => {
 
       {/* Body */}
       <div className="max-w-3xl mx-auto px-6 py-16 text-gray-700">
-        <p className="text-base leading-relaxed mb-12 font-sans text-gray-600 border-l-4 border-[#007a3d] pl-5">
+        <p className="text-base leading-relaxed mb-12 font-sans text-gray-600 border-l-4 border-[#0a8754] pl-5">
           Your privacy matters to us. This policy explains exactly what personal
           data Brigadely collects, why we collect it, how we protect it, and the
           rights you have over it - in plain language.
@@ -422,7 +422,7 @@ const PrivacyPage = () => {
         <div className="mt-16 pt-8 border-t border-gray-200 flex flex-col sm:flex-row gap-4">
           <Link
             href="/terms"
-            className="text-sm font-medium font-sans text-[#007a3d] hover:underline"
+            className="text-sm font-medium font-sans text-[#0a8754] hover:underline"
           >
             Terms of Service →
           </Link>

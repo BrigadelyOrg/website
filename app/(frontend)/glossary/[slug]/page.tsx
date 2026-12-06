@@ -187,7 +187,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
               <header>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-sans text-sm text-gray-500">
                   {category && (
-                    <span className="rounded-full bg-brand-mint px-3 py-1 text-xs font-semibold text-primary">
+                    <span className="rounded-full bg-brand-mint px-3 py-1 text-xs font-semibold text-primary-dark">
                       {category}
                     </span>
                   )}

@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import CalendlyButton from "@/components/CalendlyButton";
 import { TRUSTED_COMPANIES } from "@/content/customers";
+import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
 
 const BONE = "#F4EFE4";
-const GREEN = "#007a3d";
+const GREEN = BRAND_GREEN;
 
 const statutoryItems = ["PAYE", "PENSION", "NHF", "NSITF", "TAX"];
 
@@ -21,7 +22,7 @@ const Hero = () => {
           <div className="lg:w-[50%] pb-20 lg:pb-32">
             <p
               className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-7"
-              style={{ color: GREEN }}
+              style={{ color: BRAND_GREEN_DARK }}
             >
               The financial operating system for African businesses
             </p>

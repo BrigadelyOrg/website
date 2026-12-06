@@ -182,7 +182,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm">
                 <li>
-                  <Link href="/" className={`rounded-sm text-gray-500 transition-colors hover:text-primary ${FOCUS_RING}`}>
+                  <Link href="/" className={`rounded-sm text-gray-500 transition-colors hover:text-primary-dark ${FOCUS_RING}`}>
                     Home
                   </Link>
                 </li>
@@ -190,7 +190,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   ›
                 </li>
                 <li>
-                  <Link href="/blog" className={`rounded-sm text-gray-500 transition-colors hover:text-primary ${FOCUS_RING}`}>
+                  <Link href="/blog" className={`rounded-sm text-gray-500 transition-colors hover:text-primary-dark ${FOCUS_RING}`}>
                     Blog
                   </Link>
                 </li>
@@ -314,7 +314,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               id="related-heading"
               className="mb-10 font-sans text-3xl font-black leading-[0.95] tracking-[-0.03em] text-[#111111] md:text-4xl"
             >
-              Related <span className="text-[#007a3d]">articles.</span>
+              Related <span className="text-[#0a8754]">articles.</span>
             </h2>
             <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {related.map((relatedPost) => (

@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import CalendlyButton from "@/components/CalendlyButton";
+import { BRAND_GREEN } from "@/lib/brand";
 
-const GREEN = "#007a3d";
+const GREEN = BRAND_GREEN;
 const BONE = "#F4EFE4";
 
 const ClosingCTA = () => {

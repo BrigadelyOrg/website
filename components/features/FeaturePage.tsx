@@ -184,7 +184,7 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
       <section aria-labelledby="glossary-heading" className="mt-24 bg-[#F4EFE4] px-6 py-24 md:mt-28">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
-            <p className={`${EYEBROW} text-primary`}>Learn the terms</p>
+            <p className={`${EYEBROW} text-primary-dark`}>Learn the terms</p>
             <h2 id="glossary-heading" className={`${H2} mt-5 text-[#111111]`}>
               Related glossary <span className="text-primary">guides.</span>
             </h2>
@@ -193,7 +193,7 @@ export default function FeaturePage({ slug }: { slug: FeatureSlug }) {
             </p>
             <Link
               href="/glossary"
-              className={`mt-6 inline-flex items-center gap-1.5 rounded-sm font-sans text-sm font-semibold text-primary transition-colors hover:text-primary-dark ${FOCUS_RING}`}
+              className={`mt-6 inline-flex items-center gap-1.5 rounded-sm font-sans text-sm font-semibold text-primary-dark transition-colors hover:underline ${FOCUS_RING}`}
             >
               Browse the full glossary <span aria-hidden="true">→</span>
             </Link>

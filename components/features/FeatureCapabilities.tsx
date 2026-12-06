@@ -85,7 +85,7 @@ function Authorities({ section, rows }: { section: CapabilitiesSection; rows: Au
               {rows.map((row) => (
                 <tr key={row.deduction} className="align-top max-md:block max-md:px-6 max-md:py-5">
                   <th scope="row" className="px-6 py-5 max-md:block max-md:p-0">
-                    <span className="inline-flex rounded-full bg-brand-mint px-3 py-1 text-sm font-bold text-primary">
+                    <span className="inline-flex rounded-full bg-brand-mint px-3 py-1 text-sm font-bold text-primary-dark">
                       {row.deduction}
                     </span>
                   </th>

@@ -22,8 +22,11 @@ const config = {
     },
     extend: {
       colors: {
-        primary: "#007a3d",
-        "primary-dark": "#005a2d",
+        // Brand green (the logo's colour) and its darker shade. Same values as
+        // lib/brand.ts. primary-dark is for hover states and for small green text
+        // on bone or mint, where primary is below WCAG AA contrast.
+        primary: "#0a8754",
+        "primary-dark": "#076b43",
         "brand-mint": "#e0f3ec",
         "brand-cream": "#FFFCF5",
       },
@@ -58,13 +61,13 @@ const config = {
             "--tw-prose-body": "#374151",
             "--tw-prose-headings": "#111111",
             "--tw-prose-lead": "#4b5563",
-            "--tw-prose-links": "#007a3d",
+            "--tw-prose-links": "#0a8754",
             "--tw-prose-bold": "#111111",
-            "--tw-prose-counters": "#007a3d",
-            "--tw-prose-bullets": "#007a3d",
+            "--tw-prose-counters": "#0a8754",
+            "--tw-prose-bullets": "#0a8754",
             "--tw-prose-hr": "#e5e7eb",
             "--tw-prose-quotes": "#111111",
-            "--tw-prose-quote-borders": "#007a3d",
+            "--tw-prose-quote-borders": "#0a8754",
             "--tw-prose-captions": "#6b7280",
             "--tw-prose-code": "#111111",
             "--tw-prose-th-borders": "#d1d5db",

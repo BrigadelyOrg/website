@@ -247,7 +247,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
                         >
                           {letter}
                         </h2>
-                        <span className="absolute left-full top-0 ml-1 grid h-7 min-w-7 -translate-y-1/2 place-items-center rounded-full bg-brand-mint px-1.5 font-sans text-xs font-bold tabular-nums text-primary">
+                        <span className="absolute left-full top-0 ml-1 grid h-7 min-w-7 -translate-y-1/2 place-items-center rounded-full bg-brand-mint px-1.5 font-sans text-xs font-bold tabular-nums text-primary-dark">
                           {entries.length}
                           <span className="sr-only"> {entries.length === 1 ? "term" : "terms"}</span>
                         </span>

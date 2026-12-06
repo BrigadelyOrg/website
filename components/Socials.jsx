@@ -22,7 +22,7 @@ const Socials = ({ iconStyles }) => {
           href={social.url || "#"}
           target="_blank"
           rel="noopener noreferrer"
-          className={`hover:text-[#007a3d] transition duration-200 ${iconStyles}`}
+          className={`hover:text-[#0a8754] transition duration-200 ${iconStyles}`}
           aria-label={social.name}
         >
           {social.icon}

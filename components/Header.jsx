@@ -60,7 +60,7 @@ const Header = () => {
                 <span>Nigeria</span>
               </div>
               <Link href="https://app.brigadely.com/signup" target="_blank">
-                <div className="px-5 py-2.5 bg-[#007a3d] text-white text-sm font-semibold font-sans rounded-full hover:bg-[#005a2d] active:scale-95 transition duration-200 whitespace-nowrap">
+                <div className="px-5 py-2.5 bg-[#0a8754] text-white text-sm font-semibold font-sans rounded-full hover:bg-[#076b43] active:scale-95 transition duration-200 whitespace-nowrap">
                   Start free trial
                 </div>
               </Link>

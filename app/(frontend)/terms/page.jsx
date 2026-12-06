@@ -124,7 +124,7 @@ const sections = [
         <ul className="list-disc ml-6 space-y-2 mb-4">
           <li>
             Our{" "}
-            <Link href="/privacy" className="text-[#007a3d] hover:underline font-medium">
+            <Link href="/privacy" className="text-[#0a8754] hover:underline font-medium">
               Privacy Policy
             </Link>
             , which forms part of these Terms
@@ -422,7 +422,7 @@ const sections = [
         If you have any questions about these Terms, please contact us at{" "}
         <Link
           href="mailto:legal@brigadely.com"
-          className="text-[#007a3d] hover:underline font-medium"
+          className="text-[#0a8754] hover:underline font-medium"
         >
           legal@brigadely.com
         </Link>{" "}
@@ -452,7 +452,7 @@ const TermsPage = () => {
 
       {/* Body */}
       <div className="max-w-3xl mx-auto px-6 py-16 text-gray-700">
-        <p className="text-base leading-relaxed mb-12 font-sans text-gray-600 border-l-4 border-[#007a3d] pl-5">
+        <p className="text-base leading-relaxed mb-12 font-sans text-gray-600 border-l-4 border-[#0a8754] pl-5">
           Please read these Terms of Service carefully before using
           Brigadely&apos;s platform. These Terms form a legally binding agreement
           between you and Brigadely Technologies Limited.
@@ -474,7 +474,7 @@ const TermsPage = () => {
         <div className="mt-16 pt-8 border-t border-gray-200 flex flex-col sm:flex-row gap-4">
           <Link
             href="/privacy"
-            className="text-sm font-medium font-sans text-[#007a3d] hover:underline"
+            className="text-sm font-medium font-sans text-[#0a8754] hover:underline"
           >
             Privacy Policy →
           </Link>

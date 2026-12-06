@@ -155,7 +155,7 @@ function PlanColumn({ plan, rowCell }: { plan: Plan; rowCell: string }) {
         </p>
         <p className="mt-3 font-sans text-xs font-semibold">
           <ByBilling
-            annual={<span className="rounded-full bg-brand-mint px-2.5 py-1 text-primary">You save {plan.yearlySaving}%</span>}
+            annual={<span className="rounded-full bg-brand-mint px-2.5 py-1 text-primary-dark">You save {plan.yearlySaving}%</span>}
             monthly={
               <span className="rounded-full bg-gray-100 px-2.5 py-1 text-gray-600">
                 Save {plan.yearlySaving}% with annual billing
@@ -165,7 +165,7 @@ function PlanColumn({ plan, rowCell }: { plan: Plan; rowCell: string }) {
         </p>
 
         <p className="mt-6 rounded-xl bg-brand-mint px-4 py-3 font-sans text-sm text-[#111111]">
-          <span className="font-bold text-primary">+ {naira(plan.perEmployee)}</span> per employee paid, per month
+          <span className="font-bold text-primary-dark">+ {naira(plan.perEmployee)}</span> per employee paid, per month
         </p>
 
         <div className="mt-auto pt-6">
@@ -213,7 +213,7 @@ export default function PricingPage() {
           className="bg-[linear-gradient(180deg,#F4EFE4_0%,#FFFFFF_34rem)] px-6 pt-36 lg:pt-44"
         >
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <p className={cn(EYEBROW, "text-primary")}>Pricing</p>
+            <p className={cn(EYEBROW, "text-primary-dark")}>Pricing</p>
             <h1
               id="pricing-heading"
               className="mt-6 text-balance font-sans text-[2.5rem] font-black leading-[0.97] tracking-[-0.035em] text-[#111111] sm:text-[3.25rem] xl:text-[3.5rem]"
