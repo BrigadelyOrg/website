@@ -21,6 +21,9 @@ const nextConfig = {
       // /resources was retired on 2026-11-14. Old links and search results land
       // on the blog instead of a 404.
       { source: "/resources", destination: "/blog", permanent: true },
+      // The glossary term was renamed in the CMS (FIRS became NRS) on 2026-12. Google
+      // still ranks the old URL, so it must keep working.
+      { source: "/glossary/firs-vs-sirs", destination: "/glossary/nrs-vs-sirs", permanent: true },
     ];
   },
   async headers() {
