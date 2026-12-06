@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import ArticleTableOfContents from "@/components/blog/ArticleTableOfContents";
@@ -16,7 +16,9 @@ import { glossaryCategoryLabel } from "@/lib/glossary/categories";
 import { outlineOf, type OutlineEntry } from "@/lib/outline";
 import { getGlossaryTerm } from "@/lib/glossary/queries";
 import { GLOSSARY_SET_NAME } from "@/lib/glossary/schema";
+import type { BlogImage } from "@/lib/blog/types";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
+import { findRedirect } from "@/lib/redirects";
 import { SITE_URL } from "@/lib/site";
 
 // Rendered per request from cached queries, so `next build` never needs the
@@ -52,6 +54,17 @@ const CALLOUTS = [
   "prose-blockquote:text-base prose-blockquote:font-medium prose-blockquote:leading-relaxed prose-blockquote:text-[#111111]",
 ].join(" ");
 
+/** The SEO image's 1200 × 630 crop when it has one, else the image as uploaded. */
+function shareImage(image: BlogImage | null) {
+  if (!image) return null;
+  if (image.og) return { url: image.og.url, alt: image.alt, width: image.og.width, height: image.og.height };
+  return {
+    url: image.url,
+    alt: image.alt,
+    ...(image.width && image.height ? { width: image.width, height: image.height } : {}),
+  };
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const term = await getGlossaryTerm(slug);
@@ -67,15 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: term.meta.title ?? `What is ${term.term}?`,
     absoluteTitle: Boolean(term.meta.title),
     description: term.meta.description ?? term.shortDefinition,
-    image: term.meta.image
-      ? {
-          url: term.meta.image.url,
-          alt: term.meta.image.alt,
-          ...(term.meta.image.width && term.meta.image.height
-            ? { width: term.meta.image.width, height: term.meta.image.height }
-            : {}),
-        }
-      : null,
+    image: shareImage(term.meta.image),
     type: "article",
     article: { publishedTime: term.createdAt, modifiedTime: term.updatedAt, section: "Glossary" },
   });
@@ -84,7 +89,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function GlossaryTermPage({ params }: PageProps) {
   const { slug } = await params;
   const [term, settings] = await Promise.all([getGlossaryTerm(slug), getContentSettings()]);
-  if (!term) notFound();
+  if (!term) {
+    // A term whose slug changed, or a redirect added in /admin.
+    const destination = await findRedirect(`/glossary/${slug}`);
+    if (destination) permanentRedirect(destination);
+    notFound();
+  }
 
   const url = `${GLOSSARY_URL}/${term.slug}`;
   const category = glossaryCategoryLabel(term.category);

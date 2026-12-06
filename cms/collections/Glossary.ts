@@ -9,6 +9,7 @@ import type { CollectionConfig } from "payload";
 
 import { GLOSSARY_CATEGORIES, shortTermName } from "../../lib/glossary/categories";
 import { slugField } from "../fields/slug";
+import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
 import { revalidateGlossaryHooks } from "../hooks/revalidateGlossary";
 
 /** Payroll, tax and compliance terms, published at /glossary and /glossary/<slug>. */
@@ -161,5 +162,8 @@ export const Glossary: CollectionConfig = {
       },
     },
   ],
-  hooks: revalidateGlossaryHooks,
+  hooks: {
+    ...revalidateGlossaryHooks,
+    afterChange: [...revalidateGlossaryHooks.afterChange, redirectOnSlugChange("glossary")],
+  },
 };

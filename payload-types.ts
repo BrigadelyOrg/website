@@ -71,6 +71,7 @@ export interface Config {
     glossary: GlossaryTerm;
     promos: Promo;
     categories: Category;
+    redirects: Redirect;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     glossary: GlossarySelect<false> | GlossarySelect<true>;
     promos: PromosSelect<false> | PromosSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -199,6 +201,14 @@ export interface Post {
   status: 'draft' | 'published';
   publishedDate: string;
   readTime: number;
+  /**
+   * Optional. When the facts were last checked. Shows "Last reviewed on …" on the article.
+   */
+  lastReviewedAt?: string | null;
+  /**
+   * Optional. Who checked it, e.g. "Ada Obi, chartered accountant". Shown only with a review date.
+   */
+  reviewedBy?: string | null;
   category: number | Category;
   author: number | User;
   updatedAt: string;
@@ -227,6 +237,16 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+  sizes?: {
+    og?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -396,6 +416,25 @@ export interface Promo {
   createdAt: string;
 }
 /**
+ * Old addresses that forward to a new one. Added automatically when a published article's or glossary term's URL changes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * The old path, e.g. "/glossary/firs-vs-sirs".
+   */
+  from: string;
+  /**
+   * Where it goes: a path on this site, like "/glossary/nrs-vs-sirs", or a full link.
+   */
+  to: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -434,6 +473,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'categories';
         value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null)
     | ({
         relationTo: 'media';
@@ -518,6 +561,8 @@ export interface PostsSelect<T extends boolean = true> {
   status?: T;
   publishedDate?: T;
   readTime?: T;
+  lastReviewedAt?: T;
+  reviewedBy?: T;
   category?: T;
   author?: T;
   updatedAt?: T;
@@ -582,6 +627,16 @@ export interface CategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -599,6 +654,20 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        og?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

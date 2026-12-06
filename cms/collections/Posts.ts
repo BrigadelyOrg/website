@@ -8,6 +8,7 @@ import {
 import type { CollectionConfig } from "payload";
 
 import { slugField } from "../fields/slug";
+import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
 import { revalidateBlogHooks } from "../hooks/revalidateBlog";
 
 /** Date-only values are stored at 12:00 UTC (as Payload's date picker does). */
@@ -172,6 +173,25 @@ export const Posts: CollectionConfig = {
       },
     },
     {
+      name: "lastReviewedAt",
+      label: "Last reviewed",
+      type: "date",
+      admin: {
+        position: "sidebar",
+        date: { pickerAppearance: "dayOnly", displayFormat: "MMM d, yyyy" },
+        description: 'Optional. When the facts were last checked. Shows "Last reviewed on …" on the article.',
+      },
+    },
+    {
+      name: "reviewedBy",
+      label: "Reviewed by",
+      type: "text",
+      admin: {
+        position: "sidebar",
+        description: 'Optional. Who checked it, e.g. "Ada Obi, chartered accountant". Shown only with a review date.',
+      },
+    },
+    {
       name: "category",
       type: "relationship",
       relationTo: "categories",
@@ -196,5 +216,8 @@ export const Posts: CollectionConfig = {
       },
     },
   ],
-  hooks: revalidateBlogHooks,
+  hooks: {
+    ...revalidateBlogHooks,
+    afterChange: [...revalidateBlogHooks.afterChange, redirectOnSlugChange("blog")],
+  },
 };

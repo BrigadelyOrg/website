@@ -8,6 +8,8 @@ export type BlogImage = {
   alt: string;
   width: number | null;
   height: number | null;
+  /** The 1200 × 630 crop for link previews; only on images uploaded since it was added. */
+  og: { url: string; width: number; height: number } | null;
 };
 
 export type BlogCategory = {
@@ -49,6 +51,8 @@ export type BlogPost = Omit<BlogPostCard, "authorName"> & {
   faqs: BlogFaq[];
   author: BlogAuthor | null;
   updatedAt: string;
+  /** "Last reviewed on …", shown only when the CMS has a review date. */
+  review: { date: string; by: string | null } | null;
   meta: {
     title: string | null;
     description: string | null;

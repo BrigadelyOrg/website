@@ -39,11 +39,13 @@ type CardSource = BaseSource & Pick<Post, "author">;
 /** An uploaded image, if it was populated (depth ≥ 1) and has a URL. Also used by the glossary. */
 export function toImage(value: number | Media | null | undefined): BlogImage | null {
   if (typeof value !== "object" || value === null || !value.url) return null;
+  const og = value.sizes?.og;
   return {
     url: value.url,
     alt: value.alt,
     width: value.width ?? null,
     height: value.height ?? null,
+    og: og?.url && og.width && og.height ? { url: og.url, width: og.width, height: og.height } : null,
   };
 }
 
@@ -92,6 +94,7 @@ function toPost(doc: Post): BlogPost {
     faqs: (doc.faqs ?? []).map(({ question, answer }) => ({ question, answer })),
     author: toAuthor(doc.author),
     updatedAt: doc.updatedAt,
+    review: doc.lastReviewedAt ? { date: doc.lastReviewedAt, by: doc.reviewedBy?.trim() || null } : null,
     meta: {
       // Blank SEO fields fall back to the post's own title, excerpt and cover.
       title: doc.meta?.title || null,

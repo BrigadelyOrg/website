@@ -2,7 +2,7 @@ import { FileText } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import AboutTheAuthor from "@/components/blog/AboutTheAuthor";
@@ -22,6 +22,7 @@ import type { BlogImage } from "@/lib/blog/types";
 import { outlineOf, type OutlineEntry } from "@/lib/outline";
 import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_URL } from "@/lib/site";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
+import { findRedirect } from "@/lib/redirects";
 import { cn } from "@/lib/utils";
 
 // Rendered per request from cached queries, so `next build` never needs the
@@ -61,6 +62,7 @@ function absoluteUrl(path: string): string {
  */
 function shareImage(image: BlogImage | null) {
   if (!image) return DEFAULT_OG_IMAGE;
+  if (image.og) return { url: absoluteUrl(image.og.url), alt: image.alt, width: image.og.width, height: image.og.height };
   return {
     url: absoluteUrl(image.url),
     alt: image.alt,
@@ -104,7 +106,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const [post, settings] = await Promise.all([getPostBySlug(slug), getContentSettings()]);
-  if (!post) notFound();
+  if (!post) {
+    // An article whose slug changed, or a redirect added in /admin.
+    const destination = await findRedirect(`/blog/${slug}`);
+    if (destination) permanentRedirect(destination);
+    notFound();
+  }
 
   const related = post.category ? await getRelatedPosts(post.id, post.category.id) : [];
   const url = `${SITE_URL}/blog/${post.slug}`;
@@ -237,6 +244,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <time dateTime={lastModified(post)} className="mt-1 block text-base font-medium text-[#111111]">
                       {formatPostDate(lastModified(post))}
                     </time>
+                    {post.review && (
+                      <p className="mt-1.5 text-sm text-gray-600">
+                        Last reviewed on <time dateTime={post.review.date}>{formatPostDate(post.review.date)}</time>
+                        {post.review.by && ` by ${post.review.by}`}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

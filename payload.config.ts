@@ -12,6 +12,7 @@ import { Glossary } from "./cms/collections/Glossary";
 import { Media } from "./cms/collections/Media";
 import { Posts } from "./cms/collections/Posts";
 import { Promos } from "./cms/collections/Promos";
+import { Redirects } from "./cms/collections/Redirects";
 import { Users } from "./cms/collections/Users";
 import { editor } from "./cms/editor";
 import { analyticsOverviewEndpoint } from "./cms/endpoints/analyticsOverview";
@@ -59,8 +60,8 @@ export default buildConfig({
       icons: [{ rel: "icon", type: "image/x-icon", url: "/favicon.ico" }],
     },
   },
-  // Posts, Categories and Glossary share the sidebar's "Content" group.
-  collections: [Posts, Glossary, Promos, Categories, Media, Users],
+  // Posts, Glossary, Promos, Categories and Redirects share the sidebar's "Content" group.
+  collections: [Posts, Glossary, Promos, Categories, Redirects, Media, Users],
   globals: [ContentSettings],
   // GET /api/analytics/overview: GA4 + Search Console numbers for the dashboard (signed-in users only).
   endpoints: [analyticsOverviewEndpoint],
