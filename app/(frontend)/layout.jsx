@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { ROBOTS_INDEX } from "@/lib/metadata";
 import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { CtaTracker } from "./CtaTracker";
 
@@ -53,17 +54,8 @@ export const metadata = {
   authors: [{ name: "Brigadely Technologies Limited" }],
   creator: "Brigadely Technologies Limited",
   publisher: "Brigadely Technologies Limited",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  // Every page also sets its own (lib/metadata.ts buildMetadata); this is the fallback.
+  robots: ROBOTS_INDEX,
   // No `url` here and no `alternates.canonical`: every page inherits these, and
   // pages without their own would otherwise point search engines at the home page.
   openGraph: {
@@ -79,7 +71,6 @@ export const metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE.url],
-    creator: "@brigadely",
   },
   manifest: "/site.webmanifest",
   icons: {

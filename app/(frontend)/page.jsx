@@ -7,10 +7,10 @@ import FAQ from "@/components/Faq";
 import ClosingCTA from "@/components/ClosingCTA";
 import { JsonLd } from "@/components/JsonLd";
 import { homepageFaqSchema } from "@/lib/homepage-faqs";
+import { buildMetadata } from "@/lib/metadata";
 import {
   BUSINESS_ADDRESS,
   CONTACT_EMAIL,
-  DEFAULT_OG_IMAGE,
   LOGO_URL,
   ORGANIZATION_ID,
   SITE_DESCRIPTION,
@@ -20,14 +20,6 @@ import {
   SOCIAL_PROFILES,
 } from "@/lib/site";
 
-/**
- * The search result title: the queries Nigerian buyers type ("payroll",
- * "statutory compliance", "Nigeria") first, the brand last. It describes what
- * you do with Brigadely, not a product category, so the "financial OS"
- * positioning (the share title and description) still holds. About 55
- * characters, so Google shows it whole.
- */
-const TITLE = "Payroll & Statutory Compliance in Nigeria | Brigadely";
 
 const NIGERIA = { "@type": "Country", name: "Nigeria" };
 
@@ -85,30 +77,8 @@ const softwareSchema = {
   publisher: { "@id": ORGANIZATION_ID },
 };
 
-export const metadata = {
-  title: TITLE,
-  description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
-  // Setting `openGraph` replaces the root layout's, so it repeats everything a
-  // share preview needs. Shares lead with the brand and positioning.
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    siteName: "Brigadely",
-    locale: "en_NG",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-};
+// The home page's title and description are the site defaults (lib/site.ts).
+export const metadata = buildMetadata({ path: "/", title: SITE_TITLE, absoluteTitle: true, description: SITE_DESCRIPTION });
 
 export default function Home() {
   return (

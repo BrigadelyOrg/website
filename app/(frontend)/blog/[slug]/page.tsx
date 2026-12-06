@@ -21,6 +21,7 @@ import { getContentSettings } from "@/lib/blog/settings";
 import type { BlogImage } from "@/lib/blog/types";
 import { outlineOf, type OutlineEntry } from "@/lib/outline";
 import { DEFAULT_OG_IMAGE, LOGO_URL, SITE_URL } from "@/lib/site";
+import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
 // Rendered per request from cached queries, so `next build` never needs the
@@ -67,44 +68,37 @@ function shareImage(image: BlogImage | null) {
   };
 }
 
+/**
+ * When the article last changed: its last save, or its publish date if that
+ * is later (a post can be saved before the publish date it is given).
+ */
+function lastModified(post: { updatedAt: string; publishedDate: string }): string {
+  return post.updatedAt > post.publishedDate ? post.updatedAt : post.publishedDate;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) {
-    return { title: "Article not found", robots: { index: false, follow: true } };
+    return { title: "Article not found", robots: ROBOTS_NOINDEX };
   }
 
-  const url = `${SITE_URL}/blog/${post.slug}`;
-  const description = post.meta.description ?? post.excerpt;
-  const image = shareImage(post.meta.image ?? post.coverImage);
   // An SEO title set in the CMS is used exactly as written (it is what the SEO
-  // tab previews); otherwise the layout's "%s | Brigadely" template applies.
-  const socialTitle = post.meta.title ?? `${post.title} | Brigadely`;
-
-  return {
-    title: post.meta.title ? { absolute: post.meta.title } : post.title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      siteName: "Brigadely",
-      locale: "en_NG",
-      title: socialTitle,
-      description,
+  // tab previews); otherwise the article title gets " | Brigadely".
+  return buildMetadata({
+    path: `/blog/${post.slug}`,
+    title: post.meta.title ?? post.title,
+    absoluteTitle: Boolean(post.meta.title),
+    description: post.meta.description ?? post.excerpt,
+    image: shareImage(post.meta.image ?? post.coverImage),
+    type: "article",
+    article: {
       publishedTime: post.publishedDate,
-      modifiedTime: post.updatedAt,
+      modifiedTime: lastModified(post),
       authors: post.author ? [post.author.name] : undefined,
       section: post.category?.title,
-      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description,
-      images: [image.url],
-    },
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -129,7 +123,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     image: [image.url],
     // The collection's publish date field is `publishedDate` (required, so always set).
     datePublished: post.publishedDate,
-    dateModified: post.updatedAt,
+    dateModified: lastModified(post),
     author: post.author
       ? {
           "@type": "Person",
@@ -243,8 +237,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                   )}
                   <div className="font-sans sm:text-right">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">Last updated</p>
-                    <time dateTime={post.updatedAt} className="mt-1 block text-base font-medium text-[#111111]">
-                      {formatPostDate(post.updatedAt)}
+                    <time dateTime={lastModified(post)} className="mt-1 block text-base font-medium text-[#111111]">
+                      {formatPostDate(lastModified(post))}
                     </time>
                   </div>
                 </div>

@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
 import React from "react";
 
-export const metadata = {
+export const metadata = buildMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
-  alternates: { canonical: `${SITE_URL}/privacy` },
-  description:
-    "Learn how Brigadely collects, uses, and protects your personal data across our HR and payroll platform.",
-};
+  description: "How Brigadely collects, uses and protects your personal data, and the rights you have over it.",
+});
 
 const sections = [
   {

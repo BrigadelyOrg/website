@@ -31,7 +31,8 @@ import {
   type ByPeriod,
   type Plan,
 } from "@/content/pricing";
-import { DEFAULT_OG_IMAGE, SIGNUP_URL, SITE_URL, TRIAL_CTA, TRIAL_LABEL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
+import { SIGNUP_URL, TRIAL_CTA, TRIAL_LABEL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Pricing and Plans";
@@ -39,30 +40,9 @@ const TITLE = "Pricing and Plans";
 const planNames = PLANS.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 const DESCRIPTION =
   `Brigadely pricing in naira: ${planNames} plans for Nigerian businesses. Flat transfer fees, pension remittance included and a ${TRIAL_LABEL}.`;
-const URL = `${SITE_URL}/pricing`;
 
-// Indexed and in the sitemap since 2026-11-27. Setting `openGraph` replaces the
-// root layout's, so it lists the share image itself.
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: URL },
-  openGraph: {
-    type: "website",
-    url: URL,
-    siteName: "Brigadely",
-    locale: "en_NG",
-    title: `Brigadely ${TITLE}`,
-    description: DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Brigadely ${TITLE}`,
-    description: DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-};
+// Indexed and in the sitemap since 2026-11-27.
+export const metadata: Metadata = buildMetadata({ path: "/pricing", title: TITLE, description: DESCRIPTION });
 
 /** Text that may differ between annual and monthly billing. */
 function Period({ value }: { value: string | ByPeriod }) {

@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import GlossaryDirectory from "@/components/glossary/GlossaryDirectory";
 import { getGlossaryIndex } from "@/lib/glossary/queries";
 import { GLOSSARY_SET_NAME } from "@/lib/glossary/schema";
-import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
+import { SITE_URL } from "@/lib/site";
 
 // Rendered per request from cached queries, so `next build` never needs the
 // database. Publishing in /admin expires the cache straight away.
@@ -16,28 +17,7 @@ const DESCRIPTION =
   "Plain-English definitions of the payroll, tax and compliance terms Nigerian businesses deal with, from PAYE and pension to NHF, NSITF, ITF and withholding tax.";
 const GLOSSARY_URL = `${SITE_URL}/glossary`;
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: GLOSSARY_URL,
-  },
-  openGraph: {
-    type: "website",
-    url: GLOSSARY_URL,
-    siteName: "Brigadely",
-    locale: "en_NG",
-    title: `${TITLE} | Brigadely`,
-    description: DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${TITLE} | Brigadely`,
-    description: DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: "/glossary", title: TITLE, description: DESCRIPTION });
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

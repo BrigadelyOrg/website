@@ -4,7 +4,7 @@ import Link from "next/link";
 import BlogCTA from "@/components/blog/BlogCTA";
 import BlogIndex from "@/components/blog/BlogIndex";
 import { categoriesWithPosts, getPublishedPosts } from "@/lib/blog/queries";
-import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
 
 // Rendered per request from cached queries, so `next build` never needs the
 // database. Publishing in /admin expires the cache straight away.
@@ -14,29 +14,7 @@ const TITLE = "Blog: Resources and insights";
 const DESCRIPTION =
   "Guides, compliance updates, and financial operations insights for Nigerian businesses.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: `${SITE_URL}/blog`,
-  },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL}/blog`,
-    siteName: "Brigadely",
-    locale: "en_NG",
-    title: `${TITLE} | Brigadely`,
-    description: DESCRIPTION,
-    // This `openGraph` replaces the root layout's, so it needs its own image.
-    images: [DEFAULT_OG_IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${TITLE} | Brigadely`,
-    description: DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE.url],
-  },
-};
+export const metadata: Metadata = buildMetadata({ path: "/blog", title: TITLE, description: DESCRIPTION });
 
 export default async function BlogPage() {
   const posts = await getPublishedPosts();

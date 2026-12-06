@@ -16,7 +16,8 @@ import { glossaryCategoryLabel } from "@/lib/glossary/categories";
 import { outlineOf, type OutlineEntry } from "@/lib/outline";
 import { getGlossaryTerm } from "@/lib/glossary/queries";
 import { GLOSSARY_SET_NAME } from "@/lib/glossary/schema";
-import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
+import { SITE_URL } from "@/lib/site";
 
 // Rendered per request from cached queries, so `next build` never needs the
 // database. Publishing in /admin expires the cache straight away.
@@ -55,45 +56,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const term = await getGlossaryTerm(slug);
   if (!term) {
-    return { title: "Term not found", robots: { index: false, follow: true } };
+    return { title: "Term not found", robots: ROBOTS_NOINDEX };
   }
 
-  const url = `${GLOSSARY_URL}/${term.slug}`;
-  const description = term.meta.description ?? term.shortDefinition;
   // An SEO title set in the CMS is used exactly as written; otherwise
-  // "What is {term}?" gets the layout's "| Brigadely" suffix.
-  const fallbackTitle = `What is ${term.term}?`;
-  const socialTitle = term.meta.title ?? `${fallbackTitle} | Brigadely`;
-  // This page sets its own openGraph, which replaces the root layout's: an SEO image from
-  // the CMS (made absolute) or, explicitly, the site's default share image.
-  const image = term.meta.image;
-  const images = image
-    ? [{ url: new URL(image.url, SITE_URL).toString(), alt: image.alt, ...(image.width && image.height ? { width: image.width, height: image.height } : {}) }]
-    : [DEFAULT_OG_IMAGE];
-
-  return {
-    title: term.meta.title ? { absolute: term.meta.title } : fallbackTitle,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      siteName: "Brigadely",
-      locale: "en_NG",
-      title: socialTitle,
-      description,
-      publishedTime: term.createdAt,
-      modifiedTime: term.updatedAt,
-      section: "Glossary",
-      images,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description,
-      images: images.map((entry) => entry.url),
-    },
-  };
+  // "What is {term}?" gets " | Brigadely". The share image is the CMS's SEO
+  // image, or the site's default.
+  return buildMetadata({
+    path: `/glossary/${term.slug}`,
+    title: term.meta.title ?? `What is ${term.term}?`,
+    absoluteTitle: Boolean(term.meta.title),
+    description: term.meta.description ?? term.shortDefinition,
+    image: term.meta.image
+      ? {
+          url: term.meta.image.url,
+          alt: term.meta.image.alt,
+          ...(term.meta.image.width && term.meta.image.height
+            ? { width: term.meta.image.width, height: term.meta.image.height }
+            : {}),
+        }
+      : null,
+    type: "article",
+    article: { publishedTime: term.createdAt, modifiedTime: term.updatedAt, section: "Glossary" },
+  });
 }
 
 export default async function GlossaryTermPage({ params }: PageProps) {

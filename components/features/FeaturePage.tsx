@@ -10,7 +10,8 @@ import { TRUSTED_COMPANIES } from "@/content/customers";
 import { FEATURE_PAGES, GLOSSARY_GUIDES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_NAV_ITEMS, type FeatureSlug } from "@/content/navigation";
 import { publicFileExists } from "@/lib/public-files";
-import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
+
 import { cn } from "@/lib/utils";
 
 import FeatureCapabilities from "./FeatureCapabilities";
@@ -20,40 +21,22 @@ import FeatureImage from "./FeatureImage";
 import { DEEP_GREEN_BG, EYEBROW, FOCUS_RING, H2, ON_DARK_ACCENT, PANEL_WIDTH, SCREENSHOT_SIZES } from "./shared";
 
 /**
- * Metadata for a feature page. The page sets its own `openGraph`, which
- * replaces the root layout's (Next.js merges shallowly), so it always lists an
- * image: the page's own share image once that file exists, else the default.
+ * Metadata for a feature page: its briefed title (already ending in
+ * "| Brigadely") and description, and its own share image once that file
+ * exists, else the site default.
  */
 export function featureMetadata(slug: FeatureSlug): Metadata {
   const page = FEATURE_PAGES[slug];
-  const url = `${SITE_URL}/${slug}`;
   const { ogImage } = page;
-  const image = publicFileExists(ogImage.src)
-    ? { url: `${SITE_URL}${ogImage.src}`, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }
-    : DEFAULT_OG_IMAGE;
-
-  return {
-    // The briefed titles already end in "| Brigadely", so skip the layout's template.
-    title: { absolute: page.metaTitle },
+  return buildMetadata({
+    path: `/${slug}`,
+    title: page.metaTitle,
+    absoluteTitle: true,
     description: page.metaDescription,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      url,
-      siteName: "Brigadely",
-      locale: "en_NG",
-      title: page.metaTitle,
-      description: page.metaDescription,
-      images: [image],
-    },
-    // Without this, the root layout's Twitter title and description would apply.
-    twitter: {
-      card: "summary_large_image",
-      title: page.metaTitle,
-      description: page.metaDescription,
-      images: [image.url],
-    },
-  };
+    image: publicFileExists(ogImage.src)
+      ? { url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }
+      : null,
+  });
 }
 
 /**

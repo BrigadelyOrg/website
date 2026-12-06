@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/metadata";
 import React from "react";
 
-export const metadata = {
+export const metadata = buildMetadata({
+  path: "/terms",
   title: "Terms of Service",
-  alternates: { canonical: `${SITE_URL}/terms` },
-  description:
-    "Read Brigadely's Terms of Service to understand the conditions governing your use of our HR and payroll platform.",
-};
+  description: "The terms that govern your use of Brigadely's website and services.",
+});
 
 const sections = [
   {
