@@ -1,22 +1,31 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 
 import { JsonLd } from "@/components/JsonLd";
 import Cta from "@/components/cta/Cta";
 import FeatureFaqs from "@/components/features/FeatureFaqs";
-import { EYEBROW, FOCUS_RING, H2 } from "@/components/features/shared";
-import Emphasis from "@/components/pages/Emphasis";
+import { EYEBROW, H2, ON_DARK_ACCENT } from "@/components/features/shared";
+import CustomerQuote from "@/components/pages/CustomerQuote";
 import PreviewBanner from "@/components/pages/PreviewBanner";
-import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
-import { FEATURE_NAV, type FeatureSlug } from "@/content/navigation";
+import ProductPreview from "@/components/pages/solutions/ProductPreview";
+import {
+  HelpsBlocks,
+  HelpsGrid,
+  IndustryHero,
+  PartnerHero,
+  ProblemsColumns,
+  ProblemsList,
+  TeamHero,
+  type Help,
+} from "@/components/pages/solutions/SolutionSections";
+import WorkflowTabs from "@/components/pages/solutions/WorkflowTabs";
+import { GridBackdrop, INK_BAND, TrustedLogos } from "@/components/pages/styles";
+import { FEATURE_NAV, FEATURE_SLUGS, type FeatureSlug } from "@/content/navigation";
+import { toImage } from "@/lib/blog/queries";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
 import { getSolution } from "@/lib/pages/queries";
 import { findRedirect } from "@/lib/redirects";
-import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/payload-types";
@@ -31,20 +40,37 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { isEnabled: preview } = await draftMode();
   const page = await getSolution(slug, preview);
   if (!page) return { title: "Page not found", robots: ROBOTS_NOINDEX };
+  // The hero photo's 1200 × 630 crop, when it has one, is the share image.
+  const og = toImage(page.hero.image)?.og;
   return buildMetadata({
     path: `/solutions/${page.slug}`,
     title: page.meta?.title || page.title,
     absoluteTitle: Boolean(page.meta?.title),
     description: page.meta?.description || page.hero.body,
+    image: og ? { url: og.url, width: og.width, height: og.height, alt: toImage(page.hero.image)?.alt ?? page.title } : undefined,
     noindex: page.status !== "published",
   });
 }
 
-/** A case study's quote, only if it is published and the customer approved it. */
+/** A testimonial, only if it is published and the customer approved it. */
 function approvedQuote(proof: number | CaseStudy | null | undefined): CaseStudy | null {
   return typeof proof === "object" && proof && proof.status === "published" && proof.approved ? proof : null;
 }
 
+const isFeatureSlug = (value: unknown): value is FeatureSlug => FEATURE_SLUGS.includes(value as FeatureSlug);
+
+/**
+ * An industry, team or partner page (Phase E of the SEO brief), problem-led.
+ * The CMS picks one of three designs (`layout`):
+ * - industry: photo hero with the ledger over it, numbered problems, and a
+ *   dark band where each way Brigadely helps is a tab with its product's drawing;
+ * - team: a wide dark photo hero, the problems in columns, and a large section
+ *   for each way Brigadely helps;
+ * - partner: a centred hero over a wide photo with the firm's clients, the
+ *   problems in columns, and a dark grid of how Brigadely helps.
+ * Every design then has an approved testimonial (or nothing), FAQs and the
+ * closing call to action.
+ */
 export default async function SolutionPage({ params }: PageProps) {
   const { slug } = await params;
   const { isEnabled: preview } = await draftMode();
@@ -56,7 +82,19 @@ export default async function SolutionPage({ params }: PageProps) {
   }
 
   const path = `/solutions/${page.slug}`;
+  const layout = page.layout ?? "industry";
   const quote = approvedQuote(page.proof);
+  const heroImage = toImage(page.hero.image);
+  const problems = page.problems ?? [];
+  const helps: Help[] = (page.helps ?? []).map((item) => ({
+    id: item.id,
+    title: item.title,
+    body: item.body,
+    label: item.label,
+    product: isFeatureSlug(item.product) ? item.product : null,
+    image: toImage(item.image),
+  }));
+  const products = [...new Set(helps.map((item) => item.product).filter((p): p is FeatureSlug => p !== null))];
   const faqs = (page.faqs ?? []).map(({ question, answer }) => ({ question, answer }));
   const faqSchema = faqs.length
     ? {
@@ -72,106 +110,57 @@ export default async function SolutionPage({ params }: PageProps) {
       <JsonLd data={breadcrumbSchema([{ name: page.title, path }])} />
       {faqSchema && <JsonLd data={faqSchema} />}
 
-      {/* 1. Problem-led hero */}
-      <section className="bg-[#F4EFE4] px-6 pb-20 pt-32 lg:pt-40">
-        <div className="mx-auto max-w-4xl">
-          <nav aria-label="Breadcrumb" className="font-sans text-sm text-gray-600">
-            <Link href="/" className={cn("rounded-sm hover:text-primary-dark", FOCUS_RING)}>Home</Link>
-            <span aria-hidden="true" className="mx-2">›</span>
-            <span aria-current="page" className="text-[#111111]">{page.title}</span>
-          </nav>
-          {page.hero.eyebrow && <p className={cn(EYEBROW, "mt-10 text-primary-dark")}>{page.hero.eyebrow}</p>}
-          <h1 className="mt-5 text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] md:text-6xl">
-            <Emphasis text={page.hero.heading} emphasis={page.hero.emphasis} />
-          </h1>
-          <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-gray-600">{page.hero.body}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={cn("rounded-full bg-primary px-7 py-4 font-sans text-sm font-semibold text-white hover:bg-primary-dark", FOCUS_RING)}>
-              {TRIAL_CTA}
-            </Link>
-            <Link href="/book-a-demo" className={cn("rounded-full border border-[#111111]/20 px-7 py-4 font-sans text-sm font-semibold text-[#111111] hover:border-[#111111]/50", FOCUS_RING)}>
-              Book a demo
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero */}
+      {layout === "team" && <TeamHero title={page.title} hero={page.hero} image={heroImage} product={products[0] ?? null} />}
+      {layout === "partner" && <PartnerHero title={page.title} hero={page.hero} image={heroImage} />}
+      {layout === "industry" && <IndustryHero title={page.title} hero={page.hero} image={heroImage} products={products} />}
 
       {/* 2. Confirmed customer logos only */}
-      <div className="border-b border-gray-100 px-6 py-10">
-        <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">{TRUSTED_HEADING}</p>
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
-          {TRUSTED_COMPANIES.map((company) => (
-            <li key={company.name}>
-              <Image src={company.src} alt={company.alt} width={company.width} height={company.height} sizes="160px" className="h-8 w-auto object-contain opacity-60 grayscale" />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <TrustedLogos className="border-b border-gray-100" />
 
       {/* 3. The problems */}
-      {(page.problems?.length ?? 0) > 0 && (
-        <section aria-labelledby="problems-heading" className="px-6 py-24">
-          <div className="mx-auto max-w-6xl">
-            <h2 id="problems-heading" className={cn(H2, "max-w-2xl text-[#111111]")}>
-              What gets in the <span className="text-primary">way.</span>
+      {problems.length > 0 &&
+        (layout === "industry" ? <ProblemsList problems={problems} /> : <ProblemsColumns problems={problems} />)}
+
+      {/* 4. How Brigadely helps */}
+      {helps.length > 0 && layout === "team" && <HelpsBlocks helps={helps} />}
+      {helps.length > 0 && layout === "partner" && <HelpsGrid helps={helps} />}
+      {helps.length > 0 && layout === "industry" && (
+        <section aria-labelledby="helps-heading" className={cn("relative overflow-hidden px-6 py-24 md:py-28", INK_BAND)}>
+          <GridBackdrop tone="dark" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-24 h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-[130px]" />
+          <div className="relative mx-auto max-w-6xl">
+            <p className={cn(EYEBROW, ON_DARK_ACCENT)}>How it works</p>
+            <h2 id="helps-heading" className={cn(H2, "mt-5 max-w-2xl text-white")}>
+              How Brigadely <span className={ON_DARK_ACCENT}>helps.</span>
             </h2>
-            <ul className="mt-12 grid gap-4 md:grid-cols-3">
-              {page.problems!.map((problem) => (
-                <li key={problem.id ?? problem.title} className="rounded-3xl border border-gray-200 p-7">
-                  <h3 className="font-sans text-lg font-bold text-[#111111]">{problem.title}</h3>
-                  <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">{problem.body}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-14">
+              <WorkflowTabs
+                tabs={helps.map((item, index) => ({
+                  key: item.id ?? `${index}`,
+                  title: item.title,
+                  body: item.body,
+                  link: item.product ? { href: FEATURE_NAV[item.product].href, label: `See ${FEATURE_NAV[item.product].name}` } : null,
+                  preview: <ProductPreview product={item.product} />,
+                }))}
+              />
+            </div>
           </div>
         </section>
       )}
 
-      {/* 4. How Brigadely helps, each tied to its product page */}
-      {(page.helps?.length ?? 0) > 0 && (
-        <section aria-labelledby="helps-heading" className="bg-[#F4EFE4] px-6 py-24">
-          <div className="mx-auto max-w-6xl">
-            <h2 id="helps-heading" className={cn(H2, "max-w-2xl text-[#111111]")}>
-              How Brigadely <span className="text-primary">helps.</span>
-            </h2>
-            <ul className="mt-12 grid gap-4 md:grid-cols-2">
-              {page.helps!.map((item) => {
-                const product = item.product ? FEATURE_NAV[item.product as FeatureSlug] : null;
-                return (
-                  <li key={item.id ?? item.title} className="flex flex-col rounded-3xl bg-white p-7">
-                    <h3 className="font-sans text-lg font-bold text-[#111111]">{item.title}</h3>
-                    <p className="mt-3 flex-1 font-sans text-[15px] leading-relaxed text-gray-600">{item.body}</p>
-                    {product && (
-                      <Link href={product.href} className={cn("mt-5 inline-flex items-center gap-1.5 self-start rounded-sm font-sans text-sm font-semibold text-primary hover:underline", FOCUS_RING)}>
-                        See {product.name} <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                      </Link>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* 5. Proof: a real, approved customer quote, or nothing */}
+      {/* 5. What our customers say about us: an approved testimonial, or nothing */}
       {quote && (
-        <section aria-label="Customer quote" className="px-6 py-20">
-          <figure className="mx-auto max-w-3xl text-center">
-            <blockquote className="font-sans text-2xl font-semibold leading-snug text-[#111111]">&ldquo;{quote.quote}&rdquo;</blockquote>
-            <figcaption className="mt-6 font-sans text-sm text-gray-600">
-              <span className="font-semibold text-[#111111]">{quote.quoteAuthor}</span>
-              {[quote.quoteRole, quote.customer].filter(Boolean).map((part) => `, ${part}`).join("")}
-            </figcaption>
-          </figure>
-        </section>
+        <CustomerQuote
+          quote={{ quote: quote.quote, author: quote.quoteAuthor, role: quote.quoteRole, customer: quote.customer, logo: toImage(quote.logo) }}
+        />
       )}
 
       {/* 6. FAQ */}
       {faqs.length > 0 && (
-        <section aria-labelledby="faq-heading" className="px-6 py-24">
+        <section aria-labelledby="faq-heading" className="px-6 py-24 md:py-28">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div>
+            <div className="lg:sticky lg:top-28 lg:self-start">
               <p className={cn(EYEBROW, "text-primary-dark")}>FAQ</p>
               <h2 id="faq-heading" className={cn(H2, "mt-5 text-[#111111]")}>
                 Frequently asked <span className="text-primary">questions.</span>
@@ -183,13 +172,14 @@ export default async function SolutionPage({ params }: PageProps) {
       )}
 
       {/* 7. Closing call to action */}
-      <div className="px-6 pb-24">
+      <div className={cn("px-3 pb-6 lg:px-4", faqs.length === 0 && "pt-24")}>
         <Cta
           stage={page.cta?.stage ?? "decision"}
           heading={page.cta?.heading}
           body={page.cta?.body}
           placement="solution-end"
-          className="mx-auto max-w-6xl"
+          tone="dark"
+          className="mx-auto max-w-[88rem]"
         />
       </div>
     </main>

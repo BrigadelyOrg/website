@@ -1,23 +1,25 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
 import {
-  FEATURE_NAV_ITEMS,
+  PLATFORM_GROUPS,
   PLATFORM_MENU,
-  RESOURCE_NAV,
+  RESOURCE_GROUPS,
   SECTION_NAV,
+  type NavGroup,
   type NavItem,
 } from "@/content/navigation";
 
-type MenuId = "platform" | "resources";
+type MenuId = "platform" | "who" | "resources";
 
 const PANEL_IDS: Record<MenuId, string> = {
   platform: "nav-platform-menu",
+  who: "nav-who-menu",
   resources: "nav-resources-menu",
 };
 
@@ -29,53 +31,132 @@ const isCurrentPath = (pathname: string, href: string) =>
 
 /**
  * Menus stay in the DOM when closed (hidden with CSS `visibility`, not
- * unmounted), so every page's server-rendered HTML links to all six feature
- * pages. `invisible` also takes closed links out of the tab order.
+ * unmounted), so every page's server-rendered HTML links to every page in
+ * them. `invisible` also takes closed links out of the tab order.
  */
 const panelState = (open: boolean) =>
   open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0";
 
 const PANEL_MOTION = "transition-[opacity,transform,visibility] duration-150 motion-reduce:transition-none";
 
+/** A wide panel, positioned against the header bar (Header.jsx), not its button. */
+const WIDE_PANEL = `pointer-events-none absolute inset-x-0 top-full whitespace-normal px-3 pt-2 ${PANEL_MOTION}`;
+const PANEL_CARD =
+  "pointer-events-auto mx-auto max-w-6xl overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)]";
+
 function MenuLink({ item, pathname, onNavigate }: { item: NavItem; pathname: string; onNavigate: () => void }) {
-  const Icon = item.icon;
   const current = isCurrentPath(pathname, item.href);
   return (
     <Link
       href={item.href}
       onClick={onNavigate}
       aria-current={current ? "page" : undefined}
-      className={`group flex items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-gray-50 ${FOCUS_RING}`}
+      className={`group block rounded-lg px-3 py-2.5 transition-colors hover:bg-[#F4EFE4]/70 ${FOCUS_RING}`}
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-mint text-primary">
-        <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.25} />
+      <span
+        className={`block font-sans text-[15px] font-semibold leading-snug transition-colors group-hover:text-primary-dark ${
+          current ? "text-primary-dark" : "text-[#111111]"
+        }`}
+      >
+        {item.name}
       </span>
-      <span className="min-w-0">
-        <span
-          className={`block font-sans text-sm font-bold transition-colors group-hover:text-primary ${
-            current ? "text-primary" : "text-[#111111]"
-          }`}
-        >
-          {item.name}
-        </span>
-        <span className="mt-0.5 block font-sans text-[13px] leading-snug text-gray-500">{item.subtitle}</span>
-      </span>
+      {item.subtitle && <span className="mt-0.5 block font-sans text-[13px] leading-snug text-gray-600">{item.subtitle}</span>}
     </Link>
   );
 }
 
+/** One column of a menu: an uppercase heading over a hairline, then its links. */
+function MenuColumn({ group, pathname, onNavigate }: { group: NavGroup; pathname: string; onNavigate: () => void }) {
+  const headingId = useId();
+  return (
+    <div className="min-w-0">
+      <p
+        id={headingId}
+        className="mx-3 border-b border-gray-200 pb-3 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-gray-600"
+      >
+        {group.heading}
+      </p>
+      <ul aria-labelledby={headingId} className="mt-2 space-y-0.5">
+        {group.items.map((item) => (
+          <li key={item.href}>
+            <MenuLink item={item} pathname={pathname} onNavigate={onNavigate} />
+          </li>
+        ))}
+      </ul>
+      {group.link && (
+        <Link
+          href={group.link.href}
+          onClick={onNavigate}
+          className={`mx-3 mt-2 inline-flex items-center gap-1.5 rounded-sm font-sans text-sm font-semibold text-primary-dark hover:underline ${FOCUS_RING}`}
+        >
+          {group.link.label} <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </div>
+  );
+}
+
+/** The strip along the bottom of a wide panel: a few shortcuts and a Close button. */
+function PanelFooter({
+  links,
+  onNavigate,
+  onClose,
+}: {
+  links: readonly { label: string; href: string }[];
+  onNavigate: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-6 bg-[#F4EFE4] px-8 py-3.5">
+      <ul className="flex items-center divide-x divide-[#111111]/15">
+        {links.map((link) => (
+          <li key={link.href} className="px-4 first:pl-0">
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              className={`rounded-sm font-sans text-[13px] font-semibold text-[#111111] hover:text-primary-dark ${FOCUS_RING}`}
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={onClose}
+        className={`inline-flex items-center gap-1.5 rounded-sm font-sans text-[13px] font-semibold text-[#111111] hover:text-primary-dark ${FOCUS_RING}`}
+      >
+        <X aria-hidden="true" className="h-4 w-4" strokeWidth={2.25} />
+        Close
+      </button>
+    </div>
+  );
+}
+
+const PLATFORM_FOOTER = [
+  { label: "See how it works", href: "/#how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Book a demo", href: "/book-a-demo" },
+];
+const WHO_FOOTER = [
+  { label: "Book a demo", href: "/book-a-demo" },
+  { label: "Pricing", href: "/pricing" },
+];
+
 /**
- * Desktop navigation: "The Platform" mega-menu, the top-level links (home page sections and Pricing)
- * and the "Resources" dropdown. Each menu is a disclosure: a <button> with
- * `aria-expanded`/`aria-controls` that opens and closes with Enter or Space.
- * Escape closes it and returns focus to its button; a click outside, or
- * tabbing out of it, closes it too.
+ * Desktop navigation: "The Platform", "Who it's for" (from the CMS, when it
+ * has published pages) and "Resources" menus, and the top-level links. Each
+ * menu is a disclosure: a <button> with `aria-expanded`/`aria-controls` that
+ * opens and closes with Enter or Space. Escape closes it and returns focus to
+ * its button; a click outside, tabbing out of it, or its Close button closes
+ * it too.
  */
-const Nav = () => {
+const Nav = ({ solutionGroups = [] }: { solutionGroups?: readonly NavGroup[] }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState<MenuId | null>(null);
   const navRef = useRef<HTMLElement>(null);
-  const triggers = useRef<Record<MenuId, HTMLButtonElement | null>>({ platform: null, resources: null });
+  const triggers = useRef<Record<MenuId, HTMLButtonElement | null>>({ platform: null, who: null, resources: null });
+  const hasWhoMenu = solutionGroups.length > 0;
 
   useEffect(() => {
     if (!open) return;
@@ -97,6 +178,11 @@ const Nav = () => {
 
   const toggle = (menu: MenuId) => setOpen((current) => (current === menu ? null : menu));
   const closeMenus = () => setOpen(null);
+  /** The Close button: close, and put focus back on the menu's button. */
+  const closeAndReturn = (menu: MenuId) => () => {
+    setOpen(null);
+    triggers.current[menu]?.focus();
+  };
 
   /** Focus moved to something outside this menu (e.g. Tab past its last link). */
   const closeOnFocusOut = (menu: MenuId) => (event: FocusEvent<HTMLLIElement>) => {
@@ -104,9 +190,9 @@ const Nav = () => {
     if (next && !event.currentTarget.contains(next)) setOpen((current) => (current === menu ? null : current));
   };
 
-  const trigger = (menu: MenuId, label: string, items: readonly NavItem[]) => {
+  const trigger = (menu: MenuId, label: string, groups: readonly NavGroup[]) => {
     const expanded = open === menu;
-    const inSection = items.some((item) => isCurrentPath(pathname, item.href));
+    const inSection = groups.some((group) => group.items.some((item) => isCurrentPath(pathname, item.href)));
     return (
       <button
         ref={(element) => {
@@ -130,53 +216,63 @@ const Nav = () => {
     );
   };
 
+  // With the CMS menu, "Who it's for" becomes a menu instead of a link to the home page section.
+  const sectionLinks = hasWhoMenu ? SECTION_NAV.filter((link) => link.href !== "/#who") : SECTION_NAV;
+
   return (
     <nav ref={navRef} aria-label="Main">
       {/* nowrap keeps each top-level label on one line; the menus below reset it so their text wraps. */}
       <ul className="flex items-center gap-5 whitespace-nowrap xl:gap-7">
-        {/* The Platform: positioned against the header bar (Header.jsx), not this item. */}
+        {/* The Platform */}
         <li onBlur={closeOnFocusOut("platform")}>
-          {trigger("platform", PLATFORM_MENU.heading, FEATURE_NAV_ITEMS)}
-          <div
-            id={PANEL_IDS.platform}
-            className={`pointer-events-none absolute inset-x-0 top-full whitespace-normal px-3 pt-2 ${PANEL_MOTION} ${panelState(open === "platform")}`}
-          >
-            <div className="pointer-events-auto mx-auto grid max-w-6xl grid-cols-[17rem_1fr] gap-2 rounded-2xl border border-gray-100 bg-white p-2 shadow-[0_24px_64px_-24px_rgba(17,17,17,0.28)] xl:grid-cols-[19rem_1fr]">
-              <div className="flex flex-col rounded-xl bg-[#F4EFE4] p-6">
-                <p className="font-sans text-base font-black tracking-[-0.01em] text-[#111111]">
-                  {PLATFORM_MENU.heading}
-                </p>
-                <p className="mt-2 font-sans text-[13px] leading-relaxed text-gray-600">{PLATFORM_MENU.subtext}</p>
-                <div className="mt-5 rounded-lg bg-white/70 p-3">
-                  <Image
-                    src={PLATFORM_MENU.preview.src}
-                    alt={PLATFORM_MENU.preview.alt}
-                    width={PLATFORM_MENU.preview.width}
-                    height={PLATFORM_MENU.preview.height}
-                    sizes="200px"
-                    className="mx-auto h-32 w-auto"
-                  />
+          {trigger("platform", PLATFORM_MENU.heading, PLATFORM_GROUPS)}
+          <div id={PANEL_IDS.platform} className={`${WIDE_PANEL} ${panelState(open === "platform")}`}>
+            <div className={PANEL_CARD}>
+              <div className="grid grid-cols-[17rem_1fr_1fr] gap-8 p-8 xl:grid-cols-[19rem_1fr_1fr]">
+                <div className="flex flex-col rounded-xl bg-[#F4EFE4] p-6">
+                  <p className="font-sans text-base font-black tracking-[-0.01em] text-[#111111]">{PLATFORM_MENU.heading}</p>
+                  <p className="mt-2 font-sans text-[13px] leading-relaxed text-gray-600">{PLATFORM_MENU.subtext}</p>
+                  <div className="mt-5 rounded-lg bg-white/70 p-3">
+                    <Image
+                      src={PLATFORM_MENU.preview.src}
+                      alt={PLATFORM_MENU.preview.alt}
+                      width={PLATFORM_MENU.preview.width}
+                      height={PLATFORM_MENU.preview.height}
+                      sizes="200px"
+                      className="mx-auto h-28 w-auto"
+                    />
+                  </div>
                 </div>
-                <Link
-                  href={PLATFORM_MENU.link.href}
-                  onClick={closeMenus}
-                  className={`mt-5 inline-flex items-center gap-1.5 self-start rounded-sm font-sans text-sm font-semibold text-primary transition-colors hover:text-primary-dark ${FOCUS_RING}`}
-                >
-                  {PLATFORM_MENU.link.label} <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-              <ul className="grid grid-cols-2 content-center gap-x-2 gap-y-3 p-4">
-                {FEATURE_NAV_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <MenuLink item={item} pathname={pathname} onNavigate={closeMenus} />
-                  </li>
+                {PLATFORM_GROUPS.map((group) => (
+                  <MenuColumn key={group.heading} group={group} pathname={pathname} onNavigate={closeMenus} />
                 ))}
-              </ul>
+              </div>
+              <PanelFooter links={PLATFORM_FOOTER} onNavigate={closeMenus} onClose={closeAndReturn("platform")} />
             </div>
           </div>
         </li>
 
-        {SECTION_NAV.map((link) => {
+        {/* Who it's for: groups and pages from Pages → Who it's for menu in the CMS */}
+        {hasWhoMenu && (
+          <li onBlur={closeOnFocusOut("who")}>
+            {trigger("who", "Who it's for", solutionGroups)}
+            <div id={PANEL_IDS.who} className={`${WIDE_PANEL} ${panelState(open === "who")}`}>
+              <div className={PANEL_CARD}>
+                <div
+                  className="grid gap-8 p-8"
+                  style={{ gridTemplateColumns: `repeat(${Math.max(solutionGroups.length, 3)}, minmax(0, 1fr))` }}
+                >
+                  {solutionGroups.map((group) => (
+                    <MenuColumn key={group.heading} group={group} pathname={pathname} onNavigate={closeMenus} />
+                  ))}
+                </div>
+                <PanelFooter links={WHO_FOOTER} onNavigate={closeMenus} onClose={closeAndReturn("who")} />
+              </div>
+            </div>
+          </li>
+        )}
+
+        {sectionLinks.map((link) => {
           // Current page: the same dark text as a menu button whose section you're in.
           const current = isCurrentPath(pathname, link.href);
           return (
@@ -194,19 +290,18 @@ const Nav = () => {
           );
         })}
 
+        {/* Resources: Learn and Tools */}
         <li className="relative" onBlur={closeOnFocusOut("resources")}>
-          {trigger("resources", "Resources", RESOURCE_NAV)}
+          {trigger("resources", "Resources", RESOURCE_GROUPS)}
           <div
             id={PANEL_IDS.resources}
-            className={`absolute left-1/2 top-full w-80 -translate-x-1/2 whitespace-normal pt-7 ${PANEL_MOTION} ${panelState(open === "resources")}`}
+            className={`absolute right-0 top-full w-[36rem] whitespace-normal pt-7 xl:left-1/2 xl:right-auto xl:-translate-x-1/2 ${PANEL_MOTION} ${panelState(open === "resources")}`}
           >
-            <ul className="space-y-1 rounded-2xl border border-gray-100 bg-white p-2 shadow-[0_24px_64px_-24px_rgba(17,17,17,0.28)]">
-              {RESOURCE_NAV.map((item) => (
-                <li key={item.href}>
-                  <MenuLink item={item} pathname={pathname} onNavigate={closeMenus} />
-                </li>
+            <div className="grid grid-cols-2 gap-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_32px_80px_-32px_rgba(17,17,17,0.35)]">
+              {RESOURCE_GROUPS.map((group) => (
+                <MenuColumn key={group.heading} group={group} pathname={pathname} onNavigate={closeMenus} />
               ))}
-            </ul>
+            </div>
           </div>
         </li>
       </ul>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BlogCTA from "@/components/blog/BlogCTA";
+import { GridBackdrop } from "@/components/pages/styles";
 import BlogIndex from "@/components/blog/BlogIndex";
 import { categoriesWithPosts, getPublishedPosts } from "@/lib/blog/queries";
 import { buildMetadata } from "@/lib/metadata";
@@ -22,11 +23,10 @@ export default async function BlogPage() {
 
   return (
     <main>
-      <section className="bg-[#F4EFE4] px-6 pb-16 pt-32 md:pb-20 lg:pt-36">
-        <div className="mx-auto max-w-6xl">
-          <span className="inline-flex items-center rounded-full bg-[#e0f3ec] px-3 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">
-            Our Blog
-          </span>
+      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-16 pt-32 md:pb-20 lg:pt-40">
+        <GridBackdrop />
+        <div className="relative mx-auto max-w-6xl">
+          <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-primary-dark">Our blog</p>
           <h1 className="mt-6 max-w-3xl font-sans text-5xl font-black leading-[0.93] tracking-[-0.03em] text-[#111111] md:text-6xl lg:text-7xl">
             Resources and <span className="text-[#0a8754]">insights.</span>
           </h1>
@@ -60,7 +60,7 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      <BlogCTA className="pb-24 pt-20 md:pt-28" />
+      <BlogCTA className="pb-6 pt-20 md:pt-28" />
     </main>
   );
 }

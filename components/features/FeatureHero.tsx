@@ -1,10 +1,10 @@
-import { Check } from "lucide-react";
 import Link from "next/link";
 
-import CalendlyButton from "@/components/CalendlyButton";
+import DemoLink from "@/components/cta/DemoLink";
 import type { FeaturePageContent } from "@/content/featurePages";
 import type { NavItem } from "@/content/navigation";
 import { SIGNUP_URL, TRIAL_CTA, TRIAL_DAYS } from "@/lib/site";
+import { GridBackdrop } from "@/components/pages/styles";
 import { cn } from "@/lib/utils";
 
 import FeatureImage from "./FeatureImage";
@@ -35,19 +35,10 @@ export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
   const layout = page.heroLayout;
   const dark = layout === "dark";
   const centered = layout === "centered";
-  const Icon = navItem.icon;
-
   const copy = (
     <>
-      <p
-        className={cn(
-          EYEBROW,
-          "inline-flex items-center gap-2 rounded-full px-3.5 py-2",
-          dark ? `bg-white/10 ${ON_DARK_ACCENT}` : "bg-white text-primary",
-          centered ? "self-center" : "self-start",
-        )}
-      >
-        <Icon aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.5} />
+      <p className={cn(EYEBROW, dark ? ON_DARK_ACCENT : "text-primary-dark", centered ? "self-center" : "self-start")}>
+        <span className="sr-only">{navItem.name}: </span>
         {page.eyebrow}
       </p>
       <h1
@@ -79,9 +70,9 @@ export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
         >
           {TRIAL_CTA}
         </Link>
-        <CalendlyButton
+        <DemoLink
           className={cn(
-            "cursor-pointer rounded-full border px-8 py-4 font-sans text-sm font-semibold transition duration-200",
+            "rounded-full border px-8 py-4 font-sans text-sm font-semibold transition duration-200",
             dark
               ? "border-white/30 bg-transparent text-white hover:border-white/60"
               : "border-[#111111]/20 bg-white/60 text-[#111111] hover:border-[#111111]/50 hover:bg-white",
@@ -98,7 +89,9 @@ export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
       >
         {REASSURANCE.map((point) => (
           <li key={point} className="flex items-center gap-1.5">
-            <Check aria-hidden="true" className={cn("h-4 w-4", dark ? ON_DARK_ACCENT : "text-primary")} strokeWidth={2.5} />
+            <svg viewBox="0 0 16 16" aria-hidden="true" className={cn("h-3.5 w-3.5", dark ? ON_DARK_ACCENT : "text-primary")} fill="none">
+              <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             {point}
           </li>
         ))}
@@ -110,8 +103,9 @@ export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
     // Copy centred on bone, the image below it at the slot's own shape (16:10).
     return (
       <section className="px-3 pt-[5.75rem] lg:px-4 lg:pt-24">
-        <div className={cn(PANEL_WIDTH, "rounded-[28px] bg-[#F4EFE4] px-3 pb-3 pt-14 sm:px-10 sm:pb-10 sm:pt-20")}>
-          <div className="mx-auto flex max-w-3xl flex-col items-center px-3 text-center sm:px-0">{copy}</div>
+        <div className={cn(PANEL_WIDTH, "relative overflow-hidden rounded-[28px] bg-[#F4EFE4] px-3 pb-3 pt-14 sm:px-10 sm:pb-10 sm:pt-20")}>
+          <GridBackdrop />
+          <div className="relative mx-auto flex max-w-3xl flex-col items-center px-3 text-center sm:px-0">{copy}</div>
           <FeatureImage
             {...page.heroImage}
             priority
@@ -130,11 +124,12 @@ export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
       <div className={cn(PANEL_WIDTH, "grid gap-3", reversed ? "lg:grid-cols-[1fr_1.15fr]" : "lg:grid-cols-[1.15fr_1fr]")}>
         <div
           className={cn(
-            "flex flex-col justify-center rounded-[28px] px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-14 xl:px-16 xl:py-20",
+            "relative flex flex-col justify-center overflow-hidden rounded-[28px] px-6 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-14 xl:px-16 xl:py-20",
             dark ? DARK_BG : "bg-[#F4EFE4]",
           )}
         >
-          {copy}
+          <GridBackdrop tone={dark ? "dark" : "light"} />
+          <div className="relative flex flex-col">{copy}</div>
         </div>
         {/*
           The image fills its panel: 4:5 on phones, square on tablets, and the

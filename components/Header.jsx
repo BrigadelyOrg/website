@@ -9,7 +9,8 @@ import MobileNav from "./MobileNav";
 import Image from "next/image";
 import { SIGNUP_URL } from "@/lib/site";
 
-const Header = () => {
+/** `solutionGroups`: the CMS "Who it's for" menu, loaded by the layout (lib/pages/menu.ts). */
+const Header = ({ solutionGroups = [] }) => {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [scrolled, setScrolled] = useState(!isHomePage);
@@ -50,7 +51,7 @@ const Header = () => {
             {/* Desktop nav - centred. Rendered at every width (hidden with CSS below lg),
                 so the server HTML always carries the full menu for crawlers. */}
             <div className="hidden lg:flex flex-1 justify-center">
-              <Nav />
+              <Nav solutionGroups={solutionGroups} />
             </div>
 
             {/* Right side: Nigeria selector + CTA. The Nigeria label shows from xl:
@@ -72,7 +73,7 @@ const Header = () => {
 
             {/* Mobile menu */}
             <div className="lg:hidden">
-              <MobileNav />
+              <MobileNav solutionGroups={solutionGroups} />
             </div>
           </div>
         </div>

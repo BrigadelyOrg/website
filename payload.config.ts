@@ -21,6 +21,7 @@ import { Users } from "./cms/collections/Users";
 import { editor } from "./cms/editor";
 import { analyticsOverviewEndpoint } from "./cms/endpoints/analyticsOverview";
 import { ContentSettings } from "./cms/globals/ContentSettings";
+import { SolutionsMenu } from "./cms/globals/SolutionsMenu";
 import { generateDescription, generateTitle, generateURL } from "./cms/seo";
 import { migrations } from "./migrations";
 
@@ -66,7 +67,7 @@ export default buildConfig({
   },
   // Posts, Glossary, Promos, Case studies, Categories and Redirects share the sidebar's "Content" group.
   collections: [Posts, Glossary, Solutions, Comparisons, Promos, CaseStudies, Categories, Redirects, Media, Downloads, Users],
-  globals: [ContentSettings],
+  globals: [ContentSettings, SolutionsMenu],
   // GET /api/analytics/overview: GA4 + Search Console numbers for the dashboard (signed-in users only).
   endpoints: [analyticsOverviewEndpoint],
   editor,

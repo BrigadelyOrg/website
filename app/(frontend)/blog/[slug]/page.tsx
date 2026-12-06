@@ -31,6 +31,7 @@ import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_URL } from "@/lib/site";
 import { buildMetadata, ROBOTS_NOINDEX } from "@/lib/metadata";
 import { findRedirect } from "@/lib/redirects";
 import { cn } from "@/lib/utils";
+import { GridBackdrop } from "@/components/pages/styles";
 
 // Rendered per request from cached queries, so `next build` never needs the
 // database. Publishing in /admin expires the cache straight away.
@@ -193,8 +194,9 @@ export default async function BlogPostPage({ params }: PageProps) {
       {faqSchema && <JsonLd data={faqSchema} />}
 
       <article>
-        <header className="bg-[#F4EFE4] px-6 pb-14 pt-28 md:pb-20 lg:pt-32">
-          <div className="mx-auto max-w-7xl">
+        <header className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-14 pt-28 md:pb-20 lg:pt-32">
+          <GridBackdrop />
+          <div className="relative mx-auto max-w-7xl">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm">
                 <li>
@@ -337,7 +339,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
       </article>
 
-      <BlogCTA className="pb-20 pt-6 md:pt-10" />
+      <BlogCTA className="pb-6 pt-6 md:pt-10" />
 
       {/* Buyer-intent articles (a checkbox in the CMS): the phone trial bar and a one-time email prompt. */}
       {post.buyerIntent && (

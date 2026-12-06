@@ -149,7 +149,7 @@ const sections = [
           <li><span className="font-semibold text-gray-800">Security:</span> to detect fraud, unauthorised access, and protect the integrity of the platform</li>
           <li><span className="font-semibold text-gray-800">Communications:</span> to send product updates, billing notices, and support responses</li>
           <li><span className="font-semibold text-gray-800">Enquiries and demos:</span> to respond to your demo request and arrange a demo</li>
-          <li><span className="font-semibold text-gray-800">Marketing (with consent):</span> to send our newsletter, the downloads you request, and relevant product news, guides, and offers - you may unsubscribe at any time</li>
+          <li><span className="font-semibold text-gray-800">Marketing (with consent):</span> to send our newsletter, the downloads you request, and relevant product news, guides, and offers. Requesting a demo also adds you to our mailing list, as the demo form explains. You may unsubscribe at any time</li>
           <li><span className="font-semibold text-gray-800">How people find us:</span> to understand which pages, searches, and campaigns lead to enquiries and sign-ups</li>
           <li><span className="font-semibold text-gray-800">Analytics:</span> to understand usage patterns and improve product features using anonymised, aggregated data</li>
         </ul>

@@ -12,6 +12,7 @@ import {
   type GlossaryLetter,
 } from "@/lib/glossary/letters";
 import type { GlossaryTermLink } from "@/lib/glossary/types";
+import { GridBackdrop } from "@/components/pages/styles";
 import { cn } from "@/lib/utils";
 
 /** Terms shown per letter before "Show all". */
@@ -31,26 +32,10 @@ type GlossaryDirectoryProps = {
   terms: GlossaryTermLink[];
   /** From /glossary?q=…, e.g. the quick search on a term's page. */
   initialQuery?: string;
-  /** The hero's icon, heading and introduction, shown above the search box. */
+  /** The hero's eyebrow, heading and introduction, shown above the search box. */
   children: ReactNode;
 };
 
-/** Pale facets across the hero's corners, for depth. Decorative only. */
-function HeroFacets() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    >
-      <polygon points="0,0 13,0 0,46" fill="#FFFFFF" fillOpacity="0.45" />
-      <polygon points="0,64 5,100 0,100" fill="#FFFFFF" fillOpacity="0.45" />
-      <polygon points="74,0 100,0 100,100 97,100 93,19" fill="#FFFFFF" fillOpacity="0.45" />
-    </svg>
-  );
-}
 
 /**
  * The /glossary directory: a centred hero with instant search and the A–Z jump
@@ -106,7 +91,7 @@ export default function GlossaryDirectory({ terms, initialQuery = "", children }
   return (
     <>
       <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-16 pt-32 md:pb-20 lg:pt-40">
-        <HeroFacets />
+        <GridBackdrop />
         <div className="relative mx-auto max-w-5xl text-center">
           {children}
 

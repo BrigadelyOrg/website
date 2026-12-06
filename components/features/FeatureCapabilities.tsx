@@ -2,10 +2,13 @@ import type { Capability, CapabilitiesSection, Comparison, AuthorityRow } from "
 import { cn } from "@/lib/utils";
 import StatutoryCoverage from "@/components/StatutoryCoverage";
 
-import { DARK_BG, EYEBROW, EmphasisedText, H2, ON_DARK_ACCENT, TILE_STYLES, TILE_STYLES_ON_WHITE } from "./shared";
+import { DARK_BG, EYEBROW, EmphasisedText, H2 } from "./shared";
 
 const CARD_TINT = "bg-[#F4EFE4]/60";
-const STEP_LABEL = "font-sans text-sm font-semibold tabular-nums text-gray-500";
+const STEP_LABEL = "font-sans text-sm font-semibold tabular-nums text-gray-600";
+/** A step number in an ink square: the site's marker instead of icon tiles. */
+const NUMBER_BADGE =
+  "grid h-11 min-w-11 shrink-0 place-items-center rounded-xl bg-[#111111] px-2 font-sans text-sm font-bold tabular-nums text-white";
 
 const stepNumber = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -24,10 +27,10 @@ function Heading({ section, align }: { section: CapabilitiesSection; align: "cen
 function CompactCard({ card, index }: { card: Capability; index: number }) {
   return (
     <li className="flex flex-col rounded-2xl border border-gray-200 p-6">
-      <span className={cn("grid h-10 w-10 place-items-center rounded-xl", TILE_STYLES_ON_WHITE[index % TILE_STYLES_ON_WHITE.length])}>
-        <card.icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.25} />
+      <span aria-hidden="true" className={STEP_LABEL}>
+        {stepNumber(index)}
       </span>
-      <h3 className="mt-5 font-sans text-base font-bold leading-snug text-[#111111]">{card.title}</h3>
+      <h3 className="mt-4 font-sans text-base font-bold leading-snug text-[#111111]">{card.title}</h3>
       <p className="mt-2 font-sans text-sm leading-relaxed text-gray-600">{card.body}</p>
     </li>
   );
@@ -43,15 +46,12 @@ function Steps({ section }: { section: CapabilitiesSection }) {
         {cards.map((card, index) => (
           <li key={card.title} className="flex flex-col">
             <div className="flex items-center gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary font-sans text-sm font-bold text-white">
-                {index + 1}
-              </span>
+              <span className={NUMBER_BADGE}>{stepNumber(index)}</span>
               {/* Joins this step to the next one on wide screens. */}
               {index < cards.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-gray-200 xl:-mr-6 xl:block" />}
             </div>
             <div className={cn("mt-6 flex flex-1 flex-col rounded-3xl p-7", CARD_TINT)}>
-              <card.icon aria-hidden="true" className="h-5 w-5 text-primary" strokeWidth={2.25} />
-              <h3 className="mt-5 font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
+              <h3 className="font-sans text-lg font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
             </div>
           </li>
@@ -130,14 +130,6 @@ function ComparisonPanels({ section, comparison }: { section: CapabilitiesSectio
           return (
             <div key={column.label} className={cn("rounded-3xl p-8 md:p-10", dark ? `${DARK_BG} text-white` : CARD_TINT)}>
               <div className="flex items-center gap-4">
-                <span
-                  className={cn(
-                    "grid h-12 w-12 place-items-center rounded-2xl",
-                    dark ? `bg-white/10 ${ON_DARK_ACCENT}` : "bg-white text-primary",
-                  )}
-                >
-                  <column.icon aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
-                </span>
                 <h3 className={cn("font-sans text-3xl font-black tracking-[-0.03em]", dark ? "text-white" : "text-[#111111]")}>
                   {column.label}
                 </h3>
@@ -179,8 +171,8 @@ function Bento({ section }: { section: CapabilitiesSection }) {
           if (index === 0) {
             return (
               <li key={card.title} className="flex flex-col justify-between rounded-3xl bg-brand-mint p-8 md:col-span-2 md:row-span-2 md:p-12">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white text-primary">
-                  <card.icon aria-hidden="true" className="h-6 w-6" strokeWidth={2.25} />
+                <span aria-hidden="true" className="font-sans text-6xl font-black leading-none tracking-[-0.05em] tabular-nums text-primary-dark">
+                  {stepNumber(index)}
                 </span>
                 <div className="mt-14">
                   <h3 className="font-sans text-2xl font-black leading-tight tracking-[-0.03em] text-[#111111] md:text-4xl">
@@ -197,10 +189,10 @@ function Bento({ section }: { section: CapabilitiesSection }) {
                 key={card.title}
                 className={cn(DARK_BG, "rounded-3xl p-8 text-white md:col-span-3 md:flex md:items-center md:gap-10 md:p-10")}
               >
-                <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10", ON_DARK_ACCENT)}>
-                  <card.icon aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
+                <span aria-hidden="true" className="font-sans text-sm font-bold tabular-nums text-[#7DD3A8]">
+                  {stepNumber(index)}
                 </span>
-                <h3 className="mt-6 font-sans text-xl font-bold leading-snug tracking-[-0.01em] md:mt-0 md:w-72 md:shrink-0">
+                <h3 className="mt-4 font-sans text-xl font-bold leading-snug tracking-[-0.01em] md:mt-0 md:w-72 md:shrink-0">
                   {card.title}
                 </h3>
                 <p className="mt-3 font-sans text-[15px] leading-relaxed text-white/70 md:mt-0">{card.body}</p>
@@ -209,10 +201,10 @@ function Bento({ section }: { section: CapabilitiesSection }) {
           }
           return (
             <li key={card.title} className={cn("flex flex-col rounded-3xl p-8", CARD_TINT)}>
-              <span className={cn("grid h-12 w-12 place-items-center rounded-2xl", TILE_STYLES[index % TILE_STYLES.length])}>
-                <card.icon aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
+              <span aria-hidden="true" className={STEP_LABEL}>
+                {stepNumber(index)}
               </span>
-              <h3 className="mt-8 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
+              <h3 className="mt-6 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>
               <p className="mt-3 font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
             </li>
           );
@@ -234,14 +226,11 @@ function Checklist({ section }: { section: CapabilitiesSection }) {
         {cards.map((card, index) => (
           <li key={card.title} className="flex gap-6">
             <div className="flex flex-col items-center">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary text-white">
-                <card.icon aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
-              </span>
+              <span className={NUMBER_BADGE}>{stepNumber(index)}</span>
               {index < cards.length - 1 && <span aria-hidden="true" className="mt-3 w-px flex-1 bg-gray-200" />}
             </div>
             <div className={index < cards.length - 1 ? "pb-12" : undefined}>
-              <p className={cn(STEP_LABEL, "pt-1")}>{stepNumber(index)}</p>
-              <h3 className="mt-1 font-sans text-xl font-bold leading-snug tracking-[-0.02em] text-[#111111] md:text-2xl">
+              <h3 className="pt-2 font-sans text-xl font-bold leading-snug tracking-[-0.02em] text-[#111111] md:text-2xl">
                 {card.title}
               </h3>
               <p className="mt-3 max-w-xl font-sans text-[15px] leading-relaxed text-gray-600">{card.body}</p>
@@ -270,13 +259,9 @@ function Lifecycle({ section }: { section: CapabilitiesSection }) {
             )}
           >
             <span
-              className={cn(
-                DARK_BG,
-                "absolute left-0 top-7 grid h-12 w-12 place-items-center rounded-full border-4 border-white text-white md:left-1/2 md:-translate-x-1/2",
-              )}
-            >
-              <card.icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.25} />
-            </span>
+              aria-hidden="true"
+              className="absolute left-[1.125rem] top-9 h-3.5 w-3.5 rounded-full bg-primary ring-[6px] ring-white md:left-1/2 md:-translate-x-1/2"
+            />
             <div className={cn("rounded-3xl p-8", CARD_TINT, index % 2 === 1 ? "md:col-start-2" : "md:col-start-1")}>
               <p className={STEP_LABEL}>Stage {stepNumber(index)}</p>
               <h3 className="mt-2 font-sans text-xl font-bold leading-snug tracking-[-0.01em] text-[#111111]">{card.title}</h3>

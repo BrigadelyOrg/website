@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ROBOTS_INDEX } from "@/lib/metadata";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
+import { getSolutionsMenu } from "@/lib/pages/menu";
 import AnalyticsLoader from "@/components/consent/AnalyticsLoader";
 import ConsentBanner from "@/components/consent/ConsentBanner";
 import { CtaTracker } from "./CtaTracker";
@@ -71,7 +72,13 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+// Every page shows the CMS "Who it's for" menu in its header, so pages that
+// would otherwise be fully static regenerate at least every 10 minutes (and at
+// once when the menu or a solution page is saved: lib/pages/menu-cache.ts).
+export const revalidate = 600;
+
+export default async function RootLayout({ children }) {
+  const solutionGroups = await getSolutionsMenu();
   return (
     <html lang="en-NG">
       <head>
@@ -87,7 +94,7 @@ export default function RootLayout({ children }) {
         {/* Analytics only after cookie consent; CTA, sign-up and booking events. */}
         <AnalyticsLoader />
         <CtaTracker />
-        <Header />
+        <Header solutionGroups={solutionGroups} />
         {children}
         <Footer />
         <ConsentBanner />

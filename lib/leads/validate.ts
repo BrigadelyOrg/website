@@ -45,8 +45,8 @@ export type DemoRequestInput = {
   phone: string;
   company: string;
   headcount: HeadcountBand;
-  /** Ticked "Send me occasional guides" (never pre-ticked). */
-  marketingOptIn: boolean;
+  /** Ticked "I accept the Terms of Service and Privacy Policy" (required, never pre-ticked). */
+  acceptedTerms: true;
   attribution: AttributionInput;
 };
 
@@ -140,8 +140,9 @@ export function validateDemoRequest(body: unknown): Result<DemoRequestInput> {
   if (!company) return { ok: false, error: "Please enter your company's name." };
   const band = headcount(body);
   if (!band) return { ok: false, error: "Please choose your team size." };
+  if (body.acceptedTerms !== true) return { ok: false, error: "Please accept the Terms of Service and Privacy Policy." };
   return {
     ok: true,
-    value: { name, email: address, phone, company, headcount: band, marketingOptIn: body.marketingOptIn === true, attribution: attribution(body) },
+    value: { name, email: address, phone, company, headcount: band, acceptedTerms: true, attribution: attribution(body) },
   };
 }

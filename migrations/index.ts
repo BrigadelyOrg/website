@@ -7,6 +7,8 @@ import * as migration_20261206_024820_case_studies from './20261206_024820_case_
 import * as migration_20261206_031712_lead_capture from './20261206_031712_lead_capture';
 import * as migration_20261206_035902_money_pages from './20261206_035902_money_pages';
 import * as migration_20261206_041833_linking_fields from './20261206_041833_linking_fields';
+import * as migration_20261206_055756_comparison_marks from './20261206_055756_comparison_marks';
+import * as migration_20261206_063317_solution_designs from './20261206_063317_solution_designs';
 
 export const migrations = [
   {
@@ -52,6 +54,16 @@ export const migrations = [
   {
     up: migration_20261206_041833_linking_fields.up,
     down: migration_20261206_041833_linking_fields.down,
-    name: '20261206_041833_linking_fields'
+    name: '20261206_041833_linking_fields',
+  },
+  {
+    up: migration_20261206_055756_comparison_marks.up,
+    down: migration_20261206_055756_comparison_marks.down,
+    name: '20261206_055756_comparison_marks',
+  },
+  {
+    up: migration_20261206_063317_solution_designs.up,
+    down: migration_20261206_063317_solution_designs.down,
+    name: '20261206_063317_solution_designs'
   },
 ];

@@ -20,3 +20,6 @@ export const TRUSTED_COMPANIES = [
   { name: "Qomat School", alt: "Qomat School logo", src: "/img/qomat-logo.jpeg", width: 611, height: 647 },
   { name: "Uphiva", alt: "Uphiva logo", src: "/img/uphiva-logo.jpg", width: 150, height: 150 },
 ] as const;
+
+/** The heading over customer quotes (CMS → Testimonials), wherever they appear. */
+export const TESTIMONIALS_HEADING = { text: "What our customers say about us", emphasis: "about us" } as const;

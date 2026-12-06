@@ -1,112 +1,76 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CalendlyButton from "@/components/CalendlyButton";
-import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
+
+import DemoLink from "@/components/cta/DemoLink";
+import { EYEBROW } from "@/components/features/shared";
+import { HERO_PILLS } from "@/components/pages/solutions/ProductPreview";
+import { LedgerCard } from "@/components/pages/solutions/SolutionSections";
+import { BUTTON_PRIMARY, BUTTON_SECONDARY, GLASS_PILL, GridBackdrop, TrustedLogos } from "@/components/pages/styles";
 import { LIVE_REMITTANCES } from "@/content/capabilities";
-import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
+import { STOCK_IMAGES } from "@/content/stockImages";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
-const BONE = "#F4EFE4";
-const GREEN = BRAND_GREEN;
+const PHOTO = STOCK_IMAGES.home;
 
-
-
-
+/**
+ * The home page hero: the promise on the left; on the right a photo with the
+ * ledger and a status pill laid over it (drawn in code, example figures), then
+ * the customer logos.
+ */
 const Hero = () => {
   return (
-    <section style={{ backgroundColor: BONE }} className="w-full overflow-hidden">
-      <div className="container md:-mb-[90px] mx-auto px-6 md:px-12 lg:px-16 pt-32 lg:pt-36">
-        <div className="flex flex-col lg:flex-row items-start gap-16 lg:gap-8">
-
-          {/* Left: text */}
-          <div className="lg:w-[50%] pb-20 lg:pb-32">
-            <p
-              className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-7"
-              style={{ color: BRAND_GREEN_DARK }}
-            >
-              The financial operating system for African businesses
-            </p>
-
-            <h1
-              className="text-[3rem] sm:text-[4rem] lg:text-[3.25rem] text-[#111111] mb-8"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontWeight: 900,
-                lineHeight: 0.93,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              Every payment out of your
-              business, on one{" "}
-              <span style={{ color: GREEN }}>ledger.</span>
+    <>
+      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-24 pt-32 lg:pb-28 lg:pt-40">
+        <GridBackdrop />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12">
+          <div>
+            <p className={`${EYEBROW} text-primary-dark`}>The financial operating system for African businesses</p>
+            <h1 className="mt-6 text-balance font-sans text-[2.9rem] font-black leading-[0.95] tracking-[-0.035em] text-[#111111] sm:text-6xl lg:text-[4.25rem]">
+              Every payment out of your business, on one <span className="text-primary">ledger.</span>
             </h1>
-
-            <p className="font-sans text-lg leading-relaxed text-gray-600 mb-10 max-w-md">
-              Pay staff, contractors and vendors, and remit and file {LIVE_REMITTANCES},
-              from a single ledger that records every payment as it happens.
+            <p className="mt-7 max-w-lg font-sans text-lg leading-relaxed text-gray-700">
+              Pay staff, contractors and vendors, and remit and file {LIVE_REMITTANCES}, from a single ledger that
+              records every payment as it happens.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <Link
-                href={SIGNUP_URL}
-                target="_blank"
-                rel="noopener"
-                className="inline-block px-8 py-4 rounded-full font-sans font-semibold text-sm text-white transition duration-200 hover:opacity-90"
-                style={{ backgroundColor: GREEN }}
-              >
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={BUTTON_PRIMARY}>
                 {TRIAL_CTA}
               </Link>
-              <CalendlyButton className="border border-[#111111]/20 text-[#111111] px-8 py-4 rounded-full font-sans font-semibold text-sm hover:border-[#111111]/50 transition duration-200 bg-transparent cursor-pointer" />
+              <DemoLink className={BUTTON_SECONDARY} />
             </div>
-            <p className="font-sans text-xs text-gray-600">No commitment required.</p>
+            <p className="mt-4 font-sans text-xs text-gray-600">No commitment required.</p>
           </div>
 
-          {/* Right: dashboard screenshot */}
-          <div className="lg:w-[50%] flex items-start justify-center lg:justify-end pt-4 lg:pt-12 pb-8">
-            <div
-              className="w-full max-w-xl"
-              style={{
-                transform: "perspective(1400px) rotateY(-9deg) rotateX(4deg)",
-                transformOrigin: "top center",
-              }}
-            >
+          <div className="relative mx-auto w-full max-w-md pb-24 lg:max-w-none lg:pb-12 lg:pl-8">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-[#E9E2D3]">
               <Image
-                src="/img/multi-image.png"
-                alt="Brigadely on a laptop and tablet: the Payroll payments screen with ₦240,000 due across 256 employees, beside the sign-up screen for businesses, contractors and employees"
-                width={900}
-                height={600}
-                className="rounded-xl w-full h-auto"
+                src={PHOTO.src}
+                alt={PHOTO.alt}
+                fill
                 priority
+                sizes="(min-width: 1152px) 30rem, (min-width: 960px) 40vw, 100vw"
+                className="object-cover object-[32%_center]"
               />
             </div>
+            <div
+              role="img"
+              aria-label="Illustration: a Brigadely ledger with this month's salaries, PAYE and pension, supplier and contractor payments"
+              className="absolute -left-3 bottom-0 w-[88%] sm:-left-10 lg:-left-10 lg:w-[66%]"
+            >
+              <div aria-hidden="true">
+                <LedgerCard products={["payroll", "statutory-compliance", "vendor-payments", "contractor-payments"]} />
+              </div>
+            </div>
+            <p aria-hidden="true" className={`${GLASS_PILL} absolute right-4 top-5 tabular-nums`}>
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              {HERO_PILLS.paye}
+            </p>
           </div>
-
         </div>
-      </div>
+      </section>
 
-      {/* Trusted by - 6 companies */}
-      <div className="border-t border-gray-100 pt-6 pb-10 px-6">
-        <p className="font-sans text-[10px] font-bold tracking-[0.18em] uppercase text-center text-black-300 mb-7">
-          {TRUSTED_HEADING}
-        </p>
-        <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6">
-          {/* next/image: optimized formats, and width/height reserve the space so the row doesn't shift. */}
-          {TRUSTED_COMPANIES.map((company) => (
-            <Image
-              key={company.name}
-              src={company.src}
-              alt={company.alt}
-              width={company.width}
-              height={company.height}
-              sizes="160px"
-              className="h-8 w-auto object-contain opacity-50 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-200"
-            />
-          ))}
-        </div>
-      </div>
-
-    </section>
+      <TrustedLogos className="border-b border-gray-100" />
+    </>
   );
 };
 

@@ -7,7 +7,7 @@ import { FEATURE_NAV, FEATURE_SLUGS } from "../../content/navigation";
  * components/cta/Cta.tsx.
  * - Learn: a related guide (an article or glossary term).
  * - Consider: how a product works, and pricing.
- * - Decide: start the free trial, book a demo, or chat on WhatsApp.
+ * - Decide: start the free trial or book a demo.
  */
 export const CallToActionBlock: Block = {
   slug: "callToAction",
@@ -22,7 +22,7 @@ export const CallToActionBlock: Block = {
       options: [
         { label: "Learn: point to a related guide", value: "educational" },
         { label: "Consider: how it works and pricing", value: "consideration" },
-        { label: "Decide: free trial, demo, WhatsApp", value: "decision" },
+        { label: "Decide: free trial and demo", value: "decision" },
       ],
     },
     {

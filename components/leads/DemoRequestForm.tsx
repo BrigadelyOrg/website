@@ -18,9 +18,11 @@ const LABEL = "mb-1.5 block font-sans text-sm font-semibold text-[#111111]";
 type Status = { state: "idle" | "sending" } | { state: "error"; message: string } | { state: "done"; firstName: string };
 
 /**
- * The demo request form. Posts to /api/demo-request, which saves the lead in
- * Plunk (with how they found us) and notifies the sales inbox. Nothing is
- * pre-ticked; the marketing box is optional.
+ * The demo request form: the only way to book a demo, so every request comes
+ * with an email address. Posts to /api/demo-request, which saves the lead in
+ * Plunk (subscribed, with how they found us) and notifies the sales inbox.
+ * Accepting the terms is required and never pre-ticked; the wording under the
+ * button says the request also joins the mailing list.
  */
 export default function DemoRequestForm() {
   const id = useId();
@@ -40,7 +42,7 @@ export default function DemoRequestForm() {
           phone: form.get("phone"),
           company: form.get("company"),
           headcount: form.get("headcount"),
-          marketingOptIn: form.get("marketing") === "on",
+          acceptedTerms: form.get("terms") === "on",
           [HONEYPOT_FIELD]: form.get(HONEYPOT_FIELD),
           attribution: { ...firstTouch(), page: window.location.pathname },
         }),
@@ -105,8 +107,18 @@ export default function DemoRequestForm() {
         </fieldset>
       </div>
       <label className="mt-5 flex items-start gap-3 font-sans text-sm text-gray-700">
-        <input type="checkbox" name="marketing" className="mt-0.5 h-4 w-4 accent-[#0a8754]" />
-        {CONSENT_TEXT["demo-request-marketing"]}
+        <input type="checkbox" name="terms" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#0a8754]" />
+        <span>
+          I accept the{" "}
+          <Link href="/terms" target="_blank" className="font-medium text-primary-dark underline underline-offset-2">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" target="_blank" className="font-medium text-primary-dark underline underline-offset-2">
+            Privacy Policy
+          </Link>
+          .
+        </span>
       </label>
       {status.state === "error" && (
         <p role="alert" className="mt-4 font-sans text-sm font-medium text-[#B42318]">{status.message}</p>
@@ -119,8 +131,7 @@ export default function DemoRequestForm() {
         {status.state === "sending" ? "Sending…" : "Request a demo"}
       </button>
       <p className="mt-4 font-sans text-xs leading-relaxed text-gray-600">
-        {CONSENT_TEXT["demo-request"]}{" "}
-        <Link href="/privacy" className="underline underline-offset-2">Privacy policy</Link>
+        {CONSENT_TEXT["demo-request"]}
       </p>
     </form>
   );

@@ -1,35 +1,39 @@
 import Image from "next/image";
 
+import { EYEBROW, H2 } from "@/components/features/shared";
+import Emphasis from "@/components/pages/Emphasis";
+import { TESTIMONIALS_HEADING } from "@/content/customers";
 import { getTestimonials } from "@/lib/case-studies";
 import { cn } from "@/lib/utils";
 
 /**
- * Customer quotes from the CMS (Case studies). Renders nothing until at least
- * one published quote has the customer's approval: no placeholders, no samples.
+ * "What our customers say about us": quotes from the CMS (Testimonials).
+ * Renders nothing until at least one published quote has the customer's
+ * approval: no placeholders, no samples.
  */
 export default async function Testimonials({ className }: { className?: string }) {
   const testimonials = await getTestimonials();
   if (testimonials.length === 0) return null;
 
   return (
-    <section aria-labelledby="testimonials-heading" className={cn("px-6 py-24", className)}>
+    <section aria-labelledby="testimonials-heading" className={cn("bg-[#F4EFE4] px-6 py-24 md:py-28", className)}>
       <div className="mx-auto max-w-6xl">
-        <h2
-          id="testimonials-heading"
-          className="max-w-2xl font-sans text-4xl font-black leading-[0.98] tracking-[-0.03em] text-[#111111] md:text-5xl"
-        >
-          In our customers&apos; <span className="text-primary">words.</span>
+        <p className={cn(EYEBROW, "text-primary-dark")}>Testimonials</p>
+        <h2 id="testimonials-heading" className={cn(H2, "mt-5 max-w-3xl text-[#111111]")}>
+          <Emphasis text={TESTIMONIALS_HEADING.text} emphasis={TESTIMONIALS_HEADING.emphasis} />
         </h2>
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
-            <li key={t.id} className="flex flex-col rounded-3xl bg-[#F4EFE4] p-8">
+            <li key={t.id} className="flex flex-col rounded-[24px] border border-white/80 bg-white/75 p-8 shadow-[0_28px_60px_-34px_rgba(17,17,17,0.3)] backdrop-blur-xl">
               {t.outcome && (
-                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-primary-dark">{t.outcome}</p>
+                <p className="self-start rounded-full bg-brand-mint px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-primary-dark">
+                  {t.outcome}
+                </p>
               )}
-              <blockquote className="mt-4 flex-1 font-sans text-lg leading-relaxed text-[#111111]">
+              <blockquote className="mt-5 flex-1 font-sans text-lg leading-relaxed text-[#111111]">
                 <p>&ldquo;{t.quote}&rdquo;</p>
               </blockquote>
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-8 flex items-center gap-4 border-t border-gray-100 pt-6">
                 {t.logo && (
                   <Image
                     src={t.logo.url}

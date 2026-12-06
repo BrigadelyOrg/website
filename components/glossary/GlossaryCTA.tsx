@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { COMING_2027_REMITTANCES, LIVE_REMITTANCES, OBLIGATIONS } from "@/content/capabilities";
-import WhatsAppButton from "@/components/cta/WhatsAppButton";
+import DemoLink from "@/components/cta/DemoLink";
 import { shortTermName } from "@/lib/glossary/categories";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
@@ -48,7 +48,9 @@ export default function GlossaryCTA({ term }: { term: string }) {
         >
           {TRIAL_CTA}
         </Link>
-        <WhatsAppButton placement="glossary-cta" className="px-6 py-3" />
+        <DemoLink className="rounded-full border border-[#111111]/20 px-6 py-3.5 font-sans text-sm font-semibold text-[#111111] hover:border-[#111111]/50">
+          Book a demo
+        </DemoLink>
         <span className="font-sans text-xs text-gray-600">No commitment required.</span>
       </div>
     </aside>

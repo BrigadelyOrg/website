@@ -6,6 +6,7 @@ import { EYEBROW, FOCUS_RING } from "@/components/features/shared";
 import { buildMetadata } from "@/lib/metadata";
 import { TAX_TOOLS_ENABLED, TOOLS, toolIndexable } from "@/lib/tools";
 import { cn } from "@/lib/utils";
+import { GridBackdrop } from "@/components/pages/styles";
 
 export const metadata = buildMetadata({
   path: "/tools",
@@ -19,8 +20,9 @@ export default function ToolsPage() {
   if (!TAX_TOOLS_ENABLED) notFound();
   return (
     <main>
-      <section className="bg-[#F4EFE4] px-6 pb-16 pt-32 lg:pt-40">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-16 pt-32 lg:pt-40">
+        <GridBackdrop />
+        <div className="relative mx-auto max-w-6xl">
           <p className={cn(EYEBROW, "text-primary-dark")}>Tools</p>
           <h1 className="mt-5 max-w-3xl text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] md:text-5xl">
             Free payroll and tax tools for Nigerian employers

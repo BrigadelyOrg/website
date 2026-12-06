@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import WhatsAppButton from "@/components/cta/WhatsAppButton";
+import DemoLink from "@/components/cta/DemoLink";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Phones only, on buyer-intent articles: a bar with the free trial and
- * WhatsApp that appears once the reader is a quarter of the way down.
+ * Phones only, on buyer-intent articles: a bar with the free trial and a demo
+ * request that appears once the reader is a quarter of the way down.
  */
 export default function StickyTrialBar() {
   const [visible, setVisible] = useState(false);
@@ -45,7 +45,9 @@ export default function StickyTrialBar() {
           >
             {TRIAL_CTA}
           </Link>
-          <WhatsAppButton placement="sticky-bar" label="WhatsApp group" className="px-4 py-3" />
+          <DemoLink className="rounded-full border border-[#111111]/20 bg-white px-4 py-3 font-sans text-sm font-semibold text-[#111111]">
+            Book a demo
+          </DemoLink>
         </div>
       </div>
     </>

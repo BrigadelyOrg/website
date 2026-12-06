@@ -6,6 +6,7 @@ import { EYEBROW, FOCUS_RING, H2 } from "@/components/features/shared";
 import { SECURITY_CONTACT, SECURITY_TOPICS } from "@/content/security";
 import { buildMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
+import { GridBackdrop } from "@/components/pages/styles";
 
 /**
  * A skeleton until every statement in content/security.ts is confirmed. Until
@@ -28,8 +29,9 @@ export default function SecurityPage() {
 
   return (
     <main>
-      <section className="bg-[#F4EFE4] px-6 pb-20 pt-36 lg:pt-44">
-        <div className="mx-auto max-w-3xl text-center">
+      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-20 pt-36 lg:pt-44">
+        <GridBackdrop />
+        <div className="relative mx-auto max-w-3xl text-center">
           <p className={cn(EYEBROW, "text-primary-dark")}>Security</p>
           <h1 className="mt-5 text-balance font-sans text-4xl font-black leading-[1.02] tracking-[-0.03em] text-[#111111] md:text-6xl">
             How Brigadely protects your money and <span className="text-primary">data.</span>

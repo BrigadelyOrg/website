@@ -4,19 +4,23 @@ import { adminsOnly, signedIn } from "../access";
 import { revalidateCaseStudiesHooks } from "../hooks/revalidateCaseStudies";
 
 /**
- * Real customer stories and quotes. Published entries with the customer's
- * approval appear in the Testimonials section (home page and /pricing); with
- * none, that section isn't shown at all. Never add sample or invented content.
+ * Testimonials: real customer quotes. Published entries with the customer's
+ * approval appear under "What our customers say about us" (home page, /pricing
+ * and any solution page that picks one); with none, that section isn't shown
+ * at all. Never add sample or invented content.
+ *
+ * The collection was first called "Case studies"; its slug (and database
+ * tables) keep that name so nothing has to move.
  */
 export const CaseStudies: CollectionConfig = {
   slug: "case-studies",
-  labels: { singular: "Case study", plural: "Case studies" },
+  labels: { singular: "Testimonial", plural: "Testimonials" },
   admin: {
     group: "Content",
     useAsTitle: "customer",
     defaultColumns: ["customer", "quoteAuthor", "status", "updatedAt"],
     description:
-      "Customer quotes shown on the home page and /pricing. Only published entries whose customer approved the quote appear.",
+      'Customer quotes, shown under "What our customers say about us" on the home page, /pricing and solution pages. Only published entries whose customer approved the quote appear.',
   },
   access: {
     read: signedIn,

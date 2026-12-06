@@ -6,15 +6,27 @@ import { slugField } from "../fields/slug";
 import { statusField } from "../fields/statusField";
 import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
 import { revalidateBlogHooks } from "../hooks/revalidateBlog";
+import { revalidateSolutionsMenu } from "../../lib/pages/menu-cache";
 
 const PRODUCT_OPTIONS = FEATURE_SLUGS.map((slug) => ({ label: FEATURE_NAV[slug].name, value: slug }));
 
+/** The three page designs (app/(frontend)/solutions/[slug]/page.tsx). */
+export const SOLUTION_LAYOUTS = [
+  { label: "Industry", value: "industry" },
+  { label: "Team", value: "team" },
+  { label: "Partner", value: "partner" },
+] as const;
+
 /**
- * Industry and audience pages at /solutions/<slug> (accounting firms, schools,
- * healthcare…). Problem-led: the hero, the problems the reader has, how
- * Brigadely helps (each linked to a product page), optional proof, FAQs and a
- * closing call to action. Claims must follow content/capabilities.ts and the
- * product truth table; anything unconfirmed stays a TODO in a draft.
+ * Industry, team and partner pages at /solutions/<slug> (schools, finance
+ * teams, accounting firms…). Problem-led: the hero, the problems the reader
+ * has, how Brigadely helps (each linked to a product page), an optional
+ * testimonial, FAQs and a closing call to action. Each page picks one of three
+ * designs (`layout`) and can have its own photos. Pages appear in the header's
+ * "Who it's for" menu through the "Who it's for menu" setting.
+ *
+ * Claims must follow content/capabilities.ts and the product truth table;
+ * anything unconfirmed stays a TODO in a draft.
  */
 export const Solutions: CollectionConfig = {
   slug: "solutions",
@@ -23,7 +35,7 @@ export const Solutions: CollectionConfig = {
     group: "Pages",
     useAsTitle: "title",
     defaultColumns: ["title", "status", "updatedAt"],
-    description: "Industry and audience pages at brigadely.com/solutions/…",
+    description: "Industry, team and partner pages at brigadely.com/solutions/…",
     preview: (doc) => `/api/preview?path=${encodeURIComponent(`/solutions/${String(doc.slug ?? "")}`)}`,
   },
   defaultSort: "title",
@@ -43,6 +55,15 @@ export const Solutions: CollectionConfig = {
                 { name: "heading", type: "text", required: true },
                 { name: "emphasis", type: "text", admin: { description: "Optional. The words of the headline shown in green (must appear in it)." } },
                 { name: "body", type: "textarea", required: true },
+                {
+                  name: "image",
+                  type: "upload",
+                  relationTo: "media",
+                  admin: {
+                    description:
+                      "Optional. A photo of the people this page is for, at least 1200 px wide. Portrait or landscape both work; product drawings are laid over it.",
+                  },
+                },
               ],
             },
             {
@@ -63,14 +84,42 @@ export const Solutions: CollectionConfig = {
               fields: [
                 { name: "title", type: "text", required: true },
                 { name: "body", type: "textarea", required: true },
-                { name: "product", type: "select", options: PRODUCT_OPTIONS, admin: { description: "The product page this links to." } },
+                {
+                  type: "row",
+                  fields: [
+                    {
+                      name: "product",
+                      type: "select",
+                      options: PRODUCT_OPTIONS,
+                      admin: { width: "50%", description: "The product page this links to. It also picks the product drawing shown beside it." },
+                    },
+                    {
+                      name: "label",
+                      type: "text",
+                      maxLength: 30,
+                      admin: { width: "50%", description: 'Optional. A short label above the title, e.g. "Payroll runs". Defaults to the product name.' },
+                    },
+                  ],
+                },
+                {
+                  name: "image",
+                  type: "upload",
+                  relationTo: "media",
+                  admin: {
+                    description: "Optional. A photo shown behind the product drawing (Team and Partner designs).",
+                  },
+                },
               ],
             },
             {
               name: "proof",
+              label: "Testimonial",
               type: "relationship",
               relationTo: "case-studies",
-              admin: { description: "Optional. A customer quote (only shown if it is published and approved)." },
+              admin: {
+                description:
+                  'Optional. Shown under "What our customers say about us", only if it is published and the customer approved it.',
+              },
             },
             {
               name: "faqs",
@@ -93,7 +142,7 @@ export const Solutions: CollectionConfig = {
                   defaultValue: "decision",
                   options: [
                     { label: "Consider: how it works and pricing", value: "consideration" },
-                    { label: "Decide: free trial, demo, WhatsApp", value: "decision" },
+                    { label: "Decide: free trial and demo", value: "decision" },
                   ],
                 },
                 { name: "heading", type: "text", maxLength: 90 },
@@ -107,9 +156,49 @@ export const Solutions: CollectionConfig = {
     },
     slugField("title"),
     statusField(),
+    {
+      name: "layout",
+      label: "Page design",
+      type: "select",
+      required: true,
+      defaultValue: "industry",
+      options: [...SOLUTION_LAYOUTS],
+      admin: {
+        position: "sidebar",
+        description:
+          "Industry: photo with the ledger over it, numbered problems, a dark band of tabs. Team: a wide dark photo hero, then a large section for each way Brigadely helps. Partner: a centred headline over a wide photo with a client list, then a dark grid.",
+      },
+    },
+    {
+      name: "menu",
+      label: "In the “Who it's for” menu",
+      type: "group",
+      admin: {
+        position: "sidebar",
+        description: "Add the page to a group in Pages → Who it's for menu to show it there.",
+      },
+      fields: [
+        { name: "label", label: "Menu name", type: "text", maxLength: 40, admin: { description: 'e.g. "Schools". Defaults to the title.' } },
+        { name: "subtitle", type: "text", maxLength: 60, admin: { description: 'Optional. One short line under the name, e.g. "Pay staff, remit PAYE and pension".' } },
+      ],
+    },
   ],
   hooks: {
     ...revalidateBlogHooks,
-    afterChange: [...revalidateBlogHooks.afterChange, redirectOnSlugChange("solutions")],
+    afterChange: [
+      ...revalidateBlogHooks.afterChange,
+      redirectOnSlugChange("solutions"),
+      ({ doc }) => {
+        revalidateSolutionsMenu();
+        return doc;
+      },
+    ],
+    afterDelete: [
+      ...revalidateBlogHooks.afterDelete,
+      ({ doc }) => {
+        revalidateSolutionsMenu();
+        return doc;
+      },
+    ],
   },
 };

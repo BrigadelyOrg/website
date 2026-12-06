@@ -6,7 +6,6 @@
  * - POST /v1/track (public key, pk_): records an event for an email address,
  *   creating the contact if needed and saving `data` on it.
  * - POST /v1/send (secret key, sk_): transactional email from a verified domain.
- * - GET /contacts?search= (secret key): used only to check whether a contact exists.
  *
  * Nothing here logs an email address, name or phone number: errors carry only
  * Plunk's error code and request id.
@@ -84,17 +83,6 @@ export async function sendEmail(input: { to: string; subject: string; html: stri
   });
 }
 
-/** Whether Plunk already has this contact; null if that can't be checked. */
-export async function contactExists(email: string): Promise<boolean | null> {
-  const { secretKey } = plunkConfig();
-  if (!secretKey) return null;
-  try {
-    const result = await call<unknown>("GET", `/contacts?search=${encodeURIComponent(email)}&limit=10`, secretKey);
-    return JSON.stringify(result).toLowerCase().includes(`"email":"${email.toLowerCase()}"`);
-  } catch {
-    return null;
-  }
-}
 
 /** For logs: Plunk's code and request id, never the request's contents. */
 export function describePlunkError(error: unknown): string {

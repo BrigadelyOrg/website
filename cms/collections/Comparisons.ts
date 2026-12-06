@@ -6,9 +6,16 @@ import { statusField } from "../fields/statusField";
 import { redirectOnSlugChange } from "../hooks/redirectOnSlugChange";
 import { revalidateBlogHooks } from "../hooks/revalidateBlog";
 
+const MARK_OPTIONS = [
+  { label: "Yes", value: "yes" },
+  { label: "Partly", value: "partly" },
+  { label: "No", value: "no" },
+];
+
 /**
- * Comparison pages at /compare/<slug>: a side-by-side table, who each option is
- * best for, and the date the facts were checked (shown on the page). Every
+ * Comparison pages at /compare/<slug>: the comparison table (its rows grouped
+ * by category, each side marked yes, partly or no), who each option is best
+ * for, and the date the facts were checked (shown on the page). Every
  * statement about another company must be verified and dated; a comparison
  * can't be published without a "checked on" date.
  */
@@ -38,13 +45,46 @@ export const Comparisons: CollectionConfig = {
               label: "Comparison table",
               type: "array",
               labels: { singular: "Row", plural: "Rows" },
+              admin: {
+                description:
+                  "Rows with the same category are shown together, numbered, in the order their categories first appear.",
+              },
               fields: [
-                { name: "criterion", type: "text", required: true },
+                {
+                  type: "row",
+                  fields: [
+                    { name: "criterion", type: "text", required: true, admin: { width: "50%" } },
+                    {
+                      name: "category",
+                      type: "text",
+                      admin: { width: "50%", description: 'e.g. "Statutory compliance". Leave empty to show the row under "Side by side".' },
+                    },
+                  ],
+                },
                 {
                   type: "row",
                   fields: [
                     { name: "brigadely", label: "Brigadely", type: "textarea", required: true, admin: { width: "50%" } },
                     { name: "other", label: "The other option", type: "textarea", required: true, admin: { width: "50%" } },
+                  ],
+                },
+                {
+                  type: "row",
+                  fields: [
+                    {
+                      name: "brigadelyMark",
+                      label: "Brigadely does this",
+                      type: "select",
+                      options: MARK_OPTIONS,
+                      admin: { width: "50%", description: "Optional. Shown as a tick, a half tick or a cross." },
+                    },
+                    {
+                      name: "otherMark",
+                      label: "The other option does this",
+                      type: "select",
+                      options: MARK_OPTIONS,
+                      admin: { width: "50%", description: "Optional. Only mark what you have checked." },
+                    },
                   ],
                 },
               ],

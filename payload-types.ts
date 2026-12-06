@@ -107,9 +107,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'content-settings': ContentSetting;
+    'solutions-menu': SolutionsMenu;
   };
   globalsSelect: {
     'content-settings': ContentSettingsSelect<false> | ContentSettingsSelect<true>;
+    'solutions-menu': SolutionsMenuSelect<false> | SolutionsMenuSelect<true>;
   };
   locale: null;
   widgets: {
@@ -226,7 +228,7 @@ export interface Post {
       )
     | null;
   /**
-   * For articles read by people choosing a provider (comparisons, pricing, "how to choose"). Adds a trial and WhatsApp bar on phones and a one-time email prompt.
+   * For articles read by people choosing a provider (comparisons, pricing, "how to choose"). Adds a trial and demo bar on phones and a one-time email prompt.
    */
   buyerIntent?: boolean | null;
   category: number | Category;
@@ -423,7 +425,7 @@ export interface GlossaryTerm {
   createdAt: string;
 }
 /**
- * Industry and audience pages at brigadely.com/solutions/…
+ * Industry, team and partner pages at brigadely.com/solutions/…
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "solutions".
@@ -445,6 +447,10 @@ export interface Solution {
      */
     emphasis?: string | null;
     body: string;
+    /**
+     * Optional. A photo of the people this page is for, at least 1200 px wide. Portrait or landscape both work; product drawings are laid over it.
+     */
+    image?: (number | null) | Media;
   };
   /**
    * The problems this reader has, in their words.
@@ -461,7 +467,7 @@ export interface Solution {
         title: string;
         body: string;
         /**
-         * The product page this links to.
+         * The product page this links to. It also picks the product drawing shown beside it.
          */
         product?:
           | (
@@ -473,11 +479,19 @@ export interface Solution {
               | 'asset-management'
             )
           | null;
+        /**
+         * Optional. A short label above the title, e.g. "Payroll runs". Defaults to the product name.
+         */
+        label?: string | null;
+        /**
+         * Optional. A photo shown behind the product drawing (Team and Partner designs).
+         */
+        image?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
   /**
-   * Optional. A customer quote (only shown if it is published and approved).
+   * Optional. Shown under "What our customers say about us", only if it is published and the customer approved it.
    */
   proof?: (number | null) | CaseStudy;
   faqs?:
@@ -508,11 +522,28 @@ export interface Solution {
    * Only published entries appear on the site.
    */
   status: 'draft' | 'published';
+  /**
+   * Industry: photo with the ledger over it, numbered problems, a dark band of tabs. Team: a wide dark photo hero, then a large section for each way Brigadely helps. Partner: a centred headline over a wide photo with a client list, then a dark grid.
+   */
+  layout: 'industry' | 'team' | 'partner';
+  /**
+   * Add the page to a group in Pages → Who it's for menu to show it there.
+   */
+  menu?: {
+    /**
+     * e.g. "Schools". Defaults to the title.
+     */
+    label?: string | null;
+    /**
+     * Optional. One short line under the name, e.g. "Pay staff, remit PAYE and pension".
+     */
+    subtitle?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Customer quotes shown on the home page and /pricing. Only published entries whose customer approved the quote appear.
+ * Customer quotes, shown under "What our customers say about us" on the home page, /pricing and solution pages. Only published entries whose customer approved the quote appear.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "case-studies".
@@ -565,11 +596,26 @@ export interface Comparison {
    */
   competitor: string;
   intro: string;
+  /**
+   * Rows with the same category are shown together, numbered, in the order their categories first appear.
+   */
   rows?:
     | {
         criterion: string;
+        /**
+         * e.g. "Statutory compliance". Leave empty to show the row under "Side by side".
+         */
+        category?: string | null;
         brigadely: string;
         other: string;
+        /**
+         * Optional. Shown as a tick, a half tick or a cross.
+         */
+        brigadelyMark?: ('yes' | 'partly' | 'no') | null;
+        /**
+         * Optional. Only mark what you have checked.
+         */
+        otherMark?: ('yes' | 'partly' | 'no') | null;
         id?: string | null;
       }[]
     | null;
@@ -902,6 +948,7 @@ export interface SolutionsSelect<T extends boolean = true> {
         heading?: T;
         emphasis?: T;
         body?: T;
+        image?: T;
       };
   problems?:
     | T
@@ -916,6 +963,8 @@ export interface SolutionsSelect<T extends boolean = true> {
         title?: T;
         body?: T;
         product?: T;
+        label?: T;
+        image?: T;
         id?: T;
       };
   proof?: T;
@@ -942,6 +991,13 @@ export interface SolutionsSelect<T extends boolean = true> {
       };
   slug?: T;
   status?: T;
+  layout?: T;
+  menu?:
+    | T
+    | {
+        label?: T;
+        subtitle?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -957,8 +1013,11 @@ export interface ComparisonsSelect<T extends boolean = true> {
     | T
     | {
         criterion?: T;
+        category?: T;
         brigadely?: T;
         other?: T;
+        brigadelyMark?: T;
+        otherMark?: T;
         id?: T;
       };
   bestForBrigadely?: T;
@@ -1182,6 +1241,30 @@ export interface ContentSetting {
   createdAt?: string | null;
 }
 /**
+ * The "Who it's for" menu in the site header. Each group is a column; drag groups and pages to reorder them. Draft pages are left out until they are published.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions-menu".
+ */
+export interface SolutionsMenu {
+  id: number;
+  groups?:
+    | {
+        /**
+         * The column heading, e.g. "By industry" or "By team".
+         */
+        heading: string;
+        /**
+         * The solution pages in this column, in order. Drag to reorder.
+         */
+        pages?: (number | Solution)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "content-settings_select".
  */
@@ -1191,6 +1274,22 @@ export interface ContentSettingsSelect<T extends boolean = true> {
     | {
         label?: T;
         url?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions-menu_select".
+ */
+export interface SolutionsMenuSelect<T extends boolean = true> {
+  groups?:
+    | T
+    | {
+        heading?: T;
+        pages?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

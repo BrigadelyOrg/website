@@ -7,6 +7,7 @@ import WhatsAppButton from "@/components/cta/WhatsAppButton";
 import EmailCapture from "@/components/leads/EmailCapture";
 import { LEADS_ENABLED } from "@/lib/leads/enabled";
 import { FEATURE_NAV_ITEMS } from "@/content/navigation";
+import { TAX_TOOLS_ENABLED } from "@/lib/tools";
 
 // Section anchors are prefixed with "/" so they resolve to the home page from
 // any route (e.g. /blog), not to a missing anchor on the current page.
@@ -22,6 +23,9 @@ const footerLinks = {
   // One link per destination, named for what it opens.
   Resources: [
     { label: "Glossary", href: "/glossary" },
+    { label: "Cost estimator", href: "/pricing#estimator" },
+    // The calculators 404 until NEXT_PUBLIC_ENABLE_TAX_TOOLS is on (lib/tools.ts).
+    ...(TAX_TOOLS_ENABLED ? [{ label: "Free tools", href: "/tools" }] : []),
     { label: "FAQ", href: "/#faqs" },
   ],
   Legal: [

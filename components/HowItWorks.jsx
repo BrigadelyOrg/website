@@ -1,118 +1,84 @@
-import React from "react";
 import Link from "next/link";
-import { BRAND_GREEN } from "@/lib/brand";
-import { SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
-import { LIVE_REMITTANCES } from "@/content/capabilities";
 
-const GREEN = BRAND_GREEN;
+import { EYEBROW, H2 } from "@/components/features/shared";
+import { BUTTON_PRIMARY } from "@/components/pages/styles";
+import { LIVE_REMITTANCES } from "@/content/capabilities";
+import { SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
 
 const steps = [
   {
-    number: "01",
     title: "Connect your business.",
-    body: "Import your employee roster, configure your org structure, and link your bank and statutory accounts. Most teams are operational in under a day - no implementation consultant required.",
+    body: "Import your employee roster, configure your org structure, and link your bank and statutory accounts. Most teams are operational in under a day, with no implementation consultant.",
     detail: ["Import employee records", "Configure departments and roles", "Link bank and payment accounts", "Set up approval chains"],
   },
   {
-    number: "02",
     title: "Run your first payroll.",
     body: `Select your pay period, review the automated deduction calculations, and approve. Payslips go to employees automatically. ${LIVE_REMITTANCES} are queued for remittance.`,
     detail: ["Automated statutory calculations", "Payslip generation and delivery", "Remittance schedule created", "Audit trail started"],
   },
   {
-    number: "03",
     title: "Expand what you run on Brigadely.",
-    body: `Every subsequent cycle, Brigadely remits and files ${LIVE_REMITTANCES} and updates your ledger. As your business grows, bring vendor payments, contractor payroll, expense approvals, and cross-border payouts into the same operating layer.`,
+    body: `Every cycle after that, Brigadely remits and files ${LIVE_REMITTANCES} and updates your ledger. As you grow, bring vendor payments, contractor payroll, expense approvals and cross-border payouts into the same operating layer.`,
     detail: [`${LIVE_REMITTANCES} remitted and filed`, "Full audit trail by pay period", "Vendor and contractor payments", "Cross-border USDC payouts"],
   },
 ];
 
+/** A drawn tick (no icon library, no circle). */
+const Tick = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-primary" fill="none">
+    <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/**
+ * Three steps from sign-up to running everything on Brigadely, as a numbered
+ * timeline: the number on a rule, then the step and what it sets up.
+ */
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="bg-white py-24 px-4">
-      <div className="container mx-auto">
-
-        {/* Eyebrow */}
-        <p
-          className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-6"
-          style={{ color: GREEN }}
-        >
-          How it works
-        </p>
-
-        {/* Headline */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
-          <h2
-            className="text-4xl md:text-6xl text-[#111111] max-w-xl"
-            style={{
-              fontFamily: "var(--font-inter)",
-              fontWeight: 900,
-              lineHeight: 0.93,
-              letterSpacing: "-0.025em",
-            }}
-          >
-            From sign-up to first payroll in three{" "}
-            <span style={{ color: GREEN }}>steps.</span>
-          </h2>
-          <p className="font-sans text-base text-gray-500 leading-relaxed max-w-xs">
-            Most teams run their first compliant payroll within a week of
-            signing up, without disrupting existing workflows.
+    <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-24 border-t border-gray-100 px-6 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+          <div>
+            <p className={`${EYEBROW} text-primary-dark`}>How it works</p>
+            <h2 id="how-heading" className={`${H2} mt-5 text-[#111111]`}>
+              From sign-up to first payroll in three <span className="text-primary">steps.</span>
+            </h2>
+          </div>
+          <p className="max-w-md font-sans text-base leading-relaxed text-gray-600">
+            Most teams run their first compliant payroll within a week of signing up, without disrupting existing workflows.
           </p>
         </div>
 
-        {/* Step cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {steps.map((step, i) => (
-            <div key={i} className="bg-white rounded-2xl p-8 flex flex-col gap-6 border border-gray-100">
-              {/* Decorative watermark: drawn with CSS content, since the step titles carry the order. */}
-              <span
-                aria-hidden="true"
-                data-step={step.number}
-                className="font-sans text-5xl font-black text-gray-100 leading-none select-none before:content-[attr(data-step)]"
-                style={{ letterSpacing: "-0.04em" }}
-              />
-
-              <div>
-                <h3
-                  className="text-xl text-[#111111] mb-3"
-                  style={{ fontFamily: "var(--font-inter)", fontWeight: 700, lineHeight: 1.1 }}
-                >
-                  {step.title}
-                </h3>
-                <p className="font-sans text-sm text-gray-500 leading-relaxed">
-                  {step.body}
-                </p>
+        <ol className="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+          {steps.map((step, index) => (
+            <li key={step.title} className="flex flex-col">
+              <div className="flex items-center gap-4">
+                <span className="grid h-11 min-w-11 place-items-center rounded-xl bg-[#111111] px-2 font-sans text-sm font-bold tabular-nums text-white">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span aria-hidden="true" className="h-px flex-1 bg-[#111111]/15" />
               </div>
-
-              <ul className="space-y-2 mt-auto">
-                {step.detail.map((item, j) => (
-                  <li key={j} className="flex items-center gap-2.5 text-sm font-sans text-gray-600">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: GREEN }}
-                    />
+              <h3 className="mt-7 font-sans text-2xl font-black leading-tight tracking-[-0.02em] text-[#111111]">{step.title}</h3>
+              <p className="mt-4 font-sans text-[15px] leading-relaxed text-gray-600">{step.body}</p>
+              <ul className="mt-6 space-y-2.5 rounded-2xl bg-[#F4EFE4] p-5">
+                {step.detail.map((item) => (
+                  <li key={item} className="flex items-start gap-3 font-sans text-sm text-[#111111]">
+                    <Tick />
                     {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* CTA nudge */}
-        <div className="mt-12 flex flex-wrap items-center gap-4">
-          <Link
-            href={SIGNUP_URL}
-            target="_blank"
-            rel="noopener"
-            className="inline-block px-8 py-4 rounded-full font-sans font-semibold text-sm text-white transition duration-200 hover:opacity-90"
-            style={{ backgroundColor: GREEN }}
-          >
+        <div className="mt-14 flex flex-wrap items-center gap-4">
+          <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={BUTTON_PRIMARY}>
             Start free trial
           </Link>
-          <p className="font-sans text-sm text-gray-500">{TRIAL_DAYS} days free. No commitment required.</p>
+          <p className="font-sans text-sm text-gray-600">{TRIAL_DAYS} days free. No commitment required.</p>
         </div>
-
       </div>
     </section>
   );

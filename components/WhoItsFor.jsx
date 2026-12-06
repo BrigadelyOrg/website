@@ -1,260 +1,131 @@
-"use client";
-
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
+import { EYEBROW, FOCUS_RING, H2 } from "@/components/features/shared";
+import { GLASS_PILL } from "@/components/pages/styles";
 import { LIVE_REMITTANCES } from "@/content/capabilities";
-import { BRAND_GREEN, BRAND_GREEN_DARK } from "@/lib/brand";
+import { STOCK_IMAGES } from "@/content/stockImages";
 
-
-/* ── Brand tokens ─────────────────────────────────────────────────── */
-const BONE       = "#F2EDE4";
-const NEAR_BLACK = "#16160F";
-const MUTED      = "#5f5c52"; // 5.7:1 on the bone background (WCAG AA)
-const GREEN      = BRAND_GREEN;      // fills, active pill, headline emphasis
-const GREEN_DARK = BRAND_GREEN_DARK; // small text and icons on bone or mint
-const GREEN_MINT = "#DCEFE0";
-const PILL_EDGE  = "#DEDAD4";
-
-/* ── Personas ─────────────────────────────────────────────────────── */
+/**
+ * Who Brigadely is for: four people, each with a photo, what changes for them
+ * and, once its solution page is published, a link to it (`solutionHrefs`:
+ * the published pages in the "Who it's for" menu, from the CMS).
+ */
 const personas = [
   {
-    pill:      "Founders",
-    chipLabel: "Founders & business owners",
-    headline:  "Payroll, without a finance team.",
-    copy:      `Run payroll, remit ${LIVE_REMITTANCES}, and pay contractors without a dedicated finance function, so you can focus on growth.`,
-    benefits:  [
-      "Payroll in one approval, with payslips",
-      `${LIVE_REMITTANCES} remitted and filed on every run`,
-      "No compliance consultants or spreadsheets",
-    ],
-    src: "/img/payment.png",
-    alt: "Brigadely Payroll screen listing pending salary payments by employee, with ₦240,000 due across 256 employees and 23 contractors",
+    label: "Founders & business owners",
+    headline: "Payroll, without a finance team.",
+    copy: `Run payroll, remit ${LIVE_REMITTANCES}, and pay contractors without a dedicated finance function, so you can focus on growth.`,
+    benefits: ["Payroll in one approval, with payslips", `${LIVE_REMITTANCES} remitted and filed on every run`, "No compliance consultants or spreadsheets"],
+    image: STOCK_IMAGES.founders,
+    pill: "Payroll approved • 24 payslips",
+    solution: "/solutions/founders",
+    linkLabel: "Brigadely for founders",
   },
   {
-    pill:      "CFOs",
-    chipLabel: "CFOs & finance leads",
-    headline:  "Every payment, accounted for.",
-    copy:      "Own the full picture: every payment leaving the business, to staff, vendors and statutory bodies, recorded and auditable on one ledger.",
-    benefits:  [
-      "All outgoing payments on one ledger",
-      "Payment status for every pay period",
-      "Audit trail for every statutory filing",
-    ],
-    src: "/img/account.png",
-    alt: "Brigadely Accounts screen: the business account's naira balance, net spend on contractors, employees and expenses, and payroll history by month",
-  },
-  
-  {
-    pill:      "Finance teams",
-    chipLabel: "Finance & accounting teams",
-    headline:  "Close your books faster.",
-    copy:      "A full statutory deduction ledger and clean audit trails across every pay period, so month-end close is never a scramble.",
-    benefits:  [
-      "Deduction ledger exportable by pay period",
-      `Remittance status for ${LIVE_REMITTANCES}`,
-      "Audit-ready records for every filing",
-    ],
-    src: "/img/multi-image.png",
-    alt: "Brigadely payments screen on a laptop and tablet, with the employee payment list ready to export to CSV",
+    label: "CFOs & finance leads",
+    headline: "Every payment, accounted for.",
+    copy: "Own the full picture: every payment leaving the business, to staff, vendors and statutory bodies, recorded and auditable on one ledger.",
+    benefits: ["All outgoing payments on one ledger", "Payment status for every pay period", "Audit trail for every statutory filing"],
+    image: STOCK_IMAGES["finance-teams"],
+    pill: "Supplier invoice INV-0142 • Paid",
+    solution: "/solutions/finance-teams",
+    linkLabel: "Brigadely for finance leads",
   },
   {
-    pill:      "Accountants",
-    chipLabel: "Accountants & advisory firms",
+    label: "Finance & accounting teams",
+    headline: "Close your books faster.",
+    copy: "A full statutory deduction ledger and clean audit trails across every pay period, so month-end close is never a scramble.",
+    benefits: ["Deduction ledger exportable by pay period", `Remittance status for ${LIVE_REMITTANCES}`, "Audit-ready records for every filing"],
+    image: STOCK_IMAGES["hr-teams"],
+    pill: "PAYE and pension • Filed",
+    solution: "/solutions/finance-teams",
+    linkLabel: "Brigadely for finance teams",
+  },
+  {
     // Multi-client access is live (confirmed 2026-12-06). Per-client filing
     // calendars and deadline alerts aren't confirmed, so they aren't promised here.
-    headline:  "Every client, one dashboard.",
-    copy:      "Manage payroll and statutory remittance for multiple clients from one login. Every deduction, remittance and filing is recorded against each client, ready for your month-end review.",
-    benefits:  [
-      "All your clients from one login",
-      `${LIVE_REMITTANCES} remitted and filed for each client`,
-      "Remittance records ready to export per client",
-    ],
-    src: "/img/account.png",
-    alt: "Brigadely Accounts screen with a client's account balance and monthly payroll history",
+    label: "Accountants & advisory firms",
+    headline: "Every client, one dashboard.",
+    copy: "Manage payroll and statutory remittance for multiple clients from one login. Every deduction, remittance and filing is recorded against each client.",
+    benefits: ["All your clients from one login", `${LIVE_REMITTANCES} remitted and filed for each client`, "Remittance records ready to export per client"],
+    image: STOCK_IMAGES["accounting-firms"],
+    pill: "4 clients • One login",
+    solution: "/solutions/accounting-firms",
+    linkLabel: "Brigadely for accounting firms",
   },
 ];
 
-
-/* ── Check icon ───────────────────────────────────────────────────── */
-const Check = () => (
-  <span
-    className="inline-flex flex-shrink-0 items-center justify-center rounded-full mt-0.5"
-    style={{ width: 20, height: 20, backgroundColor: GREEN_MINT }}
-  >
-    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-      <path d="M1 4l2.5 2.5L9 1"
-            stroke={GREEN_DARK} strokeWidth="1.5"
-            strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  </span>
+/** A drawn tick (no icon library, no circle). */
+const Tick = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-primary" fill="none">
+    <path d="M3 8.5l3 3L13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-/* ── Arrow button ─────────────────────────────────────────────────── */
-const ArrowBtn = ({ onClick, label, children }) => (
-  <button
-    onClick={onClick}
-    aria-label={label}
-    className="flex items-center justify-center w-10 h-10 rounded-full transition-colors hover:bg-gray-50"
-    style={{ border: `1px solid ${PILL_EDGE}`, backgroundColor: "white", color: NEAR_BLACK }}
-  >
-    {children}
-  </button>
-);
-
-/* ── Component ────────────────────────────────────────────────────── */
-const WhoItsFor = () => {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const total      = personas.length;
-  const p          = personas[active];
-  const timerRef   = useRef(null);
-
-  const startTimer = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setActive((a) => (a + 1) % total);
-    }, 4000);
-  }, [total]);
-
-  useEffect(() => {
-    if (!paused) startTimer();
-    else if (timerRef.current) clearInterval(timerRef.current);
-    return () => clearInterval(timerRef.current);
-  }, [paused, startTimer]);
-
-  const pick = (i) => { setActive(i); startTimer(); };
-  const prev = () => { setActive((a) => (a - 1 + total) % total); startTimer(); };
-  const next = () => { setActive((a) => (a + 1) % total); startTimer(); };
-
+const WhoItsFor = ({ solutionHrefs = [] }) => {
+  const published = new Set(solutionHrefs);
   return (
-    <section id="who" style={{ backgroundColor: BONE }} className="py-24 px-4">
-      <div className="container mx-auto">
-
-        {/* ── Section header ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+    <section id="who" aria-labelledby="who-heading" className="scroll-mt-24 px-6 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
           <div>
-            <p
-              className="font-sans text-[11px] font-bold tracking-[0.18em] uppercase mb-5"
-              style={{ color: GREEN_DARK }}
-            >
-              Who it&apos;s for
-            </p>
-            <h2
-              className="text-4xl md:text-5xl lg:text-4xl max-w-xl"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontWeight: 900,
-                lineHeight: 0.93,
-                letterSpacing: "-0.025em",
-                color: NEAR_BLACK,
-              }}
-            >
-              Built for every operator{" "}
-              <span style={{ color: GREEN }}>running a business.</span>
+            <p className={`${EYEBROW} text-primary-dark`}>Who it&apos;s for</p>
+            <h2 id="who-heading" className={`${H2} mt-5 text-[#111111]`}>
+              Built for every operator <span className="text-primary">running a business.</span>
             </h2>
           </div>
+          <p className="max-w-md font-sans text-base leading-relaxed text-gray-600">
+            Whoever signs off the payments, Brigadely gives them the same ledger and the same record.
+          </p>
         </div>
 
-        {/* ── Pills + arrows ── */}
-        <div className="flex items-center justify-between gap-4 mb-10 flex-wrap">
-          <div className="flex items-center gap-2 flex-wrap">
-            {personas.map((pa, i) => (
-              <button
-                key={i}
-                onClick={() => pick(i)}
-                className="px-4 py-2 rounded-full text-sm font-sans font-semibold transition-all duration-150 cursor-pointer"
-                style={{
-                  backgroundColor: i === active ? GREEN : "white",
-                  color:           i === active ? "white"     : NEAR_BLACK,
-                  border:          `1px solid ${i === active ? GREEN : PILL_EDGE}`,
-                }}
-              >
-                {pa.pill}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <ArrowBtn onClick={prev} label="Previous persona">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M10 3L5 8l5 5"
-                      stroke="currentColor" strokeWidth="1.5"
-                      strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </ArrowBtn>
-            <ArrowBtn onClick={next} label="Next persona">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M6 3l5 5-5 5"
-                      stroke="currentColor" strokeWidth="1.5"
-                      strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </ArrowBtn>
-          </div>
-        </div>
-
-        {/* ── Two-column panel ── */}
-        <div
-          className="flex flex-col lg:flex-row gap-14 lg:gap-20 items-start"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-
-          {/* Text block */}
-          <div className="w-full lg:flex-1 order-1">
-            {/* Persona chip */}
-            <div
-              className="inline-block px-3 py-1.5 rounded-full text-xs font-sans font-semibold mb-6"
-              style={{ backgroundColor: GREEN_MINT, color: GREEN_DARK }}
-            >
-              {p.chipLabel}
-            </div>
-
-            <h3
-              className="text-2xl md:text-3xl lg:text-4xl mb-5"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontWeight: 900,
-                lineHeight: 1.05,
-                letterSpacing: "-0.02em",
-                color: NEAR_BLACK,
-              }}
-            >
-              {p.headline}
-            </h3>
-
-            <p className="font-sans text-base leading-relaxed mb-8" style={{ color: MUTED }}>
-              {p.copy}
-            </p>
-
-            <ul className="space-y-4">
-              {p.benefits.map((b, j) => (
-                <li
-                  key={j}
-                  className="flex items-start gap-3 font-sans text-sm leading-relaxed"
-                  style={{ color: NEAR_BLACK }}
-                >
-                  <Check/>
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Product screenshot */}
-          <div className="w-full lg:w-auto order-2 flex justify-center lg:justify-end">
-            <Image
-              src={p.src}
-              alt={p.alt}
-              width={1200}
-              height={900}
-              quality={95}
-              sizes="(max-width: 1024px) 100vw, 600px"
-              className="rounded-2xl w-full max-w-md lg:max-w-xl h-auto"
-            />
-          </div>
-
-        </div>
-
+        <ul className="mt-16 grid gap-6 md:grid-cols-2">
+          {personas.map((persona) => {
+            const href = published.has(persona.solution) ? persona.solution : null;
+            return (
+              <li key={persona.label} className="group flex flex-col overflow-hidden rounded-[28px] border border-gray-200 bg-white">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E2D3]">
+                  <Image
+                    src={persona.image.src}
+                    alt={persona.image.alt}
+                    fill
+                    sizes="(min-width: 1152px) 35rem, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+                  />
+                  <p aria-hidden="true" className={`${GLASS_PILL} absolute bottom-4 left-4 tabular-nums`}>
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                    {persona.pill}
+                  </p>
+                </div>
+                <div className="flex flex-1 flex-col p-7 md:p-9">
+                  <p className={`${EYEBROW} text-primary-dark`}>{persona.label}</p>
+                  <h3 className="mt-4 font-sans text-2xl font-black leading-tight tracking-[-0.02em] text-[#111111] md:text-[1.75rem]">
+                    {persona.headline}
+                  </h3>
+                  <p className="mt-4 font-sans text-[15px] leading-relaxed text-gray-600">{persona.copy}</p>
+                  <ul className="mt-6 space-y-2.5 border-t border-gray-100 pt-6">
+                    {persona.benefits.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-3 font-sans text-sm leading-relaxed text-[#111111]">
+                        <Tick />
+                        {benefit}
+                      </li>
+                    ))}
+                  </ul>
+                  {href && (
+                    <Link
+                      href={href}
+                      className={`mt-7 inline-flex items-center gap-1.5 self-start rounded-sm font-sans text-sm font-semibold text-primary-dark hover:underline ${FOCUS_RING}`}
+                    >
+                      {persona.linkLabel} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

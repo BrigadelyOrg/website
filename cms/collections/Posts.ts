@@ -190,7 +190,7 @@ export const Posts: CollectionConfig = {
       admin: {
         position: "sidebar",
         description:
-          "For articles read by people choosing a provider (comparisons, pricing, \"how to choose\"). Adds a trial and WhatsApp bar on phones and a one-time email prompt.",
+          "For articles read by people choosing a provider (comparisons, pricing, \"how to choose\"). Adds a trial and demo bar on phones and a one-time email prompt.",
       },
     },
     {

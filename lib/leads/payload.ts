@@ -51,9 +51,7 @@ export function subscribeData(input: SubscribeInput, download: { title: string; 
 }
 
 export function demoRequestData(input: DemoRequestInput, now: Date): PlunkData {
-  const consent = input.marketingOptIn
-    ? `${CONSENT_TEXT["demo-request"]} ${CONSENT_TEXT["demo-request-marketing"]}`
-    : CONSENT_TEXT["demo-request"];
+  const consent = `${CONSENT_TEXT["demo-request-terms"]} ${CONSENT_TEXT["demo-request"]}`;
   return compact({
     lead_type: "demo-request",
     name: input.name,
@@ -79,7 +77,7 @@ export function salesEmail(input: DemoRequestInput): { subject: string; html: st
     ["Phone / WhatsApp", input.phone],
     ["Company", input.company],
     ["Team size", input.headcount],
-    ["Wants guides by email", input.marketingOptIn ? "Yes" : "No"],
+    ["Accepted terms and mailing list", "Yes"],
     ["Sent from", a.page],
     ["First landed on", a.landing],
     ["Referrer", a.referrer],

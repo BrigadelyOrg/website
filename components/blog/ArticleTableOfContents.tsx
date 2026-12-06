@@ -1,6 +1,5 @@
 "use client";
 
-import { List } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
 
@@ -45,9 +44,6 @@ export default function ArticleTableOfContents({ entries, button }: ArticleTable
       className="flex max-h-[calc(100vh-9rem)] flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[0_16px_40px_-18px_rgba(17,17,17,0.22)]"
     >
       <div className="flex items-center gap-3 border-b border-gray-100 px-5 py-4">
-        <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-mint text-primary">
-          <List className="h-4 w-4" />
-        </span>
         <p id="toc-heading" className="font-sans text-base font-bold text-[#111111]">
           Table of Contents
         </p>

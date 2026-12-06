@@ -1,13 +1,12 @@
-import { ArrowRight, BookA } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
-import CalendlyButton from "@/components/CalendlyButton";
+import Cta from "@/components/cta/Cta";
+import DemoLink from "@/components/cta/DemoLink";
 import { JsonLd } from "@/components/JsonLd";
-import BlogCTA from "@/components/blog/BlogCTA";
 import PostCard from "@/components/blog/PostCard";
-import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
+import { BUTTON_SECONDARY, GridBackdrop, INK_BAND, TrustedLogos } from "@/components/pages/styles";
 import { FEATURE_PAGES, GLOSSARY_GUIDES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_NAV_ITEMS, type FeatureSlug } from "@/content/navigation";
 import { guidesForProduct } from "@/lib/blog/guides";
@@ -21,7 +20,7 @@ import FeatureCapabilities from "./FeatureCapabilities";
 import FeatureFaqs from "./FeatureFaqs";
 import FeatureHero from "./FeatureHero";
 import FeatureImage from "./FeatureImage";
-import { DEEP_GREEN_BG, EYEBROW, FOCUS_RING, H2, ON_DARK_ACCENT, PANEL_WIDTH, SCREENSHOT_SIZES } from "./shared";
+import { EYEBROW, FOCUS_RING, H2, ON_DARK_ACCENT, PANEL_WIDTH, SCREENSHOT_SIZES } from "./shared";
 
 /**
  * Metadata for a feature page: its briefed title (already ending in
@@ -83,7 +82,6 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
           <ul className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:justify-center lg:overflow-visible lg:px-0">
             {FEATURE_NAV_ITEMS.map((item) => {
               const current = item.href === navItem.href;
-              const Icon = item.icon;
               return (
                 // Below lg the row scrolls sideways, so the current page's pill goes first to stay in view.
                 <li key={item.href} className={cn("shrink-0", current && "max-lg:order-first")}>
@@ -98,7 +96,6 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
                       FOCUS_RING,
                     )}
                   >
-                    <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={2.25} />
                     {item.name}
                   </Link>
                 </li>
@@ -107,25 +104,7 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
           </ul>
         </nav>
 
-        <div className="mx-auto mt-14 max-w-6xl border-y border-gray-100 py-10">
-          <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
-            {TRUSTED_HEADING}
-          </p>
-          <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {TRUSTED_COMPANIES.map((company) => (
-              <li key={company.name}>
-                <Image
-                  src={company.src}
-                  alt={company.alt}
-                  width={company.width}
-                  height={company.height}
-                  sizes="160px"
-                  className="h-8 w-auto object-contain opacity-60 grayscale"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <TrustedLogos className="mx-auto mt-10 max-w-6xl border-y border-gray-100 px-0" />
       </div>
 
       {/* 3. Capabilities */}
@@ -133,8 +112,10 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
 
       {/* 4. How it connects to the ledger: a dark band, the image beside the three connections */}
       <section aria-labelledby="ledger-heading" className="px-3 lg:px-4">
-        <div className={`${PANEL_WIDTH} rounded-[28px] ${DEEP_GREEN_BG} px-6 py-20 sm:px-10 md:py-24 lg:px-14`}>
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className={`${PANEL_WIDTH} relative overflow-hidden rounded-[28px] ${INK_BAND} px-6 py-20 sm:px-10 md:py-24 lg:px-14`}>
+          <GridBackdrop tone="dark" />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-primary/20 blur-[130px]" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="order-2 lg:order-1">
               <FeatureImage
                 {...page.ledger.image}
@@ -151,10 +132,10 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
               </h2>
               <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-white/70">{page.ledger.intro}</p>
               <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
-                {page.ledger.links.map((link) => (
+                {page.ledger.links.map((link, index) => (
                   <li key={link.label} className="flex gap-5 py-6">
-                    <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10", ON_DARK_ACCENT)}>
-                      <link.icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.25} />
+                    <span aria-hidden="true" className={cn("w-7 shrink-0 pt-0.5 font-sans text-sm font-bold tabular-nums", ON_DARK_ACCENT)}>
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
                       <h3 className="font-sans text-base font-bold text-white">{link.label}</h3>
@@ -186,17 +167,14 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
               Browse the full glossary <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className="grid content-start gap-3 sm:grid-cols-2">
+          <ul className="grid content-start border-t-2 border-[#111111] sm:grid-cols-2 sm:gap-x-8">
             {page.glossary.map((guide) => (
-              <li key={guide}>
+              <li key={guide} className="border-b border-[#111111]/10">
                 <Link
                   href={`/glossary/${guide}`}
-                  className={`group flex h-full items-center gap-4 rounded-2xl bg-white p-4 pr-5 transition hover:shadow-[0_12px_32px_-20px_rgba(17,17,17,0.35)] ${FOCUS_RING}`}
+                  className={`group flex h-full items-center gap-4 rounded-sm py-4 ${FOCUS_RING}`}
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-mint text-primary">
-                    <BookA aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.25} />
-                  </span>
-                  <span className="flex-1 font-sans text-sm font-semibold leading-snug text-[#111111] transition-colors group-hover:text-primary">
+                  <span className="flex-1 font-sans text-[15px] font-semibold leading-snug text-[#111111] transition-colors group-hover:text-primary-dark">
                     {GLOSSARY_GUIDES[guide]}
                   </span>
                   <ArrowRight
@@ -238,16 +216,16 @@ export default async function FeaturePage({ slug }: { slug: FeatureSlug }) {
             <p className="mt-6 max-w-sm font-sans text-base leading-relaxed text-gray-600">
               Can&apos;t find the answer you need? Our team can walk you through it.
             </p>
-            <CalendlyButton
-              className={`mt-6 cursor-pointer rounded-full border border-[#111111]/20 bg-transparent px-6 py-3 font-sans text-sm font-semibold text-[#111111] transition duration-200 hover:border-[#111111]/50 ${FOCUS_RING}`}
-            />
+            <DemoLink className={`${BUTTON_SECONDARY} mt-6 py-3`} />
           </div>
           <FeatureFaqs faqs={page.faqs} />
         </div>
       </section>
 
-      {/* 7. Closing banner, shared with the blog (mirrors the home page's closing CTA) */}
-      <BlogCTA className="pb-24 pt-0 md:pt-0" />
+      {/* 7. Closing band: free trial and demo */}
+      <div className="px-3 pb-6 lg:px-4">
+        <Cta stage="decision" tone="dark" placement={`product-${slug}-end`} className={PANEL_WIDTH} />
+      </div>
     </main>
   );
 }

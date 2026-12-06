@@ -9,12 +9,7 @@ import { useState } from "react";
 import { LuMenu } from "react-icons/lu";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import {
-  FEATURE_NAV_ITEMS,
-  PLATFORM_MENU,
-  RESOURCE_NAV,
-  SECTION_NAV,
-} from "@/content/navigation";
+import { PLATFORM_GROUPS, PLATFORM_MENU, RESOURCE_GROUPS, SECTION_NAV } from "@/content/navigation";
 import { SIGNIN_URL, SIGNUP_URL } from "@/lib/site";
 
 const FOCUS_RING =
@@ -29,7 +24,7 @@ const isCurrentPath = (pathname, href) =>
  * sections. The desktop menu (Nav.tsx) is in every page's HTML for crawlers;
  * this sheet only renders while open.
  */
-const MobileNav = () => {
+const MobileNav = ({ solutionGroups = [] }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(null);
@@ -40,8 +35,47 @@ const MobileNav = () => {
   };
   const closeMenu = () => onOpenChange(false);
 
-  /** A collapsible group of links: "platform" or "resources". */
-  const section = (id, label, items, extra) => {
+  /** A list of menu links, each with its one-line subtitle. */
+  const linkList = (items, labelledBy) => (
+    <ul aria-labelledby={labelledBy} className="space-y-0.5">
+      {items.map((item) => {
+        const current = isCurrentPath(pathname, item.href);
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              onClick={closeMenu}
+              aria-current={current ? "page" : undefined}
+              className={`block rounded-lg px-2 py-2.5 transition-colors hover:bg-[#F4EFE4]/70 ${FOCUS_RING}`}
+            >
+              <span className={`block font-sans text-[15px] font-semibold ${current ? "text-primary-dark" : "text-[#111111]"}`}>
+                {item.name}
+              </span>
+              {item.subtitle && <span className="block font-sans text-xs leading-snug text-gray-600">{item.subtitle}</span>}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  /** Groups of links, each under a small uppercase heading. */
+  const groupedLinks = (id, groups) =>
+    groups.map((group, index) => {
+      const headingId = `mobile-nav-${id}-${index}`;
+      return (
+        <div key={group.heading} className="mt-3 first:mt-0">
+          <p id={headingId} className="px-2 pb-1 pt-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-gray-600">
+            {group.heading}
+          </p>
+          {linkList(group.items, headingId)}
+          {group.link && moreLink(group.link)}
+        </div>
+      );
+    });
+
+  /** A collapsible section of the menu: "platform" or "resources". */
+  const section = (id, label, children) => {
     const isExpanded = expanded === id;
     const panelId = `mobile-nav-${id}`;
     return (
@@ -60,37 +94,22 @@ const MobileNav = () => {
           />
         </button>
         <div id={panelId} hidden={!isExpanded} className="pb-4">
-          <ul className="space-y-1">
-            {items.map((item) => {
-              const Icon = item.icon;
-              const current = isCurrentPath(pathname, item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={closeMenu}
-                    aria-current={current ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-gray-50 ${FOCUS_RING}`}
-                  >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-mint text-primary">
-                      <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={2.25} />
-                    </span>
-                    <span className="min-w-0">
-                      <span className={`block font-sans text-[15px] font-semibold ${current ? "text-primary" : "text-[#111111]"}`}>
-                        {item.name}
-                      </span>
-                      <span className="block font-sans text-xs leading-snug text-gray-500">{item.subtitle}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          {extra}
+          {children}
         </div>
       </div>
     );
   };
+
+  /** A labelled "see all" link under a section's links. */
+  const moreLink = (link) => (
+    <Link
+      href={link.href}
+      onClick={closeMenu}
+      className={`mt-2 inline-flex items-center gap-1.5 rounded-sm px-2 font-sans text-sm font-semibold text-primary-dark ${FOCUS_RING}`}
+    >
+      {link.label} <span aria-hidden="true">→</span>
+    </Link>
+  );
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -113,16 +132,14 @@ const MobileNav = () => {
           {section(
             "platform",
             PLATFORM_MENU.heading,
-            FEATURE_NAV_ITEMS,
-            <Link
-              href={PLATFORM_MENU.link.href}
-              onClick={closeMenu}
-              className={`mt-2 inline-flex items-center gap-1.5 rounded-sm px-2 font-sans text-sm font-semibold text-primary ${FOCUS_RING}`}
-            >
-              {PLATFORM_MENU.link.label} <span aria-hidden="true">→</span>
-            </Link>,
+            <>
+              {groupedLinks("platform", PLATFORM_GROUPS)}
+              {moreLink(PLATFORM_MENU.link)}
+            </>,
           )}
-          {SECTION_NAV.map((link) => {
+          {/* With CMS pages in the "Who it's for" menu, it opens like the other sections. */}
+          {solutionGroups.length > 0 && section("who", "Who it's for", groupedLinks("who", solutionGroups))}
+          {(solutionGroups.length > 0 ? SECTION_NAV.filter((link) => link.href !== "/#who") : SECTION_NAV).map((link) => {
             // Current page: green, like the current page in the collapsible sections.
             const current = isCurrentPath(pathname, link.href);
             return (
@@ -139,7 +156,7 @@ const MobileNav = () => {
               </Link>
             );
           })}
-          {section("resources", "Resources", RESOURCE_NAV)}
+          {section("resources", "Resources", groupedLinks("resources", RESOURCE_GROUPS))}
         </nav>
 
         <div className="mt-auto flex flex-col items-center gap-4 pt-8">

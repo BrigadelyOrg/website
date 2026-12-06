@@ -5,9 +5,11 @@ import type { ReactNode } from "react";
 import FeatureFaqs from "@/components/features/FeatureFaqs";
 import { EYEBROW, FOCUS_RING, H2 } from "@/components/features/shared";
 import { formatPostDate } from "@/lib/blog/format";
-import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
+
 import { TOOLS } from "@/lib/tools";
 import { cn } from "@/lib/utils";
+import Cta from "@/components/cta/Cta";
+import { GridBackdrop } from "@/components/pages/styles";
 
 type ToolLayoutProps = {
   slug: string;
@@ -32,8 +34,9 @@ export default function ToolLayout({ slug, title, intro, calculator, method, eff
   const others = TOOLS.filter((tool) => tool.slug !== slug);
   return (
     <main>
-      <section className="bg-[#F4EFE4] px-6 pb-16 pt-32 lg:pt-40">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative overflow-hidden bg-[#F4EFE4] px-6 pb-16 pt-32 lg:pt-40">
+        <GridBackdrop />
+        <div className="relative mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="font-sans text-sm text-gray-600">
             <Link href="/" className={cn("rounded-sm hover:text-primary-dark", FOCUS_RING)}>Home</Link>
             <span aria-hidden="true" className="mx-2">›</span>
@@ -107,21 +110,15 @@ export default function ToolLayout({ slug, title, intro, calculator, method, eff
         </div>
       </section>
 
-      <section aria-labelledby="tool-cta-heading" className="px-6 py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 id="tool-cta-heading" className={cn(H2, "text-[#111111]")}>
-            Run this automatically every month with <span className="text-primary">Brigadely.</span>
-          </h2>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={cn("rounded-full bg-primary px-7 py-4 font-sans text-sm font-semibold text-white hover:bg-primary-dark", FOCUS_RING)}>
-              {TRIAL_CTA}
-            </Link>
-            <Link href="/book-a-demo" className={cn("rounded-full border border-[#111111]/20 px-7 py-4 font-sans text-sm font-semibold text-[#111111] hover:border-[#111111]/50", FOCUS_RING)}>
-              Book a demo
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="px-3 pb-6 lg:px-4">
+        <Cta
+          stage="decision"
+          tone="dark"
+          placement="tool-end"
+          heading="Run this automatically every month with Brigadely."
+          className="mx-auto max-w-[88rem]"
+        />
+      </div>
     </main>
   );
 }

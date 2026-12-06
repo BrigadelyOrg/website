@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import CalendlyButton from "@/components/CalendlyButton";
+import Cta from "@/components/cta/Cta";
+import DemoLink from "@/components/cta/DemoLink";
 import { JsonLd } from "@/components/JsonLd";
 import Testimonials from "@/components/Testimonials";
-import {
-  DEEP_GREEN_BG,
-  EYEBROW,
-  FOCUS_RING,
-  H2,
-  ON_DARK_ACCENT,
-  PANEL_WIDTH,
-  TILE_STYLES,
-} from "@/components/features/shared";
+import { EYEBROW, FOCUS_RING, H2, ON_DARK_ACCENT, PANEL_WIDTH } from "@/components/features/shared";
+import { GridBackdrop, INK_BAND, TrustedLogos } from "@/components/pages/styles";
 import { BillingProvider, BillingSwitch, ByBilling } from "@/components/pricing/Billing";
 import CostEstimator from "@/components/pricing/CostEstimator";
 import { COMING_SOON } from "@/content/capabilities";
-import { TRUSTED_COMPANIES, TRUSTED_HEADING } from "@/content/customers";
 import {
   EVERY_PLAN_RULES,
   INCLUDED,
@@ -33,7 +25,7 @@ import {
   type Plan,
 } from "@/content/pricing";
 import { buildMetadata } from "@/lib/metadata";
-import { SIGNUP_URL, TRIAL_CTA, TRIAL_LABEL } from "@/lib/site";
+import { SIGNUP_URL, TRIAL_LABEL } from "@/lib/site";
 import { breadcrumbSchema, softwareApplicationSchema } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
@@ -199,9 +191,10 @@ export default function PricingPage() {
         */}
         <section
           aria-labelledby="pricing-heading"
-          className="bg-[linear-gradient(180deg,#F4EFE4_0%,#FFFFFF_34rem)] px-6 pt-36 lg:pt-44"
+          className="relative bg-[linear-gradient(180deg,#F4EFE4_0%,#FFFFFF_34rem)] px-6 pt-36 lg:pt-44"
         >
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <GridBackdrop className="h-[34rem]" />
+          <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
             <p className={cn(EYEBROW, "text-primary-dark")}>Pricing</p>
             <h1
               id="pricing-heading"
@@ -214,11 +207,11 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="mt-12 flex justify-center">
+          <div className="relative mt-12 flex justify-center">
             <BillingSwitch maxSaving={MAX_YEARLY_SAVING} className="bg-gray-100" />
           </div>
 
-          <div className="mx-auto mt-10 max-w-6xl">
+          <div className="relative mx-auto mt-10 max-w-6xl">
             <h2 className="sr-only">Plans</h2>
             <PlanGrid />
 
@@ -230,14 +223,14 @@ export default function PricingPage() {
                 </p>
                 <p className="mt-1 font-sans text-sm text-gray-600">Our plans cover teams of up to {MAX_STAFF} staff.</p>
               </div>
-              <CalendlyButton
+              <DemoLink
                 className={cn(
-                  "shrink-0 cursor-pointer self-start rounded-full bg-[#111111] px-7 py-3.5 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-primary sm:self-auto",
+                  "shrink-0 self-start rounded-full bg-[#111111] px-7 py-3.5 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-primary sm:self-auto",
                   FOCUS_RING,
                 )}
               >
                 Talk to us
-              </CalendlyButton>
+              </DemoLink>
             </div>
 
             {/* Rules on every plan, stated once */}
@@ -256,35 +249,17 @@ export default function PricingPage() {
         </section>
 
         {/* 2. Customer logos */}
-        <div className="px-6 pt-20">
-          <div className="mx-auto max-w-6xl border-y border-gray-100 py-10">
-            <p className="text-center font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
-              {TRUSTED_HEADING}
-            </p>
-            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-              {TRUSTED_COMPANIES.map((company) => (
-                <li key={company.name}>
-                  <Image
-                    src={company.src}
-                    alt={company.alt}
-                    width={company.width}
-                    height={company.height}
-                    sizes="160px"
-                    className="h-8 w-auto object-contain opacity-60 grayscale"
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <TrustedLogos className="mx-auto mt-20 max-w-6xl border-y border-gray-100 px-0" />
 
         {/* Customer quotes from the CMS; renders nothing until one is published. */}
         <Testimonials className="pb-0" />
 
         {/* 3. Cost estimator: team size in, plan and monthly cost out (content/pricing.ts). */}
-        <section aria-labelledby="estimator-heading" className="mt-20 px-3 lg:px-4">
-          <div className={cn(PANEL_WIDTH, "rounded-[28px] px-6 py-20 sm:px-10 md:py-24 lg:px-14", DEEP_GREEN_BG)}>
-            <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <section id="estimator" aria-labelledby="estimator-heading" className="mt-20 scroll-mt-24 px-3 lg:px-4">
+          <div className={cn(PANEL_WIDTH, "relative overflow-hidden rounded-[28px] px-6 py-20 sm:px-10 md:py-24 lg:px-14", INK_BAND)}>
+            <GridBackdrop tone="dark" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-primary/25 blur-[130px]" />
+            <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
               <div>
                 <p className={cn(EYEBROW, ON_DARK_ACCENT)}>Cost estimator</p>
                 <h2 id="estimator-heading" className={cn(H2, "mt-5 text-white")}>
@@ -303,27 +278,27 @@ export default function PricingPage() {
         {/* 4. What every plan includes, beyond the grid */}
         <section aria-labelledby="included-heading" className="px-6 py-24 md:py-28">
           <div className="mx-auto max-w-6xl">
-            <p className={cn(EYEBROW, "text-primary")}>Included</p>
+            <p className={cn(EYEBROW, "text-primary-dark")}>Included</p>
             <h2 id="included-heading" className={cn(H2, "mt-5 max-w-2xl text-[#111111]")}>
               What every plan <span className="text-primary">includes.</span>
             </h2>
             <ul className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {INCLUDED.map(({ text, icon: Icon, href }, i) => (
+              {INCLUDED.map(({ text, href }, i) => (
                 <li
                   key={text}
                   className={cn(
-                    "relative flex flex-col gap-8 rounded-[20px] bg-[#F4EFE4] p-6",
+                    "relative flex flex-col gap-10 rounded-b-[20px] border-t-2 border-[#111111] bg-[#F4EFE4] p-6",
                     href && "transition hover:bg-[#EFE8DA]",
                   )}
                 >
-                  <span className={cn("grid h-11 w-11 place-items-center rounded-xl", TILE_STYLES[i % TILE_STYLES.length])}>
-                    <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2.25} />
+                  <span aria-hidden="true" className="font-sans text-sm font-bold tabular-nums text-primary-dark">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   {href ? (
                     // The ::after overlay stretches the link over the whole card.
                     <Link
                       href={href}
-                      className="group font-sans text-base font-bold leading-snug text-[#111111] after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
+                      className="group font-sans text-base font-bold leading-snug text-[#111111] after:absolute after:inset-0 after:rounded-b-[20px] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
                     >
                       {text}{" "}
                       <span aria-hidden="true" className="text-primary transition-transform group-hover:translate-x-0.5">
@@ -340,36 +315,16 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* 5. Closing banner */}
-        <section aria-labelledby="pricing-cta-heading" className="px-6 pb-24">
-          <div className="mx-auto max-w-6xl rounded-3xl bg-[#F4EFE4] px-6 py-16 text-center md:px-16 md:py-20">
-            <h2
-              id="pricing-cta-heading"
-              className="mx-auto max-w-3xl text-balance font-sans text-4xl font-black leading-[0.95] tracking-[-0.03em] text-[#111111] md:text-5xl"
-            >
-              Not sure which plan is right for <span className="text-primary">you?</span>
-            </h2>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Link
-                href={SIGNUP_URL}
-                target="_blank"
-                rel="noopener"
-                className={cn(
-                  "rounded-full bg-primary px-8 py-4 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-primary-dark",
-                  FOCUS_RING,
-                )}
-              >
-                {TRIAL_CTA}
-              </Link>
-              <CalendlyButton
-                className={cn(
-                  "cursor-pointer rounded-full border border-[#111111]/20 bg-transparent px-8 py-4 font-sans text-sm font-semibold text-[#111111] transition duration-200 hover:border-[#111111]/50",
-                  FOCUS_RING,
-                )}
-              />
-            </div>
-          </div>
-        </section>
+        {/* 5. Closing band */}
+        <div className="px-3 pb-6 lg:px-4">
+          <Cta
+            stage="decision"
+            tone="dark"
+            placement="pricing-end"
+            heading="Not sure which plan is right for you?"
+            className={PANEL_WIDTH}
+          />
+        </div>
       </BillingProvider>
     </main>
   );

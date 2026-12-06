@@ -17,7 +17,7 @@ import { track } from "./track";
 export const CTA_EVENT = EVENTS.ctaClick;
 
 /** Link or button text that marks a primary conversion CTA. */
-const CTA_TEXT = /\b(start free|book a call)\b/i;
+const CTA_TEXT = /\b(start free|book a call|book a demo)\b/i;
 const MAX_LABEL_LENGTH = 100;
 
 const textOf = (element: HTMLElement) =>

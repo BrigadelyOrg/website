@@ -1,12 +1,13 @@
 import { demoRequestData, PLUNK_EVENTS, salesEmail } from "@/lib/leads/payload";
-import { contactExists, describePlunkError, plunkConfig, sendEmail, trackEvent } from "@/lib/leads/plunk";
+import { describePlunkError, plunkConfig, sendEmail, trackEvent } from "@/lib/leads/plunk";
 import { allowRequest, clientKey } from "@/lib/leads/rate-limit";
 import { json, TRY_AGAIN } from "@/lib/leads/respond";
 import { isBot, validateDemoRequest } from "@/lib/leads/validate";
 
 /**
  * POST /api/demo-request: the /book-a-demo form. The person is saved in Plunk
- * (event "demo-request" with their details and source), then the sales inbox
+ * as a subscribed contact (event "demo-request" with their details, source and
+ * the terms they accepted), then the sales inbox
  * (SALES_NOTIFY_EMAIL) gets a notification through Plunk. Optionally, the
  * lead is also forwarded to LEAD_WEBHOOK_URL (e.g. a CRM).
  * Nothing is stored here, and nothing identifying is logged.
@@ -28,18 +29,15 @@ export async function POST(request: Request) {
     return json(503, { ok: false, error: TRY_AGAIN });
   }
 
-  // Asking for a demo is not consent to marketing email. A new contact is
-  // created unsubscribed; an existing contact keeps their choice, unless the
-  // box was ticked. If Plunk can't tell us, assume new (the privacy-safe side).
-  let subscribed: boolean | undefined = true;
-  if (!input.marketingOptIn) subscribed = (await contactExists(input.email)) === true ? undefined : false;
-
+  // The form tells people that requesting a demo adds them to the mailing
+  // list (and they must accept the terms and privacy policy), so they are
+  // saved as subscribed. Every marketing email lets them unsubscribe.
   let contactId: string | null;
   try {
     ({ contactId } = await trackEvent({
       event: PLUNK_EVENTS["demo-request"],
       email: input.email,
-      subscribed,
+      subscribed: true,
       data: demoRequestData(input, new Date()),
     }));
   } catch (error) {

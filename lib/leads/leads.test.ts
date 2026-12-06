@@ -34,12 +34,16 @@ describe("validateSubscribe", () => {
 });
 
 describe("validateDemoRequest", () => {
-  const valid = { name: "Ada Obi", email: "ada@example.com", phone: "+234 801 234 5678", company: "Acme", headcount: "21-60", attribution };
+  const valid = { name: "Ada Obi", email: "ada@example.com", phone: "+234 801 234 5678", company: "Acme", headcount: "21-60", acceptedTerms: true, attribution };
 
-  it("accepts a complete request; marketing is off unless ticked", () => {
+  it("accepts a complete request with the terms accepted", () => {
     const result = validateDemoRequest(valid);
-    expect(result.ok && result.value.marketingOptIn).toBe(false);
-    expect(validateDemoRequest({ ...valid, marketingOptIn: true }).ok && true).toBe(true);
+    expect(result.ok && result.value.acceptedTerms).toBe(true);
+  });
+
+  it("refuses a request without the terms accepted", () => {
+    expect(validateDemoRequest({ ...valid, acceptedTerms: false })).toEqual({ ok: false, error: "Please accept the Terms of Service and Privacy Policy." });
+    expect(validateDemoRequest({ ...valid, acceptedTerms: "on" }).ok).toBe(false);
   });
 
   it("requires every field", () => {
@@ -71,16 +75,17 @@ describe("Plunk contact data", () => {
     });
   });
 
-  it("stores the demo request details and records marketing consent only when given", () => {
-    const input = { name: "Ada Obi", email: "a@b.co", phone: "+2348012345678", company: "Acme", headcount: "21-60" as const, marketingOptIn: false, attribution };
+  it("stores the demo request details and the wording accepted", () => {
+    const input = { name: "Ada Obi", email: "a@b.co", phone: "+2348012345678", company: "Acme", headcount: "21-60" as const, acceptedTerms: true as const, attribution };
     const data = demoRequestData(input, NOW);
     expect(data).toEqual(expect.objectContaining({ lead_type: "demo-request", first_name: "Ada", company: "Acme", headcount_band: "21-60" }));
-    expect(data.consent_text).toBe("We'll use these details to arrange your demo.");
-    expect(demoRequestData({ ...input, marketingOptIn: true }, NOW).consent_text).toContain("Send me occasional guides");
+    expect(data.consent_text).toBe(
+      "I accept the Terms of Service and Privacy Policy. We'll use your details to arrange your demo and add you to our mailing list for occasional guides. Unsubscribe any time.",
+    );
   });
 
   it("escapes HTML in the sales email", () => {
-    const { html, subject } = salesEmail({ name: "<b>x</b>", email: "a@b.co", phone: "+2348012345678", company: "A\nB", headcount: "1-20", marketingOptIn: false, attribution });
+    const { html, subject } = salesEmail({ name: "<b>x</b>", email: "a@b.co", phone: "+2348012345678", company: "A\nB", headcount: "1-20", acceptedTerms: true, attribution });
     expect(html).toContain("&lt;b&gt;x&lt;/b&gt;");
     expect(subject).not.toMatch(/[\r\n]/);
   });

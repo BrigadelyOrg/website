@@ -8,15 +8,15 @@
  */
 import {
   Banknote,
-  BookA,
   Globe,
-  Newspaper,
   Package,
   Receipt,
   ShieldCheck,
   Truck,
   type LucideIcon,
 } from "lucide-react";
+
+import { TAX_TOOLS_ENABLED } from "@/lib/tools";
 
 export const FEATURE_SLUGS = [
   "payroll",
@@ -33,11 +33,12 @@ export type NavItem = {
   name: string;
   href: string;
   /** One line under the name in the menus. */
-  subtitle: string;
-  icon: LucideIcon;
+  subtitle?: string | null;
+  /** Used by the product page switcher; the menus show text only. */
+  icon?: LucideIcon;
 };
 
-export const FEATURE_NAV: Record<FeatureSlug, NavItem> = {
+export const FEATURE_NAV: Record<FeatureSlug, NavItem & { subtitle: string; icon: LucideIcon }> = {
   payroll: {
     name: "Payroll",
     href: "/payroll",
@@ -77,7 +78,13 @@ export const FEATURE_NAV: Record<FeatureSlug, NavItem> = {
 };
 
 /** The six feature pages in menu order. */
-export const FEATURE_NAV_ITEMS: readonly NavItem[] = FEATURE_SLUGS.map((slug) => FEATURE_NAV[slug]);
+export const FEATURE_NAV_ITEMS = FEATURE_SLUGS.map((slug) => FEATURE_NAV[slug]);
+
+/** "The Platform" menu's two columns. */
+export const PLATFORM_GROUPS: readonly NavGroup[] = [
+  { heading: "Pay people", items: [FEATURE_NAV.payroll, FEATURE_NAV["statutory-compliance"], FEATURE_NAV["contractor-payments"]] },
+  { heading: "Control spend", items: [FEATURE_NAV["expense-management"], FEATURE_NAV["vendor-payments"], FEATURE_NAV["asset-management"]] },
+];
 
 /** The left panel of "The Platform" mega-menu. */
 export const PLATFORM_MENU = {
@@ -94,10 +101,55 @@ export const PLATFORM_MENU = {
   link: { label: "See how it works", href: "/#how-it-works" },
 } as const;
 
-export const RESOURCE_NAV: readonly NavItem[] = [
-  { name: "Blog", href: "/blog", subtitle: "Guides & compliance updates", icon: Newspaper },
-  { name: "Glossary", href: "/glossary", subtitle: "Payroll, tax & finance definitions", icon: BookA },
+export type NavGroup = {
+  heading: string;
+  items: readonly NavItem[];
+  /** An optional "see all" link under the group's items. */
+  link?: { label: string; href: string };
+};
+
+/**
+ * The Resources menu, in two groups. The calculators (and the /tools index)
+ * only appear once NEXT_PUBLIC_ENABLE_TAX_TOOLS is on (lib/tools.ts), since
+ * their pages 404 until then; the cost estimator on /pricing is always live.
+ */
+export const RESOURCE_GROUPS: readonly NavGroup[] = [
+  {
+    heading: "Learn",
+    items: [
+      { name: "Blog", href: "/blog", subtitle: "Guides & compliance updates" },
+      { name: "Glossary", href: "/glossary", subtitle: "Payroll, tax & finance definitions" },
+    ],
+  },
+  {
+    heading: "Tools",
+    items: [
+      {
+        name: "Cost estimator",
+        href: "/pricing#estimator",
+        subtitle: "Your monthly Brigadely cost by team size",
+      },
+      ...(TAX_TOOLS_ENABLED
+        ? [
+            {
+              name: "PAYE calculator",
+              href: "/tools/paye-calculator",
+              subtitle: "PAYE and take-home pay under the 2026 rules",
+            },
+            {
+              name: "Employee cost calculator",
+              href: "/tools/employee-cost-calculator",
+              subtitle: "What a hire costs your business each month",
+            },
+          ]
+        : []),
+    ],
+    link: TAX_TOOLS_ENABLED ? { label: "All free tools", href: "/tools" } : undefined,
+  },
 ];
+
+/** Every Resources link, ungrouped (the menu button uses it to show the current section). */
+export const RESOURCE_NAV: readonly NavItem[] = RESOURCE_GROUPS.flatMap((group) => group.items);
 
 /**
  * The header's top-level links: home page sections and the pricing page. The
