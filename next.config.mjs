@@ -24,6 +24,10 @@ const nextConfig = {
       // The glossary term was renamed in the CMS (FIRS became NRS) on 2026-12. Google
       // still ranks the old URL, so it must keep working.
       { source: "/glossary/firs-vs-sirs", destination: "/glossary/nrs-vs-sirs", permanent: true },
+      // TODO(selim): old pricing or plan page URLs, if any existed before /pricing,
+      // e.g. { source: "/plans", destination: "/pricing", permanent: true }.
+      // Redirects for CMS content (articles, glossary terms) live in /admin → Redirects
+      // and are added automatically when a published slug changes.
     ];
   },
   async headers() {
