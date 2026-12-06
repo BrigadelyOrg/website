@@ -36,11 +36,6 @@ const config = {
         // Primary system (Bujeti design standard)
         sans: ["var(--font-inter)", "sans-serif"],
         serif: ["var(--font-libre-baskerville)", "serif"],
-        // Legacy local fonts available via utility classes
-        "greycliff-regular": ["var(--font-greycliff-regular)", "sans-serif"],
-        "greycliff-bold": ["var(--font-greycliff-bold)", "sans-serif"],
-        "greycliff-medium": ["var(--font-greycliff-medium)", "sans-serif"],
-        "diatype": ["var(--font-diatype-regular)", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {
