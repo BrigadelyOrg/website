@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { BRAND_GREEN } from "@/lib/brand";
+import { SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
 
 const GREEN = BRAND_GREEN;
 
@@ -98,15 +99,16 @@ const HowItWorks = () => {
 
         {/* CTA nudge */}
         <div className="mt-12 flex flex-wrap items-center gap-4">
-          <Link href="https://app.brigadely.com/signup" target="_blank">
-            <button
-              className="px-8 py-4 rounded-full font-sans font-semibold text-sm text-white transition duration-200 hover:opacity-90"
-              style={{ backgroundColor: GREEN }}
-            >
-              Start free trial
-            </button>
+          <Link
+            href={SIGNUP_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-block px-8 py-4 rounded-full font-sans font-semibold text-sm text-white transition duration-200 hover:opacity-90"
+            style={{ backgroundColor: GREEN }}
+          >
+            Start free trial
           </Link>
-          <p className="font-sans text-sm text-gray-400">30 days free. No commitment required.</p>
+          <p className="font-sans text-sm text-gray-400">{TRIAL_DAYS} days free. No commitment required.</p>
         </div>
 
       </div>

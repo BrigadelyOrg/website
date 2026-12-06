@@ -4,7 +4,7 @@ import Link from "next/link";
 import CalendlyButton from "@/components/CalendlyButton";
 import type { FeaturePageContent } from "@/content/featurePages";
 import type { NavItem } from "@/content/navigation";
-import { SIGNUP_URL } from "@/lib/site";
+import { SIGNUP_URL, TRIAL_CTA, TRIAL_DAYS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 import FeatureImage from "./FeatureImage";
@@ -19,7 +19,7 @@ import {
 } from "./shared";
 
 /** Wording from the home page (its CTA and "How it works" footnote). */
-const REASSURANCE = ["30 days free", "No commitment required"];
+const REASSURANCE = [`${TRIAL_DAYS} days free`, "No commitment required"];
 
 /** The split hero's image column: about 46% of the panel from lg, which stops growing at 88rem. */
 const SPLIT_HERO_SIZES = "(min-width: 1408px) 41rem, (min-width: 960px) 46vw, 100vw";
@@ -77,7 +77,7 @@ export default function FeatureHero({ page, navItem }: FeatureHeroProps) {
             FOCUS_RING,
           )}
         >
-          Start free - 30 days
+          {TRIAL_CTA}
         </Link>
         <CalendlyButton
           className={cn(

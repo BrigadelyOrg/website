@@ -7,6 +7,7 @@ import { Globe } from "lucide-react";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 import Image from "next/image";
+import { SIGNUP_URL } from "@/lib/site";
 
 const Header = () => {
   const pathname = usePathname();
@@ -59,10 +60,13 @@ const Header = () => {
                 <Globe size={13} className="text-gray-400" />
                 <span>Nigeria</span>
               </div>
-              <Link href="https://app.brigadely.com/signup" target="_blank">
-                <div className="px-5 py-2.5 bg-[#0a8754] text-white text-sm font-semibold font-sans rounded-full hover:bg-[#076b43] active:scale-95 transition duration-200 whitespace-nowrap">
-                  Start free trial
-                </div>
+              <Link
+                href={SIGNUP_URL}
+                target="_blank"
+                rel="noopener"
+                className="px-5 py-2.5 bg-primary text-white text-sm font-semibold font-sans rounded-full hover:bg-primary-dark active:scale-95 transition duration-200 whitespace-nowrap"
+              >
+                Start free trial
               </Link>
             </div>
 

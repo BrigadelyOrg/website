@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { shortTermName } from "@/lib/glossary/categories";
-import { SIGNUP_URL } from "@/lib/site";
+import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
 /**
  * What the headline offers to automate: the term itself ("Automate PAYE…"), or
@@ -41,7 +41,7 @@ export default function GlossaryCTA({ term }: { term: string }) {
           rel="noopener"
           className="rounded-full bg-primary px-7 py-3.5 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
-          Start free - 30 days
+          {TRIAL_CTA}
         </Link>
         <span className="font-sans text-xs text-gray-500">No commitment required.</span>
       </div>

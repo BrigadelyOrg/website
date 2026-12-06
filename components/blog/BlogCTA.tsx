@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import CalendlyButton from "@/components/CalendlyButton";
-import { SIGNUP_URL } from "@/lib/site";
+import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type BlogCTAProps = {
@@ -38,7 +38,7 @@ export default function BlogCTA({ className }: BlogCTAProps) {
             rel="noopener"
             className="rounded-full bg-[#0a8754] px-8 py-4 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-[#076b43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a8754] focus-visible:ring-offset-2"
           >
-            Start free - 30 days
+            {TRIAL_CTA}
           </Link>
           <CalendlyButton className="cursor-pointer rounded-full border border-[#111111]/20 bg-transparent px-8 py-4 font-sans text-sm font-semibold text-[#111111] transition duration-200 hover:border-[#111111]/50" />
         </div>

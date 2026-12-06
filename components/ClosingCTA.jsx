@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import CalendlyButton from "@/components/CalendlyButton";
 import { BRAND_GREEN } from "@/lib/brand";
+import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
 const GREEN = BRAND_GREEN;
 const BONE = "#F4EFE4";
@@ -43,13 +44,14 @@ const ClosingCTA = () => {
 
         {/* CTAs */}
         <div className="flex flex-wrap justify-center gap-3 mb-5">
-          <Link href="https://app.brigadely.com/signup" target="_blank">
-            <button
-              className="px-8 py-4 rounded-full font-sans font-semibold text-sm text-white transition duration-200 hover:opacity-90"
-              style={{ backgroundColor: GREEN }}
-            >
-              Start free - 30 days
-            </button>
+          <Link
+            href={SIGNUP_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-block px-8 py-4 rounded-full font-sans font-semibold text-sm text-white transition duration-200 hover:opacity-90"
+            style={{ backgroundColor: GREEN }}
+          >
+            {TRIAL_CTA}
           </Link>
           <CalendlyButton className="border border-[#111111]/20 text-[#111111] px-8 py-4 rounded-full font-sans font-semibold text-sm hover:border-[#111111]/50 transition duration-200 bg-transparent cursor-pointer" />
         </div>

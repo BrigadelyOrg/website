@@ -15,6 +15,7 @@ import {
   RESOURCE_NAV,
   SECTION_NAV,
 } from "@/content/navigation";
+import { SIGNIN_URL, SIGNUP_URL } from "@/lib/site";
 
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
@@ -143,14 +144,14 @@ const MobileNav = () => {
 
         <div className="mt-auto flex flex-col items-center gap-4 pt-8">
           <Link
-            href="https://app.brigadely.com/signin"
+            href={SIGNIN_URL}
             target="_blank"
             className="font-sans text-sm font-medium text-gray-600 hover:text-gray-900"
           >
             Sign in
           </Link>
           <Link
-            href="https://app.brigadely.com/signup"
+            href={SIGNUP_URL}
             target="_blank"
             onClick={closeMenu}
             className="w-full rounded-full bg-primary px-6 py-3.5 text-center font-sans font-semibold text-white transition duration-200 hover:opacity-90"

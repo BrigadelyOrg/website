@@ -2,7 +2,7 @@ import { FEATURE_PAGES } from "@/content/featurePages";
 import { FEATURE_NAV, FEATURE_SLUGS } from "@/content/navigation";
 import { getPublishedPosts } from "@/lib/blog/queries";
 import { getGlossaryDefinitions } from "@/lib/glossary/queries";
-import { SITE_SUMMARY, SITE_URL } from "@/lib/site";
+import { SITE_SUMMARY, SITE_URL, TRIAL_LABEL } from "@/lib/site";
 
 // /llms.txt (https://llmstxt.org): a Markdown index of the site for AI
 // assistants. Built per request from cached CMS data, like sitemap.xml, so new
@@ -59,7 +59,7 @@ export async function GET(): Promise<Response> {
       {
         title: "Pricing",
         url: `${SITE_URL}/pricing`,
-        note: "Starter, Growth and Scale plans in naira, by team size, with every fee listed and a 30-day free trial.",
+        note: `Starter, Growth and Scale plans in naira, by team size, with every fee listed and a ${TRIAL_LABEL}.`,
       },
       {
         title: "Glossary",

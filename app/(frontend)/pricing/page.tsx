@@ -25,17 +25,20 @@ import {
   PLAN_ROWS,
   PLANS,
   naira,
+  staffRange,
   withYearlySaving,
   workedExample,
   type ByPeriod,
   type Plan,
 } from "@/content/pricing";
-import { DEFAULT_OG_IMAGE, SIGNUP_URL, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SIGNUP_URL, SITE_URL, TRIAL_CTA, TRIAL_LABEL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Pricing and Plans";
+/** "Starter, Growth and Scale". */
+const planNames = PLANS.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1");
 const DESCRIPTION =
-  "Brigadely pricing in naira: Starter, Growth and Scale plans for Nigerian businesses. Flat transfer fees, pension remittance included and a 30-day free trial.";
+  `Brigadely pricing in naira: ${planNames} plans for Nigerian businesses. Flat transfer fees, pension remittance included and a ${TRIAL_LABEL}.`;
 const URL = `${SITE_URL}/pricing`;
 
 // Indexed and in the sitemap since 2026-11-27. Setting `openGraph` replaces the
@@ -137,7 +140,7 @@ function PlanColumn({ plan, rowCell }: { plan: Plan; rowCell: string }) {
             {plan.name}
           </h3>
           <span className="rounded-full bg-[#F4EFE4] px-3 py-1 font-sans text-xs font-semibold text-gray-700">
-            {plan.staff}
+            {staffRange(plan)}
           </span>
         </div>
 
@@ -296,7 +299,7 @@ export default function PricingPage() {
               <div>
                 <p className={cn(EYEBROW, ON_DARK_ACCENT)}>Worked example</p>
                 <h2 id="example-heading" className={cn(H2, "mt-5 text-white")}>
-                  What a Growth team <span className={ON_DARK_ACCENT}>pays.</span>
+                  What a {example.plan.name} team <span className={ON_DARK_ACCENT}>pays.</span>
                 </h2>
                 <p className="mt-6 max-w-md font-sans text-base leading-relaxed text-white/70">
                   How the fees add up for one month, billed monthly.
@@ -412,7 +415,7 @@ export default function PricingPage() {
                   FOCUS_RING,
                 )}
               >
-                Start free - 30 days
+                {TRIAL_CTA}
               </Link>
               <CalendlyButton
                 className={cn(

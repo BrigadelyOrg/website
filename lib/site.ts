@@ -1,8 +1,33 @@
+/**
+ * Site-wide facts, each defined once. Pricing lives in content/pricing.ts and
+ * statutory capabilities in content/capabilities.ts.
+ */
+
+export const SITE_NAME = "Brigadely";
+
 /** Public origin, used to build absolute URLs (canonical links, Open Graph, sitemap). */
 export const SITE_URL = "https://brigadely.com";
 
 /** Product sign-up, the primary conversion link across the marketing site. */
 export const SIGNUP_URL = "https://app.brigadely.com/signup";
+export const SIGNIN_URL = "https://app.brigadely.com/signin";
+
+/** The 30-minute demo call (opened in Calendly's pop-up by components/CalendlyButton.jsx). */
+export const DEMO_URL = "https://calendly.com/brigadely-info/30min";
+
+/** Length of the free trial, on every plan. Every mention of it on the site reads this. */
+export const TRIAL_DAYS = 30;
+/** "30-day free trial". */
+export const TRIAL_LABEL = `${TRIAL_DAYS}-day free trial`;
+/** The sign-up button: "Start free - 30 days". */
+export const TRIAL_CTA = `Start free - ${TRIAL_DAYS} days`;
+
+/**
+ * Brigadely's WhatsApp number in international format, digits only (e.g.
+ * 2348012345678), from NEXT_PUBLIC_WHATSAPP_NUMBER. Empty until it is set; the
+ * WhatsApp buttons stay hidden while it is.
+ */
+export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
 /**
  * What Brigadely is, in one line: the structured data's `description` and the
@@ -13,11 +38,11 @@ export const SIGNUP_URL = "https://app.brigadely.com/signup";
 export const SITE_SUMMARY =
   "Brigadely is the financial OS for Nigerian businesses. Run payroll, remit PAYE and pension, and pay vendors on one ledger.";
 
-/** The site-wide meta description (root layout and home page); about 150 characters, so Google shows it whole. */
-export const SITE_DESCRIPTION = `${SITE_SUMMARY} Start a 30-day free trial.`;
+/** The site-wide meta description (root layout and home page); under 155 characters, so Google shows it whole. */
+export const SITE_DESCRIPTION = `Pay salaries, remit PAYE and pension, pay suppliers and reimburse expenses from one ledger. Built for Nigerian businesses. ${TRIAL_DAYS}-day free trial.`;
 
-/** The site-wide default title (root layout, and the home page's share title). */
-export const SITE_TITLE = "Brigadely: the financial OS for Nigerian businesses";
+/** The home page's title, and the default for any page without one. */
+export const SITE_TITLE = `The Financial Operating System For Businesses | ${SITE_NAME}`;
 
 /** Stable ids that let the JSON-LD blocks on a page refer to each other. */
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;

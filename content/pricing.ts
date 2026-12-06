@@ -10,6 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { TRIAL_LABEL } from "../lib/site";
+
 /**
  * Everything on /pricing. Each fact has one home on the page:
  *
@@ -18,6 +20,7 @@ import {
  *   annual billing discounts, VAT), in a strip under the grid.
  * - INCLUDED: what every plan comes with, beyond the grid.
  * - workedExample(): the breakdown card, computed from PLANS.
+ * - estimateMonthlyCost(): the cost estimate for a team size, computed from PLANS.
  *
  * Prices are in Nigerian Naira and exclude 7.5% VAT. Never show Brigadely's
  * own costs (provider or processing fees) here.
@@ -25,7 +28,9 @@ import {
 
 export type Plan = {
   name: "Starter" | "Growth" | "Scale";
-  staff: string;
+  /** Team sizes the plan covers (employees paid), inclusive. The ranges meet without gaps. */
+  minStaff: number;
+  maxStaff: number;
   /** Monthly amounts in Naira. */
   platformFee: number;
   perEmployee: number;
@@ -45,7 +50,8 @@ export type Plan = {
 export const PLANS: readonly Plan[] = [
   {
     name: "Starter",
-    staff: "1 to 20 staff",
+    minStaff: 1,
+    maxStaff: 20,
     platformFee: 20_000,
     perEmployee: 2_800,
     loginsIncluded: 3,
@@ -57,7 +63,8 @@ export const PLANS: readonly Plan[] = [
   },
   {
     name: "Growth",
-    staff: "21 to 60 staff",
+    minStaff: 21,
+    maxStaff: 60,
     platformFee: 27_000,
     perEmployee: 2_500,
     loginsIncluded: 8,
@@ -70,7 +77,8 @@ export const PLANS: readonly Plan[] = [
   },
   {
     name: "Scale",
-    staff: "61 to 200 staff",
+    minStaff: 61,
+    maxStaff: 200,
     platformFee: 45_000,
     perEmployee: 2_000,
     loginsIncluded: 15,
@@ -97,8 +105,17 @@ export const MAX_YEARLY_SAVING = Math.max(...PLANS.map((p) => p.yearlySaving));
 /** A value that differs between annual and monthly billing (the page opens on annual). */
 export type ByPeriod = { annual: string; monthly: string };
 
-/** The larger plans' staff limit; above it, "Talk to us". */
-export const MAX_STAFF = 200;
+/** "1 to 20 staff". */
+export const staffRange = (plan: Plan) => `${plan.minStaff} to ${plan.maxStaff} staff`;
+
+/** The largest plan's staff limit; above it, "Talk to us". */
+export const MAX_STAFF = Math.max(...PLANS.map((p) => p.maxStaff));
+
+/** VAT on every price (prices are quoted without it). */
+export const VAT_RATE = 0.075;
+
+/** "7.5%". */
+export const VAT_LABEL = `${VAT_RATE * 100}%`;
 
 /**
  * The plan grid's rows under each plan's price. Platform fee, per-employee fee,
@@ -143,7 +160,7 @@ export const EVERY_PLAN_RULES: readonly { title: string; text: string }[] = [
   },
   {
     title: "VAT",
-    text: "All prices are in Nigerian Naira (₦) and exclusive of 7.5% VAT.",
+    text: `All prices are in Nigerian Naira (₦) and exclusive of ${VAT_LABEL} VAT.`,
   },
 ];
 
@@ -159,7 +176,7 @@ export const INCLUDED: readonly { text: string; icon: LucideIcon; href?: string 
   { text: "Expenses and staff claims", icon: Wallet, href: "/expense-management" },
   { text: "A dedicated account number to fund your wallet", icon: Building2 },
   { text: "Local support from our team in Nigeria", icon: Headset },
-  { text: "30-day free trial on every plan", icon: CalendarCheck },
+  { text: `${TRIAL_LABEL} on every plan`, icon: CalendarCheck },
   { text: "Your price is locked: the price you sign up at is the price you keep", icon: Lock },
 ];
 
@@ -183,4 +200,50 @@ export function workedExample() {
     transfers,
     total: monthly + transfers,
   };
+}
+
+export type Billing = "monthly" | "annual";
+
+export type CostEstimate =
+  | {
+      kind: "plan";
+      plan: Plan;
+      billing: Billing;
+      employees: number;
+      /** Monthly platform fee: with the yearly saving applied when billed annually. */
+      platformFee: number;
+      /** Employees paid × the plan's per-employee fee. */
+      perEmployeeTotal: number;
+      subtotal: number;
+      vat: number;
+      /** Subtotal plus VAT. */
+      total: number;
+    }
+  | { kind: "talk-to-us"; employees: number };
+
+/** The plan that covers a team of this size, or null above MAX_STAFF. */
+export function planForTeam(employees: number): Plan | null {
+  return PLANS.find((p) => employees >= p.minStaff && employees <= p.maxStaff) ?? null;
+}
+
+/**
+ * What a team pays per month, in Naira: the platform fee plus the
+ * per-employee fee, then VAT. Annual billing is shown as its monthly
+ * equivalent (the year is paid up front).
+ *
+ * Left out, because they depend on usage rather than team size: extra team
+ * logins and per-transaction fees (pay out, pay in, large transfers).
+ */
+export function estimateMonthlyCost({ employees, billing }: { employees: number; billing: Billing }): CostEstimate {
+  if (!Number.isInteger(employees) || employees < 1) {
+    throw new RangeError("employees must be a whole number of at least 1");
+  }
+  const plan = planForTeam(employees);
+  if (!plan) return { kind: "talk-to-us", employees };
+
+  const platformFee = billing === "annual" ? withYearlySaving(plan.platformFee, plan) : plan.platformFee;
+  const perEmployeeTotal = employees * plan.perEmployee;
+  const subtotal = platformFee + perEmployeeTotal;
+  const vat = Math.round(subtotal * VAT_RATE);
+  return { kind: "plan", plan, billing, employees, platformFee, perEmployeeTotal, subtotal, vat, total: subtotal + vat };
 }
