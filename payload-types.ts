@@ -201,14 +201,6 @@ export interface Post {
   status: 'draft' | 'published';
   publishedDate: string;
   readTime: number;
-  /**
-   * Optional. When the facts were last checked. Shows "Last reviewed on …" on the article.
-   */
-  lastReviewedAt?: string | null;
-  /**
-   * Optional. Who checked it, e.g. "Ada Obi, chartered accountant". Shown only with a review date.
-   */
-  reviewedBy?: string | null;
   category: number | Category;
   author: number | User;
   updatedAt: string;
@@ -561,8 +553,6 @@ export interface PostsSelect<T extends boolean = true> {
   status?: T;
   publishedDate?: T;
   readTime?: T;
-  lastReviewedAt?: T;
-  reviewedBy?: T;
   category?: T;
   author?: T;
   updatedAt?: T;

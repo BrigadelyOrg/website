@@ -244,12 +244,6 @@ export default async function BlogPostPage({ params }: PageProps) {
                     <time dateTime={lastModified(post)} className="mt-1 block text-base font-medium text-[#111111]">
                       {formatPostDate(lastModified(post))}
                     </time>
-                    {post.review && (
-                      <p className="mt-1.5 text-sm text-gray-600">
-                        Last reviewed on <time dateTime={post.review.date}>{formatPostDate(post.review.date)}</time>
-                        {post.review.by && ` by ${post.review.by}`}
-                      </p>
-                    )}
                   </div>
                 </div>
               </div>

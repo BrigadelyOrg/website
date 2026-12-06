@@ -51,8 +51,6 @@ export type BlogPost = Omit<BlogPostCard, "authorName"> & {
   faqs: BlogFaq[];
   author: BlogAuthor | null;
   updatedAt: string;
-  /** "Last reviewed on …", shown only when the CMS has a review date. */
-  review: { date: string; by: string | null } | null;
   meta: {
     title: string | null;
     description: string | null;

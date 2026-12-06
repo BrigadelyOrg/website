@@ -94,7 +94,6 @@ function toPost(doc: Post): BlogPost {
     faqs: (doc.faqs ?? []).map(({ question, answer }) => ({ question, answer })),
     author: toAuthor(doc.author),
     updatedAt: doc.updatedAt,
-    review: doc.lastReviewedAt ? { date: doc.lastReviewedAt, by: doc.reviewedBy?.trim() || null } : null,
     meta: {
       // Blank SEO fields fall back to the post's own title, excerpt and cover.
       title: doc.meta?.title || null,

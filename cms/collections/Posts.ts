@@ -173,25 +173,6 @@ export const Posts: CollectionConfig = {
       },
     },
     {
-      name: "lastReviewedAt",
-      label: "Last reviewed",
-      type: "date",
-      admin: {
-        position: "sidebar",
-        date: { pickerAppearance: "dayOnly", displayFormat: "MMM d, yyyy" },
-        description: 'Optional. When the facts were last checked. Shows "Last reviewed on …" on the article.',
-      },
-    },
-    {
-      name: "reviewedBy",
-      label: "Reviewed by",
-      type: "text",
-      admin: {
-        position: "sidebar",
-        description: 'Optional. Who checked it, e.g. "Ada Obi, chartered accountant". Shown only with a review date.',
-      },
-    },
-    {
       name: "category",
       type: "relationship",
       relationTo: "categories",
