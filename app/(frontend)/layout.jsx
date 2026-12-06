@@ -100,14 +100,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-NG">
       <head>
-        <link
-          href="https://assets.calendly.com/assets/external/widget.css"
-          rel="stylesheet"
-        />
-        <Script
-          src="https://assets.calendly.com/assets/external/widget.js"
-          strategy="afterInteractive"
-        />
+        {/* Calendly's widget loads only when a booking button is used (components/CalendlyButton.jsx). */}
         <Script
           id="gtm-script"
           strategy="afterInteractive"
