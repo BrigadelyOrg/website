@@ -23,8 +23,10 @@ Checkpoint A decisions applied:
 | `5afeeeb` | `lib/metadata.ts` `buildMetadata()` used by every route |
 | `58ce649`, `d8498b6` | `app/robots.ts` replaces `public/robots.txt`; Googlebot may now fetch optimised images |
 | `20cf00b` | `lib/structured-data.ts`: WebSite and Organization on every page, SoftwareApplication with plan offers on home and /pricing, breadcrumbs on product pages and /pricing |
-| `43c74ba` | CMS: Redirects collection (auto-filled when a published slug changes), "Last reviewed" fields on posts, 1200×630 share-image crop; migration `20261206_015135_seo_foundation` |
+| `43c74ba`, `a72fe68` | CMS: Redirects collection (auto-filled when a published slug changes) and a 1200×630 share-image crop; migration `20261206_023112_seo_foundation` |
 | `b0576a4` | The five pre-existing lint errors fixed |
+| `5888501` | Navigation dropdown text wraps again (it overflowed at narrower desktop widths) |
+| `eec48b3` | Code and the glossary seed use the `nrs-vs-sirs` slug |
 
 ## Phase B items
 
@@ -63,7 +65,7 @@ Checkpoint A decisions applied:
    - SoftwareApplication with one offer per plan (NGN, excluding VAT, no ratings) on home and /pricing.
    - BreadcrumbList on product pages and /pricing.
    - BlogPosting's publisher points at the Organization by `@id`, and `dateModified` is never earlier than `datePublished`.
-10. **Review fields on posts:** optional "Last reviewed" date and "Reviewed by"; the article shows "Last reviewed on … by …".
+10. **Review fields on posts:** dropped at your request after Checkpoint B (not needed).
 
 Added at Checkpoint A:
 - Calendly's stylesheet and script load only when someone points at a booking button, instead of on every page.
@@ -71,10 +73,12 @@ Added at Checkpoint A:
 
 ## Database migration
 
-`migrations/20261206_015135_seo_foundation.ts` is additive only:
+`migrations/20261206_023112_seo_foundation.ts` is additive only:
 - one new `redirects` table
-- new nullable columns on `posts` and `media`
+- new nullable columns on `media` (the share crop)
 - indexes
+
+Up, down and up again were tested.
 
 It was tested on a throwaway local Postgres only. Because `prodMigrations` is on, **it runs on the production database at the first deploy after you push.**
 
