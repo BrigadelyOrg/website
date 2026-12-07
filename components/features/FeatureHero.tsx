@@ -29,12 +29,12 @@ function HeroCopy({ page, navItem, dark = false, bodyClassName }: Omit<FeatureHe
   return (
     <>
       <p className={cn(EYEBROW, dark ? ON_DARK_ACCENT : "text-primary-dark")}>
-        <span className="sr-only">{navItem.name}: </span>
-        {page.eyebrow}
+        Platform / {navItem.name}
       </p>
       <h1 className={cn("mt-5 text-balance font-sans text-[2.5rem] font-bold leading-[1.1] sm:text-[3.25rem] lg:text-[3rem] xl:text-[3.5rem]", dark ? "text-white" : "text-ink")}>
         <EmphasisedText value={page.h1} emphasisClassName={dark ? ON_DARK_ACCENT : "text-primary"} />
       </h1>
+      {page.subheading && <p className={cn("mt-5 font-sans text-xl font-semibold", dark ? "text-white" : "text-ink")}>{page.subheading}</p>}
       <p className={cn("mt-6 max-w-[34rem] font-sans text-lg leading-[1.55]", dark ? "text-white/80" : "text-gray-700", bodyClassName)}>{page.valueProp}</p>
       <div className="mt-9 flex flex-wrap items-center gap-3">
         <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={BUTTON_PRIMARY}>

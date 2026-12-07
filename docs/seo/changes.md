@@ -203,6 +203,14 @@ Per-phase records:
   - One ledger: "One record, not a folder of versions." Staff, suppliers and contractors on the same ledger, with who approved what and when.
 - **Closing band on phones:** portraits could drift over the small print; they no longer can.
 
+**O. Search titles, headings and the sitemap (7 December)**
+- **Home:** new title and headline, and "Nigerian businesses" in the line above it.
+- **Payroll:** new headline, with "Built into your financial operating system." under it. All six product pages now say "Platform / {page}" above the headline instead of repeating the page's name.
+- **Sign-up buttons:** every one says "Start free - 30 days". The header shows the menu button below 1080 px, where the longer button no longer fits.
+- **Sitemap:** `/tools` added. Netlify now keeps a copy for 10 minutes and serves it while making the next, so Google doesn't wait for a cold server. Search Console's API showed no errors on its last download (6 December, 08:17 UTC).
+- **Broken link:** /contractor-payments linked to `/glossary/fx-spread`, which isn't published.
+- **Left in the CMS:** "60 days" in the 13th-month salary glossary term's promo button and twice in the article `payroll-compliance-nigeria-2026`.
+
 ## Verification (production-like local build, 6 December)
 
 **Settings:** no Plunk keys, no WhatsApp link, calculators and /security off (what would go live today). A local test database with test content.

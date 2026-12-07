@@ -49,6 +49,12 @@ const nextConfig = {
           { key: "Permissions-Policy",        value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Netlify keeps a copy for 10 minutes, and serves it while it makes the next one,
+        // so Google never waits for a cold server or database. A deploy clears it.
+        source: "/sitemap.xml",
+        headers: [{ key: "Netlify-CDN-Cache-Control", value: "public, durable, max-age=600, stale-while-revalidate=86400" }],
+      },
     ];
   },
 };

@@ -10,7 +10,7 @@ import { LuMenu } from "react-icons/lu";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { PLATFORM_GROUPS, PLATFORM_MENU, resourceGroups, SECTION_NAV } from "@/content/navigation";
-import { SIGNIN_URL, SIGNUP_URL } from "@/lib/site";
+import { SIGNIN_URL, SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
@@ -173,7 +173,7 @@ const MobileNav = ({ solutionGroups = [], comparisons = [] }) => {
             onClick={closeMenu}
             className="w-full rounded-lg bg-primary px-5 py-3 text-center font-sans font-semibold text-white transition duration-200 hover:opacity-90"
           >
-            Start free trial
+            {TRIAL_CTA}
           </Link>
         </div>
       </SheetContent>

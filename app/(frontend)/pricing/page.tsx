@@ -28,7 +28,7 @@ import {
   type Plan,
 } from "@/content/pricing";
 import { buildMetadata } from "@/lib/metadata";
-import { SIGNUP_URL, TRIAL_LABEL } from "@/lib/site";
+import { SIGNUP_URL, TRIAL_CTA, TRIAL_LABEL } from "@/lib/site";
 import { breadcrumbSchema, softwareApplicationSchema } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
@@ -65,7 +65,7 @@ function SignupButton({ featured, className }: { featured?: boolean; className?:
         className,
       )}
     >
-      Start free trial
+      {TRIAL_CTA}
     </Link>
   );
 }

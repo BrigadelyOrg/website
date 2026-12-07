@@ -35,7 +35,8 @@ export const WHATSAPP_GROUP_URL = whatsappGroupUrl(process.env.NEXT_PUBLIC_WHATS
  * What Brigadely is, in one line: the structured data's `description` and the
  * start of the meta description. Brigadely is live in Nigeria only, so the
  * copy names Nigeria (searchers add "Nigeria" to payroll and PAYE queries).
- * Positioning: a financial OS, never "payroll software".
+ * Positioning: a financial OS. "Software" is for search, in the home title and
+ * the payroll headline (Selim, 7 December 2026).
  */
 export const SITE_SUMMARY =
   "Brigadely is the financial OS for Nigerian businesses. Run payroll, remit PAYE and pension, and pay vendors on one ledger.";
@@ -44,7 +45,7 @@ export const SITE_SUMMARY =
 export const SITE_DESCRIPTION = `Pay salaries, remit PAYE and pension, pay suppliers and reimburse expenses from one ledger. Built for Nigerian businesses. ${TRIAL_DAYS}-day free trial.`;
 
 /** The home page's title, and the default for any page without one. */
-export const SITE_TITLE = `The Financial Operating System For Businesses | ${SITE_NAME}`;
+export const SITE_TITLE = `${SITE_NAME} | Payroll, PAYE & Spend Management Software for Nigeria`;
 
 /** Stable ids that let the JSON-LD blocks on a page refer to each other. */
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;

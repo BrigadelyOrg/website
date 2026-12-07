@@ -108,8 +108,9 @@ export type FeaturePageContent = {
   slug: FeatureSlug;
   metaTitle: string;
   metaDescription: string;
-  eyebrow: string;
   h1: Emphasised;
+  /** A short line right under the h1. */
+  subheading?: string;
   heroLayout: HeroLayout;
   valueProp: string;
   capabilities: CapabilitiesSection;
@@ -130,8 +131,8 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     metaTitle: "Payroll for Nigerian Businesses, on One Ledger | Brigadely",
     metaDescription:
       "Run gross-to-net payroll for staff and contractors, generate payslips, handle off-cycle runs and post every payment to one ledger with Brigadely.",
-    eyebrow: "Payroll",
-    h1: { text: "Payroll built into your financial operating system.", emphasis: "system." },
+    h1: { text: "Automated Payroll Software for Nigerian Businesses", emphasis: "Nigerian Businesses" },
+    subheading: "Built into your financial operating system.",
     heroLayout: "centered",
     // TODO: confirm live
     valueProp:
@@ -228,7 +229,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     metaTitle: "PAYE & Pension Remittance for Nigerian Employers | Brigadely",
     metaDescription:
       `Calculate, remit and file ${LIVE_REMITTANCES} on every payroll run, see what is due to each authority and keep an audit trail for your annual returns.`,
-    eyebrow: "Statutory compliance",
     h1: { text: "Statutory deductions calculated and tracked on every payroll run.", emphasis: "tracked" },
     heroLayout: "dark",
     // TODO: confirm live
@@ -359,7 +359,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     metaTitle: "Pay Contractors & Remote Teams in Naira or USDC | Brigadely",
     metaDescription:
       "Manage contractor invoices, apply withholding tax and pay local or cross-border contractors in Naira or USDC, all recorded on one ledger with Brigadely.",
-    eyebrow: "Contractor payments",
     h1: { text: "Pay local and cross-border contractors in Naira or USDC.", emphasis: "USDC." },
     heroLayout: "split-reversed",
     // TODO: confirm live
@@ -430,7 +429,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
       "contractor-invoice-sow",
       "usdc-settlement",
       "domiciliary-account",
-      "fx-spread",
     ],
     faqs: [
       {
@@ -471,7 +469,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     metaTitle: "Expense Management & Staff Reimbursements | Brigadely",
     metaDescription:
       "Capture team expenses, route approvals, enforce spend policies and reimburse staff with a full audit trail on Brigadely's financial operating system.",
-    eyebrow: "Expense management",
     h1: { text: "Control company spend and reimburse teams without leaving the ledger.", emphasis: "ledger." },
     heroLayout: "split",
     // TODO: confirm live
@@ -562,7 +559,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     metaTitle: "Vendor & Supplier Payments with WHT Compliance | Brigadely",
     metaDescription:
       "Pay suppliers from your ledger, match invoices before payment, tag costs and apply Withholding Tax (WHT) correctly with Brigadely.",
-    eyebrow: "Vendor payments",
     h1: { text: "Pay suppliers with invoice checks and WHT built in.", emphasis: "WHT" },
     heroLayout: "split",
     // TODO: confirm live
@@ -653,7 +649,6 @@ export const FEATURE_PAGES: Record<FeatureSlug, FeaturePageContent> = {
     metaTitle: "Fixed Asset Tracking for Nigerian Businesses | Brigadely",
     metaDescription:
       "Keep a register of company assets, assign equipment to staff, track depreciation and record disposals, all tied to your ledger with Brigadely.",
-    eyebrow: "Asset management",
     h1: { text: "Track every company asset from purchase to disposal.", emphasis: "disposal." },
     heroLayout: "split-reversed",
     // TODO: confirm live

@@ -6,6 +6,7 @@ import HeroConsole from "@/components/home/HeroConsole";
 import { Backdrop, BUTTON_PRIMARY, BUTTON_SECONDARY, H1, TrustedLogos } from "@/components/pages/styles";
 import { LIVE_REMITTANCES } from "@/content/capabilities";
 import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 /**
  * The home page hero: the promise on the left, a month's ledger on the right
@@ -18,9 +19,9 @@ const Hero = () => {
         <Backdrop />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)] lg:gap-14">
           <div>
-            <p className={`${EYEBROW} text-primary-dark`}>The financial operating system for African businesses</p>
-            <h1 className={`${H1} mt-5`}>
-              Every payment out of your business, on one <span className="text-primary">ledger.</span>
+            <p className={`${EYEBROW} text-primary-dark`}>The financial operating system for Nigerian businesses</p>
+            <h1 className={cn(H1, "mt-5 text-[2.25rem] leading-[1.12] sm:text-[3rem] lg:text-[2.75rem] xl:text-[3rem]")}>
+              Automated Payroll, Statutory Remittance &amp; Spend Management on One <span className="text-primary">Ledger.</span>
             </h1>
             <p className="mt-6 max-w-[34rem] font-sans text-lg leading-[1.55] text-gray-600">
               Pay staff, contractors and vendors, and remit and file {LIVE_REMITTANCES}, from a single ledger that

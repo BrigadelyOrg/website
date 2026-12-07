@@ -16,10 +16,10 @@ export const dynamic = "force-dynamic";
 // Fixed dates for hand-written pages: a lastmod that changes on every request
 // tells search engines nothing.
 // Update a date whenever that page's content changes (and only then).
-const HOME_UPDATED = "2026-11-27T00:00:00.000Z"; // Nigeria-focused title, description and alt text
+const HOME_UPDATED = "2026-12-07T00:00:00.000Z"; // new title and headline
 const LEGAL_UPDATED = "2026-11-16T00:00:00.000Z";
-// The six product feature pages (copy in content/featurePages.ts): 30-day trial copy.
-const FEATURES_UPDATED = "2026-11-25T00:00:00.000Z";
+// The six product feature pages (copy in content/featurePages.ts): new heroes and payroll headline.
+const FEATURES_UPDATED = "2026-12-07T00:00:00.000Z";
 // /pricing (content/pricing.ts): new plans and layout.
 const PRICING_UPDATED = "2026-11-27T00:00:00.000Z";
 // /book-a-demo (the demo request form).
@@ -84,7 +84,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    // Calculators: only once NEXT_PUBLIC_ENABLE_TAX_TOOLS is on and their rules are reviewed.
+    // The tools hub and its calculators, unless they are switched off (lib/tools.ts).
+    ...(TOOLS.every(toolIndexable)
+      ? [{ url: `${SITE_URL}/tools`, lastModified: TOOLS[0].checkedOn, changeFrequency: "monthly" as const, priority: 0.7 }]
+      : []),
     ...TOOLS.filter(toolIndexable).map((tool) => ({
       url: `${SITE_URL}/tools/${tool.slug}`,
       lastModified: tool.checkedOn,

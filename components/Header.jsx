@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 import Image from "next/image";
-import { SIGNIN_URL, SIGNUP_URL } from "@/lib/site";
+import { SIGNIN_URL, SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
 const subscribeToScroll = (onChange) => {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -62,13 +62,13 @@ const Header = ({ solutionGroups: initialGroups = [], comparisons: initialCompar
           <Image src="/img/logo1.png" alt="Brigadely" width={118} height={30} priority />
         </Link>
 
-        {/* Desktop nav. Rendered at every width (hidden with CSS below lg), so the
+        {/* Desktop nav. Rendered at every width (hidden with CSS below 1080px, where it no longer fits), so the
             server HTML always carries the full menu for crawlers. */}
-        <div className="hidden flex-1 lg:flex lg:justify-start lg:pl-6">
+        <div className="hidden flex-1 justify-start pl-6 min-[1080px]:flex">
           <Nav solutionGroups={solutionGroups} comparisons={comparisons} />
         </div>
 
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 min-[1080px]:flex">
           <Link
             href={SIGNIN_URL}
             target="_blank"
@@ -83,11 +83,11 @@ const Header = ({ solutionGroups: initialGroups = [], comparisons: initialCompar
             rel="noopener"
             className="whitespace-nowrap rounded-lg bg-primary px-4 py-2.5 font-sans text-[15px] font-semibold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            Start free trial
+            {TRIAL_CTA}
           </Link>
         </div>
 
-        <div className="lg:hidden">
+        <div className="min-[1080px]:hidden">
           <MobileNav solutionGroups={solutionGroups} comparisons={comparisons} />
         </div>
       </div>

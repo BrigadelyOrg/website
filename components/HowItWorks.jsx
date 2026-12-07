@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EYEBROW, H2 } from "@/components/features/shared";
 import { BUTTON_PRIMARY } from "@/components/pages/styles";
 import { LIVE_REMITTANCES } from "@/content/capabilities";
-import { SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
+import { SIGNUP_URL, TRIAL_CTA } from "@/lib/site";
 
 const steps = [
   {
@@ -46,12 +46,9 @@ const HowItWorks = () => {
           <p className="mt-5 max-w-[40ch] font-sans text-lg leading-[1.55] text-gray-600">
             Most teams run their first compliant payroll within a week of signing up, without disrupting existing workflows.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={BUTTON_PRIMARY}>
-              Start free trial
-            </Link>
-            <p className="font-sans text-sm text-gray-600">{TRIAL_DAYS} days free</p>
-          </div>
+          <Link href={SIGNUP_URL} target="_blank" rel="noopener" className={`${BUTTON_PRIMARY} mt-8`}>
+            {TRIAL_CTA}
+          </Link>
         </div>
 
         <ol className="border-t border-gray-300">
