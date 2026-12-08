@@ -68,16 +68,16 @@ export interface Config {
   blocks: {};
   collections: {
     posts: Post;
+    categories: Category;
     glossary: GlossaryTerm;
     solutions: Solution;
     comparisons: Comparison;
     promos: Promo;
     'case-studies': CaseStudy;
-    categories: Category;
-    redirects: Redirect;
     media: Media;
     downloads: Download;
     users: User;
+    redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,16 +86,16 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     glossary: GlossarySelect<false> | GlossarySelect<true>;
     solutions: SolutionsSelect<false> | SolutionsSelect<true>;
     comparisons: ComparisonsSelect<false> | ComparisonsSelect<true>;
     promos: PromosSelect<false> | PromosSelect<true>;
     'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
-    categories: CategoriesSelect<false> | CategoriesSelect<true>;
-    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     downloads: DownloadsSelect<false> | DownloadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -194,6 +194,10 @@ export interface Post {
       }[]
     | null;
   meta?: {
+    /**
+     * What people would type into Google to find this post. Type one and press Enter. Put the main one first, and use it in the title, the opening paragraph and the fields below.
+     */
+    keywords?: string[] | null;
     title?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
@@ -527,7 +531,7 @@ export interface Solution {
    */
   layout: 'industry' | 'team' | 'partner';
   /**
-   * Add the page to a group in Pages → Who it's for menu to show it there.
+   * Add the page to a group in Website pages → Who it's for menu to show it there.
    */
   menu?: {
     /**
@@ -728,25 +732,6 @@ export interface Promo {
   createdAt: string;
 }
 /**
- * Old addresses that forward to a new one. Added automatically when a published article's or glossary term's URL changes.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "redirects".
- */
-export interface Redirect {
-  id: number;
-  /**
-   * The old path, e.g. "/glossary/firs-vs-sirs".
-   */
-  from: string;
-  /**
-   * Where it goes: a path on this site, like "/glossary/nrs-vs-sirs", or a full link.
-   */
-  to: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * PDFs offered in articles with the editor's Lead magnet block.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -790,6 +775,25 @@ export interface Download {
   focalY?: number | null;
 }
 /**
+ * Old addresses that forward to a new one. Added automatically when a published article's or glossary term's URL changes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * The old path, e.g. "/glossary/firs-vs-sirs".
+   */
+  from: string;
+  /**
+   * Where it goes: a path on this site, like "/glossary/nrs-vs-sirs", or a full link.
+   */
+  to: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -818,6 +822,10 @@ export interface PayloadLockedDocument {
         value: number | Post;
       } | null)
     | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
         relationTo: 'glossary';
         value: number | GlossaryTerm;
       } | null)
@@ -838,14 +846,6 @@ export interface PayloadLockedDocument {
         value: number | CaseStudy;
       } | null)
     | ({
-        relationTo: 'categories';
-        value: number | Category;
-      } | null)
-    | ({
-        relationTo: 'redirects';
-        value: number | Redirect;
-      } | null)
-    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -856,6 +856,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -924,6 +928,7 @@ export interface PostsSelect<T extends boolean = true> {
   meta?:
     | T
     | {
+        keywords?: T;
         title?: T;
         image?: T;
         description?: T;
@@ -936,6 +941,16 @@ export interface PostsSelect<T extends boolean = true> {
   buyerIntent?: T;
   category?: T;
   author?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1126,26 +1141,6 @@ export interface CaseStudiesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories_select".
- */
-export interface CategoriesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "redirects_select".
- */
-export interface RedirectsSelect<T extends boolean = true> {
-  from?: T;
-  to?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1227,6 +1222,16 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1360,7 +1365,7 @@ export interface CollectionsWidget {
  */
 export interface PromoBlock {
   /**
-   * Choose an advert from Content → Promos. Only published promos appear on the site.
+   * Choose an advert from Marketing → Promo cards. Only published promos appear on the site.
    */
   promo: number | Promo;
   id?: string | null;
@@ -1416,7 +1421,7 @@ export interface CallToActionBlock {
  */
 export interface LeadMagnetBlock {
   /**
-   * Choose a PDF from Content → Downloads.
+   * Choose a PDF from Files → PDF downloads.
    */
   download: number | Download;
   id?: string | null;

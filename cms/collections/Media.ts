@@ -5,6 +5,8 @@ import { revalidateBlogHooks } from "../hooks/revalidateBlog";
 /** Images for posts and author avatars. Stored in S3 (see payload.config.ts). */
 export const Media: CollectionConfig = {
   slug: "media",
+  labels: { singular: "Image", plural: "Images" },
+  admin: { group: "Files" },
   access: {
     // Files are served at /api/media/file/<name> and appear on the public blog.
     read: () => true,

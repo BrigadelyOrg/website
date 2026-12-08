@@ -13,9 +13,9 @@ const revalidateArticles: GlobalAfterChangeHook = ({ doc }) => {
 /** Site-wide options for blog articles, editable by admins in /admin. */
 export const ContentSettings: GlobalConfig = {
   slug: "content-settings",
-  label: "Content settings",
+  label: "Post settings",
   admin: {
-    group: "Content",
+    group: "Blog and glossary",
     description: "Site-wide options for blog articles and glossary entries.",
   },
   access: {

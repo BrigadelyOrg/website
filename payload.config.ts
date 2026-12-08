@@ -65,8 +65,8 @@ export default buildConfig({
       icons: [{ rel: "icon", type: "image/x-icon", url: "/favicon.ico" }],
     },
   },
-  // Posts, Glossary, Promos, Case studies, Categories and Redirects share the sidebar's "Content" group.
-  collections: [Posts, Glossary, Solutions, Comparisons, Promos, CaseStudies, Categories, Redirects, Media, Downloads, Users],
+  // The sidebar follows this order: groups as they first appear, then items in each group (settings last).
+  collections: [Posts, Categories, Glossary, Solutions, Comparisons, Promos, CaseStudies, Media, Downloads, Users, Redirects],
   globals: [ContentSettings, SolutionsMenu],
   // GET /api/analytics/overview: GA4 + Search Console numbers for the dashboard (signed-in users only).
   endpoints: [analyticsOverviewEndpoint],

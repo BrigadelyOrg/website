@@ -99,6 +99,7 @@ function toPost(doc: Post): BlogPost {
     buyerIntent: Boolean(doc.buyerIntent),
     meta: {
       // Blank SEO fields fall back to the post's own title, excerpt and cover.
+      keywords: doc.meta?.keywords ?? [],
       title: doc.meta?.title || null,
       description: doc.meta?.description || null,
       image: toImage(doc.meta?.image),

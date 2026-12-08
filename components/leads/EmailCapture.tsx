@@ -15,7 +15,7 @@ type EmailCaptureProps = {
   variant: CaptureVariant;
   /** For analytics: where the form is (e.g. "article-end", "footer"). */
   placement: string;
-  /** lead-magnet: the PDF on offer (Content → Downloads). */
+  /** lead-magnet: the PDF on offer (Files → PDF downloads). */
   download?: { id: number; title: string; description?: string | null };
   /** calculator-followup: the tool's name (never its figures). */
   tool?: string;

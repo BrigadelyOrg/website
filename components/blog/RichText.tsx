@@ -80,7 +80,7 @@ function buildConverters(headingIds?: WeakMap<object, string>): JSXConvertersFun
     ...defaultConverters,
     ...LinkJSXConverter({ internalDocToHref }),
     blocks: {
-      // An advert from Content → Promos; drafts render nothing.
+      // An advert from Marketing → Promo cards; drafts render nothing.
       promo: ({ node }) => <PromoCard promo={node.fields.promo} />,
       // A call to action chosen by the writer (cms/blocks/CallToAction.ts).
       callToAction: ({ node }) => (

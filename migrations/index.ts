@@ -10,6 +10,7 @@ import * as migration_20261206_041833_linking_fields from './20261206_041833_lin
 import * as migration_20261206_055756_comparison_marks from './20261206_055756_comparison_marks';
 import * as migration_20261206_063317_solution_designs from './20261206_063317_solution_designs';
 import * as migration_20261206_225045_switch_pages from './20261206_225045_switch_pages';
+import * as migration_20261208_152114_post_keywords from './20261208_152114_post_keywords';
 
 export const migrations = [
   {
@@ -70,6 +71,11 @@ export const migrations = [
   {
     up: migration_20261206_225045_switch_pages.up,
     down: migration_20261206_225045_switch_pages.down,
-    name: '20261206_225045_switch_pages'
+    name: '20261206_225045_switch_pages',
+  },
+  {
+    up: migration_20261208_152114_post_keywords.up,
+    down: migration_20261208_152114_post_keywords.down,
+    name: '20261208_152114_post_keywords'
   },
 ];

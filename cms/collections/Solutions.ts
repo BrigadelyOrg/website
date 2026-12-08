@@ -30,9 +30,9 @@ export const SOLUTION_LAYOUTS = [
  */
 export const Solutions: CollectionConfig = {
   slug: "solutions",
-  labels: { singular: "Solution page", plural: "Solution pages" },
+  labels: { singular: "Who it's for page", plural: "Who it's for pages" },
   admin: {
-    group: "Pages",
+    group: "Website pages",
     useAsTitle: "title",
     defaultColumns: ["title", "status", "updatedAt"],
     description: "Industry, team and partner pages at brigadely.com/solutions/…",
@@ -175,7 +175,7 @@ export const Solutions: CollectionConfig = {
       type: "group",
       admin: {
         position: "sidebar",
-        description: "Add the page to a group in Pages → Who it's for menu to show it there.",
+        description: "Add the page to a group in Website pages → Who it's for menu to show it there.",
       },
       fields: [
         { name: "label", label: "Menu name", type: "text", maxLength: 40, admin: { description: 'e.g. "Schools". Defaults to the title.' } },

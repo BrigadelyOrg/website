@@ -34,7 +34,7 @@ const fetchMenu = unstable_cache(
 );
 
 /**
- * The "Who it's for" menu: the groups in Pages → Who it's for menu, with their
+ * The "Who it's for" menu: the groups in Website pages → Who it's for menu, with their
  * published solution pages in order. Empty groups are left out, and with no
  * published pages at all the header keeps its plain "Who it's for" link.
  *

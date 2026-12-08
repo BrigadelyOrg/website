@@ -254,7 +254,7 @@ const Nav = ({ solutionGroups = [], comparisons = [] }: { solutionGroups?: reado
           </div>
         </li>
 
-        {/* Who it's for: groups and pages from Pages → Who it's for menu in the CMS */}
+        {/* Who it's for: groups and pages from Website pages → Who it's for menu in the CMS */}
         {hasWhoMenu && (
           <li onBlur={closeOnFocusOut("who")}>
             {trigger("who", "Who it's for", solutionGroups)}

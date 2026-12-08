@@ -18,7 +18,7 @@ export const SolutionsMenu: GlobalConfig = {
   slug: "solutions-menu",
   label: "Who it's for menu",
   admin: {
-    group: "Pages",
+    group: "Website pages",
     description:
       'The "Who it\'s for" menu in the site header. Each group is a column; drag groups and pages to reorder them. Draft pages are left out until they are published.',
   },

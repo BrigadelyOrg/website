@@ -6,8 +6,9 @@ import { revalidateBlogHooks } from "../hooks/revalidateBlog";
 /** Blog categories. Writers can also create these inline from a post. */
 export const Categories: CollectionConfig = {
   slug: "categories",
+  labels: { singular: "Blog category", plural: "Blog categories" },
   admin: {
-    group: "Content",
+    group: "Blog and glossary",
     useAsTitle: "title",
     defaultColumns: ["title", "slug"],
   },

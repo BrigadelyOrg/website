@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 type ArticleTableOfContentsProps = {
   entries: OutlineEntry[];
-  /** From /admin → Content settings. */
+  /** From /admin → Post settings. */
   button: { label: string; url: string };
 };
 

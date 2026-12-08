@@ -49,8 +49,10 @@ const keepAnAdminOnDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
  */
 export const Users: CollectionConfig = {
   slug: "users",
+  labels: { singular: "Team member", plural: "Team members" },
   auth: true,
   admin: {
+    group: "Settings",
     useAsTitle: "name",
     defaultColumns: ["name", "email", "role", "roleTitle"],
   },

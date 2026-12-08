@@ -24,7 +24,7 @@ export const Glossary: CollectionConfig = {
     interface: "GlossaryTerm",
   },
   admin: {
-    group: "Content",
+    group: "Blog and glossary",
     useAsTitle: "term",
     defaultColumns: ["term", "category", "status", "updatedAt"],
     listSearchableFields: ["term", "slug"],

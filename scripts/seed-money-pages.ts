@@ -382,6 +382,6 @@ if ((menu.groups ?? []).length === 0) {
 }
 
 console.log(`Summary: ${created} drafts created, ${skipped} skipped (already existed). Nothing was published.`);
-console.log("Review them in /admin → Pages, use Preview, resolve the TODO(selim) notes, then publish.");
+console.log("Review them in /admin → Website pages, use Preview, resolve the TODO(selim) notes, then publish.");
 console.log("Pages only appear in the Who it's for menu once they are published.");
 process.exit(0);

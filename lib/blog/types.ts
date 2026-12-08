@@ -56,6 +56,7 @@ export type BlogPost = Omit<BlogPostCard, "authorName"> & {
   /** Adds the mobile trial bar and the one-time email prompt. */
   buyerIntent: boolean;
   meta: {
+    keywords: string[];
     title: string | null;
     description: string | null;
     image: BlogImage | null;

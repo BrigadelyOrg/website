@@ -34,7 +34,7 @@ function isMedia(value: unknown): value is Media & { url: string } {
 }
 
 /**
- * A promo from Content → Promos, placed in an article or glossary entry with
+ * A promo from Marketing → Promo cards, placed in an article or glossary entry with
  * the editor's Promo block. Drafts (and deleted promos) render nothing.
  */
 export default function PromoCard({ promo }: { promo: number | Promo | null | undefined }) {

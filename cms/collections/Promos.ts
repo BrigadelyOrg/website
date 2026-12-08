@@ -19,9 +19,9 @@ export const PROMO_THEMES = [
  */
 export const Promos: CollectionConfig = {
   slug: "promos",
-  labels: { singular: "Promo", plural: "Promos" },
+  labels: { singular: "Promo card", plural: "Promo cards" },
   admin: {
-    group: "Content",
+    group: "Marketing",
     useAsTitle: "name",
     defaultColumns: ["name", "label", "status", "updatedAt"],
     description:

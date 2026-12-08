@@ -25,7 +25,7 @@ const cachedContentSettings = unstable_cache(fetchContentSettings, ["blog", "con
   revalidate: BLOG_CACHE_TTL_SECONDS,
 });
 
-/** Site-wide article options from /admin → Content settings (cached; saving them expires the cache). */
+/** Site-wide article options from /admin → Post settings (cached; saving them expires the cache). */
 export async function getContentSettings(): Promise<ContentSettingsView> {
   try {
     return await cachedContentSettings();

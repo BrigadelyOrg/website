@@ -11,9 +11,9 @@ import { revalidateBlogHooks } from "../hooks/revalidateBlog";
  */
 export const Downloads: CollectionConfig = {
   slug: "downloads",
-  labels: { singular: "Download", plural: "Downloads" },
+  labels: { singular: "PDF download", plural: "PDF downloads" },
   admin: {
-    group: "Content",
+    group: "Files",
     useAsTitle: "title",
     defaultColumns: ["title", "filename", "updatedAt"],
     description: "PDFs offered in articles with the editor's Lead magnet block.",

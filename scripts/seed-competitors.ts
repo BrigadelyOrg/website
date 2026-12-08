@@ -1,5 +1,5 @@
 /**
- * Drafts for "Switch to Brigadely" (Pages in /admin): Brigadely against
+ * Drafts for "Switch to Brigadely" (Website pages in /admin): Brigadely against
  * spreadsheets, PaidHR, Bujeti, SeamlessHR, Lenco, Duplo and Aster BI.
  *
  *   npm run seed:competitors
@@ -504,5 +504,5 @@ for (const draft of DRAFTS) {
 }
 
 for (const [what, titles] of Object.entries(result)) if (titles.length > 0) console.log(`${what}: ${titles.join(", ")}`);
-console.log("Nothing was published. Read and publish them in /admin → Pages → Switch to Brigadely.");
+console.log("Nothing was published. Read and publish them in /admin → Website pages → Switch to Brigadely.");
 process.exit(0);

@@ -162,6 +162,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Brigadely" },
     mainEntityOfPage: url,
     articleSection: post.category?.title,
+    keywords: post.meta.keywords.length > 0 ? post.meta.keywords.join(", ") : undefined,
   };
 
   const breadcrumbSchema = {

@@ -211,6 +211,10 @@ Per-phase records:
 - **Broken link:** /contractor-payments linked to `/glossary/fx-spread`, which isn't published.
 - **Left in the CMS:** "60 days" in the 13th-month salary glossary term's promo button and twice in the article `payroll-compliance-nigeria-2026`.
 
+**P. CMS menu and blog keywords (8 December)**
+- **Menu:** five groups instead of one long list. Blog and glossary (Blog posts, Blog categories, Glossary, Post settings), Website pages (Who it's for pages, Switch to Brigadely, Who it's for menu), Marketing (Promo cards, Testimonials), Files (Images, PDF downloads) and Settings (Team members, Redirects). Only names and order changed. Older notes above use the previous names.
+- **SEO keywords:** a new field at the top of a blog post's SEO tab, up to eight, main one first. They go into the article's structured data. Google doesn't rank pages by a keywords list; the field keeps the writer on target.
+
 ## Verification (production-like local build, 6 December)
 
 **Settings:** no Plunk keys, no WhatsApp link, calculators and /security off (what would go live today). A local test database with test content.
@@ -269,7 +273,7 @@ All of these are documented in `.env.example`.
 
 ## Database migrations
 
-Eight migrations, all additive. Each was tested up, down and up on a local database only. **They run automatically on the production database at the first deploy after you push.** Netlify and local `.env` share the same Neon database.
+Nine migrations, all additive. Each was tested up, down and up on a local database only. **They run automatically on the production database at the first deploy after you push.** Netlify and local `.env` share the same Neon database.
 
 1. `20261206_023112_seo_foundation`: redirects table and the media share crop.
 2. `20261206_024820_case_studies`: the Case studies table.
@@ -279,6 +283,7 @@ Eight migrations, all additive. Each was tested up, down and up on a local datab
 6. `20261206_055756_comparison_marks`: the optional category and Yes/Partly/No marks on comparison rows.
 7. `20261206_063317_solution_designs`: the "Who it's for menu" setting, and on solution pages the page design, menu name and subtitle, hero photo, and each item's label and photo.
 8. `20261206_225045_switch_pages`: the competitor pages' logo, card text and category introductions.
+9. `20261208_152114_post_keywords`: the blog posts' SEO keywords.
 
 Payload's generated `down()` steps dropped tables before their foreign keys and failed. Each file is corrected and commented.
 

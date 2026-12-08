@@ -27,7 +27,7 @@ export const Comparisons: CollectionConfig = {
   slug: "comparisons",
   labels: { singular: "Competitor page", plural: "Switch to Brigadely" },
   admin: {
-    group: "Pages",
+    group: "Website pages",
     useAsTitle: "title",
     defaultColumns: ["title", "competitor", "checkedOn", "status"],
     description: "One page per competitor, at brigadely.com/switch/…. Publishing one adds its card to the Switch to Brigadely page and its link to the Resources menu.",

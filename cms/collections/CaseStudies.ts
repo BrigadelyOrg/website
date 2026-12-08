@@ -16,7 +16,7 @@ export const CaseStudies: CollectionConfig = {
   slug: "case-studies",
   labels: { singular: "Testimonial", plural: "Testimonials" },
   admin: {
-    group: "Content",
+    group: "Marketing",
     useAsTitle: "customer",
     defaultColumns: ["customer", "quoteAuthor", "status", "updatedAt"],
     description:

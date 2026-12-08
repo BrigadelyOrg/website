@@ -22,8 +22,9 @@ function todayAtNoonUTC(): string {
 
 export const Posts: CollectionConfig = {
   slug: "posts",
+  labels: { singular: "Blog post", plural: "Blog posts" },
   admin: {
-    group: "Content",
+    group: "Blog and glossary",
     useAsTitle: "title",
     defaultColumns: ["title", "category", "status", "publishedDate"],
   },
@@ -115,6 +116,18 @@ export const Posts: CollectionConfig = {
           name: "meta",
           label: "SEO",
           fields: [
+            {
+              name: "keywords",
+              label: "SEO keywords",
+              type: "text",
+              hasMany: true,
+              maxRows: 8,
+              maxLength: 60,
+              admin: {
+                description:
+                  "What people would type into Google to find this post. Type one and press Enter. Put the main one first, and use it in the title, the opening paragraph and the fields below.",
+              },
+            },
             OverviewField({
               titlePath: "meta.title",
               descriptionPath: "meta.description",

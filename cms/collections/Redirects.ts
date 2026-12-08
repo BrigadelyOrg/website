@@ -23,7 +23,7 @@ const validateFrom: TextFieldSingleValidation = (value) =>
 export const Redirects: CollectionConfig = {
   slug: "redirects",
   admin: {
-    group: "Content",
+    group: "Settings",
     useAsTitle: "from",
     defaultColumns: ["from", "to", "updatedAt"],
     description:

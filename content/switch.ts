@@ -5,7 +5,7 @@ import type { FeatureSlug } from "./navigation";
 
 /**
  * The words on /switch, the "Switch to Brigadely" hub. The competitor pages
- * under it come from the CMS (Pages → Switch to Brigadely). Here Brigadely is
+ * under it come from the CMS (Website pages → Switch to Brigadely). Here Brigadely is
  * compared only with doing the work yourself, never with "other providers":
  * claims about a company belong on its own page, checked and dated.
  */
