@@ -21,7 +21,8 @@
     "seed:glossary": "payload run scripts/seed-glossary.ts",
     "seed:promos": "payload run scripts/seed-promos.ts",
     "seed:money-pages": "payload run scripts/seed-money-pages.ts",
-    "seed:competitors": "payload run scripts/seed-competitors.ts"
+    "seed:competitors": "payload run scripts/seed-competitors.ts",
+    "seed:blog-drafts": "payload run scripts/seed-blog-drafts.ts"
   },
   "dependencies": {
     "@google-analytics/data": "7.3.0",

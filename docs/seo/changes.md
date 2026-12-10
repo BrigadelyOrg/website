@@ -221,6 +221,13 @@ Per-phase records:
 - **Download:** the portraits come to about 365 KB on a retina laptop (was 765 KB), about 165 KB on a standard laptop (was 240 KB) and nothing on phones (was 645 KB).
 - A single-portrait version was tried first and dropped at Selim's request.
 
+**R. 63 blog drafts with covers (10 December)**
+- **What:** 63 articles written from ChatGPT's 66-topic list (topic 51 skipped because the live reconciliation post covers it; 22 merged into 15, 24 into 3). Each has an SEO title, description, keywords, FAQs that add new information (no key-takeaways recaps), and its own cover: Brand Green with rings, a topic icon on a glass tile and the footer's colour bar, drawn by `scripts/blog-drafts/cover.ts` (2400 × 1350 JPEG).
+- **Where:** one Markdown file per article in `scripts/blog-drafts/posts/`, **not committed** (`.gitignore`): the repository is public, and unpublished articles would be readable there.
+- **Facts:** PAYE from the Joint Revenue Board's 2026 guidelines; pension from PenCom's FAQs; withholding tax rates from PwC (reviewed May 2026). Links go only to live pages. No competitor claims.
+- **Seed:** `npm run seed:blog-drafts -- check` checks every draft and changes nothing; `npm run seed:blog-drafts` creates them as drafts (skips existing slugs, uploads covers to S3, creates the Contractor Payments and Financial Operations categories). Options are plain words (`check`, `covers <folder>`, `only <slug>,<slug>`) because `payload run` drops `--flags`. Author: `SEED_AUTHOR_EMAIL`, or the first admin. Tested locally: 63 created, a second run changes nothing, drafts return 404 to visitors.
+- **Before publishing each draft:** read its review notes (printed by the seed). Confirm the vendor payments, expense management and contractor payments features described are live; the NHF glossary entry still says contributions are compulsory, while 2026 sources say private-sector staff now opt in; tax figures still await an adviser's review.
+
 ## Verification (production-like local build, 6 December)
 
 **Settings:** no Plunk keys, no WhatsApp link, calculators and /security off (what would go live today). A local test database with test content.

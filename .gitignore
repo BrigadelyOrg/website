@@ -38,3 +38,6 @@ next-env.d.ts
 # payload cms: local-dev uploads (production stores media and downloads in S3)
 /media
 /downloads
+
+# blog article drafts: the repository is public, so unpublished articles stay local (scripts/blog-drafts/drafts.ts)
+/scripts/blog-drafts/posts/
