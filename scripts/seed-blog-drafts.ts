@@ -75,8 +75,16 @@ const categoryIds = new Map<string, number>();
 async function categoryId(title: string): Promise<number> {
   const known = categoryIds.get(title);
   if (known) return known;
-  const { docs } = await payload.find({ collection: "categories", where: { title: { equals: title } }, limit: 1, depth: 0 });
-  const id = docs[0]?.id ?? (await payload.create({ collection: "categories", data: { title, slug: slugify(title) } })).id;
+  // By slug first: an existing category's title may differ slightly (a stray space, different case),
+  // but its slug is unique, and creating a second one with the same slug fails.
+  const slug = slugify(title);
+  const { docs } = await payload.find({
+    collection: "categories",
+    where: { or: [{ slug: { equals: slug } }, { title: { equals: title } }] },
+    limit: 1,
+    depth: 0,
+  });
+  const id = docs[0]?.id ?? (await payload.create({ collection: "categories", data: { title, slug } })).id;
   categoryIds.set(title, id);
   return id;
 }
@@ -92,12 +100,20 @@ for (const draft of drafts) {
     skipped.push(draft.slug);
     continue;
   }
-  const image = await renderCover(draft);
-  const cover = await payload.create({
-    collection: "media",
-    data: { alt: `Green Brigadely cover with a ${iconWords(draft.icon)} icon` },
-    file: { data: image, mimetype: "image/jpeg", name: `${draft.slug}-cover.jpg`, size: image.length },
-  });
+  // Category first, so a failure here never leaves an uploaded cover behind.
+  const category = await categoryId(draft.category);
+  // Reuse the cover if an earlier run uploaded it but stopped before creating the article.
+  const filename = `${draft.slug}-cover.jpg`;
+  const { docs: covers } = await payload.find({ collection: "media", where: { filename: { equals: filename } }, limit: 1, depth: 0 });
+  let cover = covers[0];
+  if (!cover) {
+    const image = await renderCover(draft);
+    cover = await payload.create({
+      collection: "media",
+      data: { alt: `Green Brigadely cover with a ${iconWords(draft.icon)} icon` },
+      file: { data: image, mimetype: "image/jpeg", name: filename, size: image.length },
+    });
+  }
   await payload.create({
     collection: "posts",
     data: {
@@ -113,7 +129,7 @@ for (const draft of drafts) {
       publishedDate: new Date(new Date().setUTCHours(12, 0, 0, 0)).toISOString(),
       pillar: draft.pillar as Post["pillar"],
       buyerIntent: draft.buyerIntent ?? false,
-      category: await categoryId(draft.category),
+      category,
       author: authors[0].id,
       meta: { title: draft.metaTitle, description: draft.metaDescription, keywords: draft.keywords, image: cover.id },
     },
