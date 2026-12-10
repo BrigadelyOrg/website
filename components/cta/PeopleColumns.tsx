@@ -65,7 +65,7 @@ export default function PeopleColumns({ lead = "restaurant-owner" }: { lead?: St
               <div className={cn("space-y-3 sm:space-y-4", COLUMNS[column].drift)}>
                 {tiles.map((tile, row) => (
                   <div key={tile.name} className={cn("relative overflow-hidden rounded-xl bg-primary-dark", tile.shape)}>
-                    <Photo name={tile.name} alt="" focus={tile.focus} sizes="(min-width: 1280px) 14rem, (min-width: 960px) 18vw, 33vw" aspect={tile.aspect} />
+                    <Photo name={tile.name} alt="" focus={tile.focus} sizes="11rem" aspect={tile.aspect} />
                     {/* Low on the two middle tiles, clear of the faces. */}
                     {row === 1 && column !== 0 && (
                       <p className={cn(GLASS_PILL, "absolute bottom-3 left-3 max-sm:hidden")}>

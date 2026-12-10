@@ -112,9 +112,10 @@ export default function Cta({ stage, heading, body, product, guide, placement = 
     // overflow-clip, not hidden: the portraits follow the page's scroll (globals.css).
     <aside className={cn("not-prose people-scene relative overflow-clip rounded-2xl bg-primary", className)}>
       {/* From 1360px the band's own edge leaves the gutter, and the words line up with the page's content. */}
-      <div className="mx-auto grid max-w-7xl lg:min-h-[34rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
-        <div className="self-center px-6 pb-10 pt-14 sm:px-10 lg:py-20 lg:pr-0 [@media(min-width:1360px)]:pl-0">{words}</div>
-        <div className="relative mx-4 h-[20rem] max-lg:overflow-clip sm:mx-10 sm:h-[30rem] lg:mx-0 lg:mr-10 lg:h-auto [@media(min-width:1360px)]:mr-0">
+      {/* Below 1280px (phones and tablets) the words only, to keep the band short. */}
+      <div className="mx-auto grid max-w-7xl xl:min-h-[25rem] xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-12">
+        <div className="self-center px-6 py-12 sm:px-10 xl:py-14 xl:pr-0 [@media(min-width:1360px)]:pl-0">{words}</div>
+        <div className="relative max-xl:hidden xl:mr-10 [@media(min-width:1360px)]:mr-0">
           <PeopleColumns lead={lead} />
         </div>
       </div>

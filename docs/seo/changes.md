@@ -215,6 +215,12 @@ Per-phase records:
 - **Menu:** five groups instead of one long list. Blog and glossary (Blog posts, Blog categories, Glossary, Post settings), Website pages (Who it's for pages, Switch to Brigadely, Who it's for menu), Marketing (Promo cards, Testimonials), Files (Images, PDF downloads) and Settings (Team members, Redirects). Only names and order changed. Older notes above use the previous names.
 - **SEO keywords:** a new field at the top of a blog post's SEO tab, up to eight, main one first. They go into the article's structured data. Google doesn't rank pages by a keywords list; the field keeps the writer on target.
 
+**Q. Shorter closing band (10 December)**
+- **Why:** the green band at the end of almost every page felt bloated: 544px tall on a laptop and about 790px on a phone, where nine portraits were stacked under the words.
+- **Now:** the same look on screens 1280px and wider (portrait columns drifting with the scroll), with a smaller photo area, at 400-440px tall. Below 1280px (phones and tablets) it shows the words and buttons only, at 320-470px tall.
+- **Download:** the portraits come to about 365 KB on a retina laptop (was 765 KB), about 165 KB on a standard laptop (was 240 KB) and nothing on phones (was 645 KB).
+- A single-portrait version was tried first and dropped at Selim's request.
+
 ## Verification (production-like local build, 6 December)
 
 **Settings:** no Plunk keys, no WhatsApp link, calculators and /security off (what would go live today). A local test database with test content.
